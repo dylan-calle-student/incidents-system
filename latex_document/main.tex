@@ -1,0 +1,628 @@
+\documentclass[11pt,letterpaper]{report}
+
+%-------------------------------------------------------------
+% Encoding and Language
+%-------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+
+% Keep default font as requested by user (Computer Modern)
+
+%-------------------------------------------------------------
+% Page Geometry & Margins
+% Tamaño carta: 21.59 cm x 27.94 cm
+% Márgenes: Izquierdo 3 cm, Derecho 2 cm, Superior 2 cm, Inferior 2 cm
+%-------------------------------------------------------------
+\usepackage[
+  letterpaper,
+  left=3cm,
+  right=2cm,
+  top=2cm,
+  bottom=2cm
+]{geometry}
+
+%-------------------------------------------------------------
+% Typography & Paragraph Formatting
+% Interlineado sencillo, espaciado posterior 6pt, sin sangría
+%-------------------------------------------------------------
+\usepackage{setspace}
+\singlespacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+%-------------------------------------------------------------
+% Headers & Footers
+% Numeración de página en el pie de página, centrado
+%-------------------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\cfoot{\thepage}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \cfoot{\thepage}%
+}
+
+%-------------------------------------------------------------
+% Titles and Subtitles Formatting (titlesec)
+% Títulos: Tamaño 12pt, solo letras mayúsculas, negrilla, centrado, ant 6pt, post 6pt
+% Subtítulos: Tamaño 11pt, negrilla, alineado a la izquierda, ant 6pt, post 6pt
+% Color: Negro
+%-------------------------------------------------------------
+\usepackage{titlesec}
+
+% Chapter numbering with Roman numerals; sections and subsections with Arabic numerals
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+% Títulos (Capítulos): 12pt, Mayúsculas, Negrilla, Centrado, Espaciado anterior 6pt, posterior 6pt
+\titleformat{\chapter}[block]
+  {\fontsize{12pt}{14.4pt}\selectfont\bfseries\centering}
+  {\MakeUppercase{\chaptername\ \Roman{chapter}:}}
+  {0.5em}
+  {\MakeUppercase}
+
+\titleformat{name=\chapter,numberless}[block]
+  {\fontsize{12pt}{14.4pt}\selectfont\bfseries\centering}
+  {}
+  {0pt}
+  {\MakeUppercase}
+
+\titlespacing*{\chapter}{0pt}{6pt}{6pt}
+\titlespacing*{name=\chapter,numberless}{0pt}{6pt}{6pt}
+
+% Subtítulos (Nivel 1 - \section): 11pt, Negrilla, Izquierda, Espaciado anterior 6pt, posterior 6pt
+\titleformat{\section}[block]
+  {\fontsize{11pt}{13.2pt}\selectfont\bfseries\raggedright}
+  {\thesection}
+  {0.5em}
+  {}
+
+\titlespacing*{\section}{0pt}{6pt}{6pt}
+
+% Subtítulos (Nivel 2 - \subsection): 11pt, Negrilla, Izquierda, Espaciado anterior 6pt, posterior 6pt
+\titleformat{\subsection}[block]
+  {\fontsize{11pt}{13.2pt}\selectfont\bfseries\raggedright}
+  {\thesubsection}
+  {0.5em}
+  {}
+
+\titlespacing*{\subsection}{0pt}{6pt}{6pt}
+
+% Subtítulos (Nivel 3 - \subsubsection): 11pt, Negrilla, Izquierda, Espaciado anterior 6pt, posterior 6pt
+\titleformat{\subsubsection}[block]
+  {\fontsize{11pt}{13.2pt}\selectfont\bfseries\raggedright}
+  {\thesubsubsection}
+  {0.5em}
+  {}
+
+\titlespacing*{\subsubsection}{0pt}{6pt}{6pt}
+
+%-------------------------------------------------------------
+% Figures, Tables, and Captions
+% Figura y cuadro centrados, con recuadro, formato de pie:
+% Figura [N]. [Descripción]. [Fuente]
+%-------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{caption}
+
+\captionsetup{
+  labelsep=period,
+  justification=centering,
+  font=small
+}
+\captionsetup[figure]{name=Figura, labelfont=bf}
+\captionsetup[table]{name=Cuadro, labelfont=bf}
+
+% Spanish names for tables and indexes
+\addto\captionsspanish{%
+  \renewcommand{\tablename}{Cuadro}%
+  \renewcommand{\listtablename}{ÍNDICE DE CUADROS}%
+  \renewcommand{\listfigurename}{ÍNDICE DE FIGURAS}%
+  \renewcommand{\contentsname}{ÍNDICE DE CONTENIDO}%
+  \renewcommand{\chaptername}{Capítulo}%
+}
+
+% Border configuration for figure recuadros
+\setlength{\fboxsep}{3pt}
+\setlength{\fboxrule}{0.5pt}
+
+%-------------------------------------------------------------
+% Additional Packages
+%-------------------------------------------------------------
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% Custom column type for longtable
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+%-------------------------------------------------------------
+% DOCUMENT BODY
+%-------------------------------------------------------------
+\begin{document}
+
+%-------------------------------------------------------------
+% CARÁTULA DEL DOCUMENTO (1 hoja)
+%-------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \includegraphics[height=2.8cm]{img/image4.png}\hfill
+  \includegraphics[height=2.8cm]{img/image3.png}\par
+  \vspace{1.5cm}
+  {\Large\bfseries UNIVERSIDAD MAYOR DE SAN SIMÓN\par}
+  \vspace{0.4cm}
+  {\large\bfseries FACULTAD DE CIENCIAS Y TECNOLOGÍA\par}
+  \vspace{0.4cm}
+  {\large\bfseries CARRERA DE INGENIERÍA DE SISTEMAS\par}
+  \vspace{2.5cm}
+  {\LARGE\bfseries SISTEMA INTELIGENTE PARA DETECTAR Y RESPONDER A INCIDENTES DE SEGURIDAD\par}
+  \vspace{2cm}
+  {\large Modalidad: Proyecto de Grado\par}
+  \vfill
+  \begin{flushleft}
+    \large
+    Elaborado por: Dylan Orlando Calle Cossio\par
+    Tutor: Marcelo Antezana Camacho\par
+    Docente: Henrry Frank Villaroel Tapia\par
+    Periodo: II-2026\par
+  \end{flushleft}
+  \vspace{1cm}
+  {\large\bfseries Cochabamba -- Bolivia\par}
+\end{titlepage}
+
+% Frontmatter page numbering in lowercase Roman numerals
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+%-------------------------------------------------------------
+% DEDICATORIA Y AGRADECIMIENTOS (1 hoja)
+%-------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\chapter*{Dedicatoria y Agradecimientos}
+\addcontentsline{toc}{chapter}{DEDICATORIA Y AGRADECIMIENTOS}
+
+\vspace*{1.5cm}
+
+\begin{flushright}
+  \begin{minipage}{0.7\textwidth}
+    \textit{Dedicado a mis padres y familia por su apoyo incondicional y constante a lo largo de toda mi formación universitaria.}
+  \end{minipage}
+\end{flushright}
+
+\vspace{3cm}
+
+\begin{flushleft}
+  \textbf{Agradecimientos:}\par\vspace{0.5em}
+  \textit{A la Universidad Mayor de San Simón y a los docentes de la Facultad de Ciencias y Tecnología por brindarme los conocimientos y herramientas para mi desarrollo profesional. Un agradecimiento especial a mi tutor, por su guía y retroalimentación permanente durante la elaboración del presente trabajo de grado.}
+\end{flushleft}
+
+\clearpage
+
+%-------------------------------------------------------------
+% ÍNDICES (Índice de contenido, figuras y cuadros)
+%-------------------------------------------------------------
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{ÍNDICE DE CONTENIDO}
+\tableofcontents
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{ÍNDICE DE FIGURAS Y CUADROS}
+\begingroup
+\let\clearpage\relax
+\listoffigures
+\vspace{1.5cm}
+\listoftables
+\endgroup
+\clearpage
+
+%-------------------------------------------------------------
+% FICHA RESUMEN DEL TRABAJO (1 hoja)
+%-------------------------------------------------------------
+\cleardoublepage
+\thispagestyle{plain}
+\chapter*{Ficha Resumen del Trabajo}
+\addcontentsline{toc}{chapter}{FICHA RESUMEN DEL TRABAJO}
+
+\vspace{0.5cm}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{0.25\textwidth}|p{0.68\textwidth}|}
+\hline
+\textbf{Título:} & SISTEMA INTELIGENTE PARA DETECTAR Y RESPONDER A INCIDENTES DE SEGURIDAD \\ \hline
+\textbf{Postulante:} & Dylan Orlando Calle Cossio \\ \hline
+\textbf{Tutor:} & Marcelo Antezana Camacho \\ \hline
+\textbf{Docente:} & Henrry Frank Villaroel Tapia \\ \hline
+\textbf{Modalidad:} & Proyecto de Grado \\ \hline
+\textbf{Carrera:} & Licenciatura en Ingeniería de Sistemas \\ \hline
+\textbf{Gestión / Periodo:} & II-2026 \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.8cm}
+
+\textbf{RESUMEN:}\par
+El presente trabajo de grado desarrolla una herramienta inteligente diseñada para la detección, análisis, priorización y respuesta automatizada ante incidentes de seguridad de la información. Debido al incremento en la complejidad y volumen de los ataques cibernéticos, las organizaciones requieren mecanismos que superen la dependencia exclusiva del análisis manual. La solución propuesta integra técnicas de inteligencia artificial para la identificación de patrones anómalos y correlación de eventos, combinadas con \emph{playbooks} preconfigurados que ejecutan acciones oportunas de contención y mitigación. Asimismo, incorpora mecanismos de explicabilidad para supervisión técnica, optimizando tiempos de respuesta y minimizando el impacto operacional.
+
+\vspace{0.6cm}
+
+\textbf{Palabras clave:} Ciberseguridad, Inteligencia Artificial, Detección de Incidentes, Respuesta Automatizada, Playbooks, Aprendizaje Automático.
+
+\clearpage
+
+% Mainmatter page numbering in Arabic numerals
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+%=============================================================
+% CAPÍTULO I: INTRODUCCIÓN
+% (Máximo 6 páginas / 3 hojas)
+%=============================================================
+\chapter{Introducción}
+\label{cap:introduccion}
+
+\section{Introducción}
+
+La dependencia de las organizaciones, empresas, instituciones e individuos respecto a los sistemas de información, las redes de comunicación y los servicios digitales ha hecho que los requerimientos de ciberseguridad aumenten, incluso en baja escala. Los incidentes de seguridad pueden comprometer la disponibilidad, integridad y confidencialidad de la información de dichos sistemas, además la posibilidad de la interrupción de los servicios de los mismos. Ante estas amenazas y factores la capacidad de atender y mitigar estas circunstancias es fundamental para el ciclo normal de operaciones.
+
+Los mecanismos clásicos de gestión de incidentes normalmente dependen de la supervisión y toma de decisiones de analistas de seguridad humanos, quienes deben clasificar cada tipo e identificar aquellos que representan una amenaza y determinar las acciones de respuesta. Este proceso normalmente es lento y puede contener errores humanos, especialmente cuando hay muchos eventos, datos y el ataque es complejo o difícil de analizar. Además de eso los analistas tienen que dar prioridades a los incidentes resultando en mucho tiempo para los mismos.
+
+Hoy en día las técnicas de inteligencia artificial y aprendizaje automático han tomado relevancia en el ámbito de la ciberseguridad ya que los mismos son excelentes para encontrar patrones, clasificar y apoyar en el análisis en masiva cantidad de datos. Así también existen automatizaciones que permiten ejecutar mecanismos ya preestablecidos para cierto tipos de ataques y contener amenazas. Aún así aún existen desafíos en precisión y sobre todo nuevas amenazas a detectar.
+
+Con este contexto el proyecto propone el desarrollo de un sistema que sea inteligente para detectar, analizar y responder automáticamente a incidentes o amenazas de seguridad. El proyecto integra campos de automatización, para que los eventos puedan ser procesados de forma automática, así mismo infraestructura para pueda ser escalable en sistemas ya vigentes. Asimismo, facilitar la supervisión del mismo.
+
+De esta manera el proyecto tiene como objetivo ayudar a aumentar la eficiencia en la gestión de incidentes mediante la reducción de los tiempos de detección y respuesta, aliviando así la carga de trabajo de los ingenieros de seguridad y asegurando una respuesta rápida y clara ante diversos tipos de amenazas. Por lo tanto la investigación se centra en la creación de una solución inteligente que incluya la detección inteligente, la automatización de las respuestas y una infraestructura diseñada para empresas con recursos limitados en seguridad.
+
+\section{Descripción del problema}
+
+Las organizaciones tienen una capacidad finita para detectar, analizar y responder a incidentes de seguridad de manera oportuna y automatizada debido a su dependencia de procesos manuales, la propagación y la complejidad de los incidentes de seguridad, los problemas para reconocer nuevos patrones de ataque y las debilidades inherentes a las capacidades actuales de detección y respuesta. Esto conduce a un retraso en el tiempo de respuesta, la inconsistencia en la respuesta, un mayor trabajo para los analistas de seguridad y un mayor riesgo de que un incidente cause una interrupción en las operaciones de negocio.
+
+\subsection{Árbol de problemas}
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{%
+    \includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/image1.png}%
+  }
+  \caption{Árbol de problemas. Elaboración propia.}
+  \label{fig:arbol_problemas}
+\end{figure}
+
+\subsection{Árbol de soluciones}
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{%
+    \includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/image2.png}%
+  }
+  \caption{Árbol de soluciones. Elaboración propia.}
+  \label{fig:arbol_soluciones}
+\end{figure}
+
+\subsection{Problema central}
+
+El problema central identificado radica en la insuficiente capacidad operativa y automatizada que presentan las organizaciones frente a incidentes de seguridad cibernética. La dependencia de la supervisión manual de analistas humanos incrementa los tiempos de latencia entre detección y respuesta, lo cual genera ventanas críticas de vulnerabilidad donde los atacantes pueden propagar amenazas, comprometer activos de información críticos y paralizar operaciones estratégicas de la entidad.
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar una herramienta inteligente para detectar, analizar, priorizar y responder automáticamente a incidentes de seguridad, mediante técnicas de inteligencia y mecanismos automatizados de respuesta.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}[leftmargin=*]
+  \item Diseñar un mecanismo inteligente para analizar eventos provenientes de diferentes fuentes de seguridad.
+  \item Implementar modelo para clasificar y priorizar incidentes según su nivel de riesgo e impacto.
+  \item Desarrollar \emph{playbooks} que permitan seleccionar y ejecutar automáticamente acciones ante diferentes tipos de incidentes.
+  \item Incorporar mecanismos de aprendizaje y adaptación para detectar nuevo patrones de ataque.
+  \item Integrar un sistema de explicabilidad que interprete y supervise decisiones tomadas por el sistema.
+\end{itemize}
+
+\section{Área de conocimiento}
+
+\textbf{Área:} Seguridad Informática
+
+\textbf{Subáreas:} Automatización
+
+\section{Límites y alcances}
+
+\subsection{Límites}
+
+Este proyecto de investigación se centrará exclusivamente en la implementación de un sistema inteligente para la detección, el análisis, la priorización y la reacción automática ante incidentes de ciberseguridad. El sistema será desarrollado para la identificación, clasificación y reacción ante un número seleccionado de eventos e incidentes de seguridad que se pueden detectar utilizando los datos disponibles.
+
+La solución estará restringida a los mecanismos de detección, clasificación y respuesta los cuales se pueden implementar y validar utilizando el entorno de desarrollo elegido. Por lo tanto no está diseñado como un sistema de seguridad completamente integral para la protección de toda la infraestructura de una organización, tampoco es un sustituto completo de cualquier herramienta profesional de seguridad como SIEM, EDR y soluciones SOAR empresariales.
+
+El sistema basado en Inteligencia Artificial dependerá de la cantidad y la calidad de los datos utilizados para el entrenamiento y la prueba, por lo tanto su capacidad para detectar nuevas amenazas desconocidas puede estar limitada. Asimismo las acciones para la reacción automática ante los incidentes se limitarán a escenarios y \emph{playbooks} predefinidos dentro del sistema.
+
+Finalmente el estudio excluirá cualquier problema relacionado con los procesos legales y forenses o cualquier problema de la persecución. Las pruebas se harán en ambientes controlados.
+
+\subsection{Alcances}
+
+El alcance del proyecto será el de crear un sistema capaz de recolectar y procesar incidentes de seguridad, correlacionar la información y utilizar métodos de inteligencia artificial para detectar posibles incidentes.
+
+Esto permitirá la clasificación y priorización de los incidentes basados en factores de riesgo y severidad, por lo tanto haciendo posible distinguir los que necesitan ser priorizados inmediatamente.
+
+Se creará un mecanismo de selección y ejecución automática de los \emph{playbooks} de respuesta de manera que algunos incidentes puedan iniciar una acción de contención o mitigación sin ninguna intervención humana.
+
+De igual forma se creará mecanismos de aprendizaje o adaptación para aumentar la capacidad del sistema de detectar nuevos patrones de actividades maliciosas dentro del alcance determinado por los datos de prueba y los escenarios.
+
+También se creará un mecanismo de explicabilidad y supervisión que permita la visualización de la información relacionada con el incidente detectado, el nivel de riesgo, la decisión y la acción de respuesta.
+
+Por último se realizará una evaluación experimental del sistema a través del uso de escenarios de incidentes controlados y la determinación de métricas como la precisión de la detección, la tasa de falsos positivos, el tiempo de detección y el tiempo de respuesta.
+
+\section{Justificación}
+
+El creciente uso de las computadoras y la tecnología por parte de las organizaciones requiere la creación de sistemas que puedan detectar y responder a las amenazas de manera pronta. La cantidad de información que se puede generar de una infraestructura tecnológica puede llegar a ser demasiado para un procesamiento manual y se tarda más tiempo en tomar decisiones. En estos casos el uso de la Inteligencia Artificial y la automatización ofrece otra opción que ayudará a manejar los incidentes y proporcionar una respuesta efectiva a las amenazas. Crear un sistema que incluya la detección, el análisis, la priorización y las respuestas automatizadas ayudará a abordar todas las etapas del manejo de incidentes sin centrarse solamente en la detección de amenazas.
+
+\subsection{Justificación social}
+
+La seguridad de la información influye directamente en la continuidad de los servicios que usan tanto las personas como las instituciones. Los problemas de seguridad de la información conducen a la pérdida o filtración de la información, la interrupción de los servicios y la interrupción de las operaciones de los usuarios.
+
+Este trabajo beneficiará a la sociedad ya que creará una herramienta que pueda ayudar a reducir el tiempo de respuesta ante un problema y de esta manera permitirá identificar y resolver algunos problemas de forma más rápida y sistemática. De esta manera este trabajo puede ayudar a minimizar el potencial daño que el problema pueda causar a los servicios e información de las organizaciones.
+
+Además la introducción de mecanismos de supervisión y explicables ayudará a los gerentes de seguridad a comprender qué está haciendo el sistema y mantenerse al control de los procesos automáticos. Por lo tanto la idea principal de este trabajo es potenciar las capacidades humanas usando la tecnología pero no sustituir a los humanos en la gestión de la seguridad informática.
+
+\subsection{Justificación técnica}
+
+Desde el punto de vista técnico, el proyecto resulta pertinente debido a la necesidad de desarrollar mecanismos capaces de procesar grandes cantidades de eventos de seguridad y detectar patrones asociados con actividades maliciosas. Las técnicas de inteligencia artificial permiten utilizar características extraídas de los eventos y del tráfico de red para apoyar procesos de detección y clasificación.
+
+La propuesta integrará diferentes componentes tecnológicos en una arquitectura orientada al ciclo de gestión de incidentes: recopilación de eventos, análisis y correlación, detección, clasificación, priorización y ejecución de respuestas. La incorporación de \emph{playbooks} permitirá automatizar acciones específicas y hacer que la respuesta sea reproducible y controlada.
+
+Además, el proyecto permitirá evaluar técnicamente el comportamiento de los modelos y de los mecanismos de respuesta mediante métricas objetivas, tales como precisión, falsos positivos, falsos negativos, tiempo de detección y tiempo de respuesta. La inclusión de explicabilidad permitirá complementar la evaluación de rendimiento con una perspectiva de interpretabilidad, aspecto relevante para sistemas de seguridad que toman decisiones automatizadas.
+
+Por tanto, la propuesta constituye una oportunidad para aplicar conocimientos de Seguridad Informática, Inteligencia Artificial, Redes y Telecomunicaciones e Ingeniería de Software en el desarrollo de una solución integrada para la gestión automatizada de incidentes.
+
+\subsection{Justificación económica}
+
+Desde el punto de vista económico una reacción tardía ante un incidente de seguridad tendrá como resultado algunos costos relacionados con la interrupción de los servicios, la restauración del sistema, la pérdida de datos y el alto costo de los recursos humanos necesarios para analizar y neutralizar las amenazas. El sistema que se va a desarrollar tiene como objetivo la minimización de estos gastos a través de la automatización de los procedimientos repetitivos de detección, análisis y respuesta para permitir que los especialistas se concentren en los incidentes que requieren de la participación humana y de un análisis complejo. Además el desarrollo de la solución utilizando tecnologías y herramientas de software resultará en una implementación más barata y en experimentos en comparación con los sistemas comerciales especialmente para organizaciones con presupuestos limitados. Además la automatización de las reacciones ya establecidas conducirá a la minimización de los gastos relacionados con el manejo constante de los incidentes ya que es posible ejecutar algunos procedimientos de seguridad automáticamente y con prontitud.
+
+\section{Cuadro metodológico}
+\small
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|L{2.3cm}|L{4.4cm}|L{2.3cm}|L{2.4cm}|L{2.2cm}|L{1.1cm}|}
+\hline
+\textbf{Etapa} & \textbf{Actividades} & \textbf{Herramientas} & \textbf{Materiales / Recursos} & \textbf{Entregables} & \textbf{Tiempo est.} \\ \hline
+\endfirsthead
+
+\hline
+\textbf{Etapa} & \textbf{Actividades} & \textbf{Herramientas} & \textbf{Materiales / Recursos} & \textbf{Entregables} & \textbf{Tiempo est.} \\ \hline
+\endhead
+
+\hline
+\multicolumn{6}{|r|}{\small\textit{Continúa en la siguiente página\dots}} \\ \hline
+\endfoot
+
+\hline
+\caption{Cuadro metodológico. Elaboración propia.} \label{tab:cuadro_metodologico} \\
+\endlastfoot
+
+\textbf{Investigación y revisión bibliográfica} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Revisión de artículos científicos relacionados con detección y respuesta automática a incidentes.
+  \item Análisis de técnicas de IA \emph{Prompting}, respuesta automatizada.
+  \item Identificación de tecnologías y metodologías aplicables.
+\end{itemize} &
+Google Scholar, IEEE Xplore, Scopus, Zotero &
+Artículos científicos, libros, tesis, bases de datos académicas &
+Estado del arte, marco teórico y bibliografía seleccionada & \textbf{2 meses} \\ \hline
+
+\textbf{Análisis de requisitos y alcance} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Identificación de los requisitos funcionales y no funcionales.
+  \item Definición de los tipos de incidentes que serán detectados y mitigados.
+  \item Delimitación del alcance del sistema.
+\end{itemize} &
+Exacalidraw, Google Docs, Jira &
+Requisitos del proyecto, documentación técnica, casos de uso &
+Documento de requisitos y definición del alcance & \textbf{2 meses} \\ \hline
+
+\textbf{Diseño de arquitectura del sistema} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Diseño de la arquitectura general del sistema.
+  \item Definición de los componentes de detección, análisis y respuesta.
+  \item Diseño de la comunicación entre módulos.
+\end{itemize} &
+Draw.io, IcePanel, Mermaid, GitHub, AWS &
+Diagramas, documentación de arquitectura, especificaciones técnicas &
+Arquitectura del sistema y diagramas de diseño & \textbf{2 meses} \\ \hline
+
+\textbf{Diseño y preparación de datos} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Identificación y recopilación de conjuntos de datos de tráfico e incidentes.
+  \item Limpieza, transformación y etiquetado de los datos.
+\end{itemize} &
+Python, Pandas, NumPy, Notebook &
+Datasets de ciberseguridad, registros de eventos, datos de tráfico de red &
+Dataset preparado y \emph{pipeline} de procesamiento de datos & \textbf{2 meses} \\ \hline
+
+\textbf{Implementación de IA} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Selección e implementación del modelo de inteligencia artificial.
+  \item Pruebas y validación del modelo.
+  \item Evaluación de métricas de detección y clasificación.
+\end{itemize} &
+Python, Jupyter &
+Dataset preparado, recursos computacionales, modelos y algoritmos de IA &
+Modelo con API adecuado al proyecto & \textbf{2 meses} \\ \hline
+
+\textbf{Desarrollo de infraestructura de ciberseguridad} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Implementación de los componentes para monitoreo y captura de eventos.
+  \item Configuración de IDS, registros y mecanismos de comunicación.
+  \item Integración de los componentes de seguridad con el sistema.
+\end{itemize} &
+Linux, Docker, Python, NestJS, PostgreSQL, AWS &
+Servidor de pruebas, máquinas virtuales, tráfico de red, \emph{logs} de seguridad &
+Infraestructura de ciberseguridad funcional & \textbf{3 meses} \\ \hline
+
+\textbf{Desarrollo del módulo de detección} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Integración del modelo de IA con los eventos de seguridad.
+  \item Implementación de la detección y clasificación de incidentes.
+  \item Generación de alertas y registro de incidentes detectados.
+\end{itemize} &
+Python, FastAPI, PostgreSQL &
+LLM \emph{prompted}, eventos de seguridad, API y base de datos &
+Módulo de detección de incidentes funcional & \textbf{2 meses} \\ \hline
+
+\textbf{Desarrollo del módulo de respuesta automática} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Diseño de reglas y mecanismos de respuesta.
+  \item Implementación de acciones automáticas ante incidentes detectados.
+  \item Integración con los mecanismos de seguridad y registro de acciones.
+\end{itemize} &
+Python, FastAPI, Docker, APIs de seguridad &
+\emph{Playbooks} de respuesta, reglas de seguridad, registros de incidentes &
+Módulo de respuesta automática funcional & \textbf{2 meses} \\ \hline
+
+\textbf{Integración, pruebas y validación} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Integración de todos los módulos del sistema.
+  \item Ejecución de pruebas funcionales y de seguridad.
+  \item Validación de la detección y respuesta ante diferentes escenarios de ataque.
+\end{itemize} &
+Pytest, Postman, Docker, Git &
+Casos de prueba, escenarios de ataque, métricas de evaluación &
+Sistema integrado, resultados de pruebas y validación & \textbf{1 mes} \\ \hline
+
+\textbf{Documentación, correcciones y presentación} &
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+  \item Elaboración de la documentación final.
+  \item Corrección de errores y ajustes finales.
+  \item Preparación de la presentación y defensa del proyecto.
+\end{itemize} &
+Microsoft Word/Google Docs, \LaTeX, PowerPoint, Git &
+Documentación del proyecto, resultados, diagramas y evidencias &
+Documento final de titulación y presentación & \textbf{1 mes} \\ \hline
+\end{longtable}
+
+\section{Cronograma}
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{%
+    \includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/image5.png}%
+  }
+  \caption{Cronograma del proyecto. Elaboración propia.}
+  \label{fig:cronograma}
+\end{figure}
+
+%=============================================================
+% CAPÍTULO II: MARCO TEÓRICO O REFERENCIAL
+% (Máximo 10 páginas / 5 hojas)
+%=============================================================
+\chapter{Marco Teórico o Referencial}
+\label{cap:marco_teorico}
+
+% Límite reglamentario: máximo 10 páginas (5 hojas).
+\textit{[En este capítulo se desarrollan los fundamentos conceptuales, tecnologías de seguridad de la información, modelos de inteligencia artificial y el estado del arte que sustentan el proyecto.]}
+
+%=============================================================
+% CAPÍTULO III: ÁREA DE APLICACIÓN
+% (Máximo 6 páginas / 3 hojas)
+%=============================================================
+\chapter{Área de Aplicación}
+\label{cap:area_aplicacion}
+
+% Límite reglamentario: máximo 6 páginas (3 hojas).
+\textit{[En este capítulo se describe el entorno organizacional, contexto institucional y la infraestructura tecnológica específica donde se aplica y valida la herramienta inteligente.]}
+
+%=============================================================
+% CAPÍTULO IV: METODOLOGÍA O DESARROLLO DEL PROYECTO
+% (Máximo 114 páginas / 57 hojas)
+%=============================================================
+\chapter{Metodología o Desarrollo del Proyecto}
+\label{cap:desarrollo_proyecto}
+
+% Límite reglamentario: máximo 114 páginas (57 hojas).
+\textit{[En este capítulo se detallan la ingeniería de software, arquitectura del sistema, ingeniería de datos, modelos de IA entrenados, diseño de playbooks, implementación y resultados experimentales.]}
+
+%=============================================================
+% CAPÍTULO V: CONCLUSIONES Y RECOMENDACIONES
+% (Máximo 2 páginas / 1 hoja)
+%=============================================================
+\chapter{Conclusiones y Recomendaciones}
+\label{cap:conclusiones_recomendaciones}
+
+% Límite reglamentario: máximo 2 páginas (1 hoja).
+
+\section{Conclusiones}
+\textit{[Conclusiones derivadas de los objetivos cumplidos, métricas de rendimiento y validación experimental del sistema.]}
+
+\section{Recomendaciones}
+\textit{[Recomendaciones y sugerencias para la continuidad, optimización y escalabilidad del proyecto en futuros trabajos.]}
+
+%=============================================================
+% BIBLIOGRAFÍA (Estilo APA)
+% (Máximo 2 páginas / 1 hoja)
+%=============================================================
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{BIBLIOGRAFÍA}
+\chapter*{Bibliografía}
+
+\begingroup
+\setlength{\parindent}{-0.75cm}
+\setlength{\leftskip}{0.75cm}
+\setlength{\parskip}{6pt}
+\raggedright
+
+Karlzén, H., \& Sommestad, T. (2023). Automatic incident response solutions: A review of proposed solutions' input and output. \emph{Proceedings of the 18th International Conference on Availability, Reliability and Security (ARES 2023)}, 37, 1--9. \url{https://doi.org/10.1145/3600160.3605066}
+
+Farzaan, M. A. M., Chahine Ghanem, M., El-Hajjar, A., \& Ratnayake, D. N. (2024). AI-enabled system for efficient and effective cyber incident detection and response in cloud environments. arXiv. \url{https://doi.org/10.48550/arXiv.2404.05602}
+
+Kremer, R., Wudali, P. N., Momiyama, S., Araki, T., Furukawa, J., Elovici, Y., \& Shabtai, A. (2023). IC-SECURE: Intelligent system for assisting security experts in generating playbooks for automated incident response. arXiv. \url{https://arxiv.org/abs/2311.03825}
+
+Lee, W., Fan, W., Miller, M., Stolfo, S. J., \& Zadok, E. (2002). Toward cost-sensitive modeling for intrusion detection and response. \emph{Journal of Computer Security}, 10(1--2), 5--22. \url{https://doi.org/10.3233/JCS-2002-101-202}
+
+PHOENI2X Consortium. (2023). PHOENI2X -- A European cyber resilience framework with artificial-intelligence-assisted orchestration, automation \& response capabilities for business continuity and recovery, incident response, and information exchange. \emph{2023 IEEE International Conference on Cyber Security and Resilience}. \url{https://doi.org/10.1109/CSR57506.2023.10224995}
+
+Spring, J. M., \& Illari, P. (2021). Review of human decision-making during computer security incident analysis. \emph{Digital Threats: Research and Practice}, 2(2), Article 11. \url{https://doi.org/10.1145/3427787}
+
+Xu, Z., Wu, Y., Wang, S., Gao, J., Qiu, T., Wang, Z., Wan, H., \& Zhao, X. (2025). \emph{Deep learning-based intrusion detection systems: A survey}. arXiv. \url{https://arxiv.org/abs/2504.07839}
+
+Yang, W., Acuto, A., Zhou, Y., \& Wojtczak, D. (2026). A survey for deep reinforcement learning based network intrusion detection. \emph{Applied AI Letters}, 7(2), e70026. \url{https://doi.org/10.1002/ail2.70026}
+
+Ogunseyi, T. B., Thiyagarajan, G., He, H., Bist, V., \& Du, Z. (2026). Performance analysis of explainable deep learning-based intrusion detection systems for IoT networks: A systematic review. \emph{Sensors}, 26(2), 363. \url{https://doi.org/10.3390/s26020363}
+
+\endgroup
+
+%=============================================================
+% ANEXOS
+% (Máximo 12 páginas / 6 hojas)
+%=============================================================
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{ANEXOS}
+\chapter*{Anexos}
+
+% Límite reglamentario: máximo 12 páginas (6 hojas).
+% DVD de Anexos (opcional): planos, diagramas, fotos, imágenes, esquemas,
+% cuestionarios, código fuente, pruebas, etc.
+
+\textit{[Sección destinada a anexos documentales: especificaciones técnicas detalladas, configuraciones de infraestructura, instrumentos de prueba y código fuente complementario.]}
+
+\vspace{1cm}
+\textbf{Nota sobre DVD de Anexos (opcional):}\par
+\textit{Los recursos digitales complementarios (código fuente completo, datasets procesados, grabaciones de pruebas, esquemas de despliegue y scripts de automatización) pueden adjuntarse en el medio digital o repositorio correspondiente.}
+
+\end{document}
