@@ -1,0 +1,38 @@
+services:
+  sentinel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinel-vps
+    restart: unless-stopped
+    ports:
+      - "${PORT:-9000}:9000"
+    volumes:
+      # Persistent SQLite database and logs
+      - ./data:/app/data
+      # Mount host SSH authentication log in read-only mode
+      - /var/log/auth.log:/host/auth.log:ro
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PORT=9000
+      - HOST=0.0.0.0
+      - AUTH_LOG_PATH=${AUTH_LOG_PATH:-/host/auth.log}
+      - AUTO_BLOCK_DEFAULT=${AUTO_BLOCK_DEFAULT:-false}
+      - MIN_RISK_THRESHOLD=${MIN_RISK_THRESHOLD:-60}
+      # Google Gemini AI
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
+      # Telegram Bot Alert Channel
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      # SMTP Email Alert Channel
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - ALERT_EMAIL_TO=${ALERT_EMAIL_TO:-}
+      - ALERT_EMAIL_FROM=${ALERT_EMAIL_FROM:-}
+    cap_add:
+      - NET_ADMIN

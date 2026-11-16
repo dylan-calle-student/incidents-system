@@ -1,0 +1,28 @@
+# Virtual environment
+backend/venv/
+venv/
+.venv/
+
+# Node dependencies & Vite build cache
+frontend/node_modules/
+frontend/dist/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local databases & persistent data
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/
+*.db
+
+# Environment variables & secrets
+.env
+.env.local
+
+# Logs
+*.log

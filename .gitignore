@@ -1,0 +1,21 @@
+# Virtual environments
+**/venv/
+**/.venv/
+venv/
+.venv/
+
+# Node dependencies
+**/node_modules/
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# Local databases
+**/data/*.db
+**/data/*.sqlite
+*.db
+
+# Environment variables
+.env
+.env.local
