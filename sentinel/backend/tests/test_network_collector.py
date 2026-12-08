@@ -139,7 +139,13 @@ def test_background_noise_vs_port_scan_promotion(monkeypatch):
 
 
 def test_parse_ss_reverse_shell_and_ignore_normal_traffic():
-    # Bash reverse shell -> detected
+    # Bash reverse shell (ss -tnp state established format, without ESTAB column) -> detected
+    bash_established = '0 0 192.168.122.140:51234 192.168.122.1:4444 users:(("bash",pid=4242,fd=1))'
+    assert network_collector.parse_ss_reverse_shell_line(bash_established, self_pid=9999) == (
+        "192.168.122.1", 4444, 4242, "bash", 1
+    )
+
+    # Bash reverse shell (with ESTAB column) -> detected
     bash_line = 'ESTAB 0 0 192.168.122.140:51234 192.168.122.1:4444 users:(("bash",pid=4242,fd=1))'
     assert network_collector.parse_ss_reverse_shell_line(bash_line, self_pid=9999) == (
         "192.168.122.1", 4444, 4242, "bash", 1

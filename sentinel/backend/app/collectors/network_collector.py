@@ -70,7 +70,7 @@ SHELL_BINARIES = {"bash", "sh", "dash", "zsh", "ksh", "ash", "csh", "tcsh", "nc"
 INTERPRETER_BINARIES = {"python", "python3", "perl", "ruby", "php", "node", "java"}
 
 SS_LINE_PATTERN = re.compile(
-    r"^\S+\s+\d+\s+\d+\s+(\S+):(\d+)\s+(\S+):(\d+)\s+users:\((.+)\)\s*$"
+    r"^(?:\S+\s+)?\d+\s+\d+\s+(\S+):(\d+)\s+(\S+):(\d+)\s+users:\((.+)\)\s*$"
 )
 SS_PROC_PATTERN = re.compile(r'\("([^"]+)",pid=(\d+),fd=(\d+)\)')
 
