@@ -1,0 +1,105 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{DEDICATORIA Y AGRADECIMIENTOS}{\es@scroman {i}}{chapter*.1}%
+\contentsline {chapter}{ÍNDICE DE CONTENIDO}{\es@scroman {ii}}{section*.2}%
+\contentsline {chapter}{ÍNDICE DE FIGURAS Y TABLAS}{\es@scroman {vii}}{section*.4}%
+\contentsline {chapter}{FICHA RESUMEN DEL TRABAJO}{\es@scroman {xi}}{chapter*.7}%
+\contentsline {chapter}{ABSTRACT}{\es@scroman {xii}}{section*.8}%
+\contentsline {chapter}{\numberline {I}Introducción}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introducción}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Descripción del problema}{2}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Árbol de problemas}{2}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Árbol de soluciones}{2}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Problema central}{2}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3}Objetivos}{3}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Objetivo general}{3}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Objetivos específicos}{3}{subsection.1.3.2}%
+\contentsline {section}{\numberline {1.4}Área de conocimiento}{3}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Límites y alcances}{4}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Límites}{4}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Alcances}{4}{subsection.1.5.2}%
+\contentsline {section}{\numberline {1.6}Justificación}{5}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Justificación social}{5}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Justificación técnica}{6}{subsection.1.6.2}%
+\contentsline {subsection}{\numberline {1.6.3}Justificación económica}{6}{subsection.1.6.3}%
+\contentsline {section}{\numberline {1.7}Cuadro metodológico}{7}{section.1.7}%
+\contentsline {section}{\numberline {1.8}Cronograma}{9}{section.1.8}%
+\contentsline {chapter}{\numberline {II}Marco Teórico o Referencial}{10}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Área de conocimiento}{10}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Conceptos Fundamentales de Ciberseguridad}{10}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Gestión y Respuesta a Incidentes de Ciberseguridad (IR / SOAR / EDR)}{12}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Arquitectura de Red y Filtrado de Paquetes en el Núcleo Linux}{13}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Gestión de Procesos, Sesiones y Control de Acceso en Linux}{14}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.1.5}Inteligencia Artificial Generativa y Explicabilidad Forense (XAI)}{16}{subsection.2.1.5}%
+\contentsline {subsection}{\numberline {2.1.6}Canales de Notificación y Alerta Temprana}{18}{subsection.2.1.6}%
+\contentsline {subsection}{\numberline {2.1.7}Taxonomía de Amenazas en Servidores VPS según MITRE ATT\&CK}{18}{subsection.2.1.7}%
+\contentsline {subsection}{\numberline {2.1.8}Estado del Arte y Comparativa con Soluciones Existentes}{19}{subsection.2.1.8}%
+\contentsline {subsection}{\numberline {2.1.9}Principios de Defensa en Profundidad y Mínimo Privilegio}{20}{subsection.2.1.9}%
+\contentsline {subsection}{\numberline {2.1.10}Detección Híbrida: Ventana Deslizante y Razonamiento Semántico}{21}{subsection.2.1.10}%
+\contentsline {subsection}{\numberline {2.1.11}Conciencia Situacional, Geolocalización IP y Ruido de Fondo de Internet}{22}{subsection.2.1.11}%
+\contentsline {subsection}{\numberline {2.1.12}Técnicas de Escaneo de Puertos y Métodos de Detección en Linux}{22}{subsection.2.1.12}%
+\contentsline {section}{\numberline {2.2}Herramientas}{24}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Tecnologías de Interfaz de Usuario (Frontend)}{24}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Tecnologías de Servidor, Persistencia y Control de Versiones (Backend)}{25}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Protocolos de Comunicación y Presupuesto de Recursos}{26}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Metodología de desarrollo}{26}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Artefactos, Eventos y Planificación por Sprints}{29}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4}Herramientas de ciberseguridad}{29}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Herramientas Comunes de Ataque y Auditoría}{30}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}Despliegue}{31}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Comparativa Técnica de Plataformas de Despliegue}{33}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Ciclo de Vida como Servicio y Endurecimiento en Producción}{33}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Sistemas Reales Existentes y Referentes de la Industria}{34}{section.2.6}%
+\contentsline {chapter}{\numberline {III}Área de Aplicación}{36}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Lógica de Negocio}{36}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Política de Prioridad de Lista Blanca (Allowlist-First)}{36}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Correlación Temporal y Umbrales de Detección}{36}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Evaluación Híbrida de Riesgo y Contingencia Obligatoria}{36}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Contención Dual y Ciclo de Vida Reversible de Sanciones}{37}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Cálculo de Postura de Seguridad y Separación de Ruido}{37}{subsection.3.1.5}%
+\contentsline {section}{\numberline {3.2}Contexto de Despliegue: Servidores Virtuales Privados (VPS) y Nodos Cloud}{37}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Caracterización del Vector de Amenazas y Superficie de Exposición}{39}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Actores, Roles de Usuario y Escenarios Operativos}{40}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Requerimientos de Diseño y Alcance Evolutivo del Prototipo}{41}{section.3.5}%
+\contentsline {chapter}{\numberline {IV}Metodología o Desarrollo del Proyecto}{42}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Fase de Requerimientos}{42}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Requerimientos Funcionales}{42}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Requerimientos No Funcionales}{42}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Historias de Usuario (Product Backlog Inicial)}{42}{subsection.4.1.3}%
+\contentsline {section}{\numberline {4.2}Fase de Planificación}{42}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Fase de Diseño General del Sistema}{44}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Arquitectura General del Sistema Sentinel VPS}{44}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Modelo de Base de Datos y Diccionario de Datos}{47}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Diagrama de Flujo y Secuencia de Detección y Contención}{47}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Fase de Desarrollo de las Iteraciones}{49}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Desarrollo del Sprint 1: Núcleo de Ingesta, Persistencia y Ventana Deslizante}{49}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Desarrollo del Sprint 2: Motor Analítico IA, Contingencia Local y Playbooks de Expulsión}{50}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Desarrollo del Sprint 3: Interfaz Web SPA, Gestión de Listas y Alertas Multicanal}{50}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Desarrollo del Sprint 4: Geolocalización, Mapa Global, Ruido de Internet y Reportes PDF}{50}{subsection.4.4.4}%
+\contentsline {subsection}{\numberline {4.4.5}Capacidades Proyectadas y Hoja de Ruta Técnica (Evolución del Sistema)}{51}{subsection.4.4.5}%
+\contentsline {section}{\numberline {4.5}Módulo de Recolección e Ingestión de Eventos en Tiempo Real}{51}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Ingestión de Registros de Autenticación}{51}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Monitor de Sesiones Interactivas Multiplataforma (loginctl + who)}{52}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Detección de Ataques de Fuerza Bruta y Escaneo de Red}{52}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Lista Blanca de Direcciones IP Confiables (Allowlist)}{54}{subsection.4.5.4}%
+\contentsline {section}{\numberline {4.6}Motor de Análisis Inteligente, Explicabilidad Forense y Clasificación}{55}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Integración con Google Gemini API}{55}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Heurística Determinista de Contingencia (Offline Fallback)}{55}{subsection.4.6.2}%
+\contentsline {section}{\numberline {4.7}Módulo de Respuesta Automatizada y Playbooks de Contención Activa}{57}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Playbook de Notificaciones Multi-Canal}{57}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Playbook de Expulsión Forzosa de Sesiones Activas (Active Session Expulsion)}{57}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}Playbook de Bloqueo a Nivel de Kernel (Multi-Firewall Banning)}{58}{subsection.4.7.3}%
+\contentsline {subsection}{\numberline {4.7.4}Modelo de Delegación Granular de Privilegios (setup\_sudoers.sh)}{58}{subsection.4.7.4}%
+\contentsline {section}{\numberline {4.8}Interfaz de Usuario y Gestión Administrativa}{60}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}Módulos de Visualización Avanzada, Geolocalización y Reportes Ejecutivos}{61}{subsection.4.8.1}%
+\contentsline {section}{\numberline {4.9}Validación Experimental, Pruebas y Resultados}{65}{section.4.9}%
+\contentsline {subsection}{\numberline {4.9.1}Banco de Pruebas Automatizadas (Pytest)}{70}{subsection.4.9.1}%
+\contentsline {subsection}{\numberline {4.9.2}Simulación Controlada de Escenarios de Ataque}{70}{subsection.4.9.2}%
+\contentsline {subsection}{\numberline {4.9.3}Evaluación de Rendimiento Multiplataforma y Consumo de Recursos}{71}{subsection.4.9.3}%
+\contentsline {chapter}{\numberline {V}Conclusiones y Recomendaciones}{73}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Conclusiones}{73}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Recomendaciones}{75}{section.5.2}%
+\contentsline {chapter}{BIBLIOGRAFÍA}{77}{section*.60}%
+\contentsline {chapter}{ANEXO A: MANUAL DE USUARIO}{1}{section*.62}%
+\contentsline {chapter}{ANEXO B: MANUAL DE INSTALACIÓN}{1}{section*.67}%
+\contentsline {chapter}{ANEXO C: ESPECIFICACIÓN DE LA API REST DE SENTINEL VPS}{1}{section*.70}%
+\contentsline {chapter}{ANEXO D: SCRIPT DE CONFIGURACIÓN GRANULAR DE PRIVILEGIOS}{1}{section*.72}%

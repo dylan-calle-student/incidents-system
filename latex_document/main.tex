@@ -1,4 +1,4 @@
-\documentclass[11pt,letterpaper]{report}
+\documentclass[10pt,letterpaper]{report}
 
 %-------------------------------------------------------------
 % Encoding and Language
@@ -7,53 +7,58 @@
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-noquoting]{babel}
 
-% Keep default font as requested by user (Computer Modern)
+% Computer Modern 10pt (APA 7th ed. approved serif font for LaTeX)
 
 %-------------------------------------------------------------
-% Page Geometry & Margins
-% Tamaño carta: 21.59 cm x 27.94 cm
-% Márgenes: Izquierdo 3 cm, Derecho 2 cm, Superior 2 cm, Inferior 2 cm
+% Page Geometry & Margins (APA 7th Edition)
+% Letter size: 21.59 cm x 27.94 cm
+% Margins: 2.54 cm (1 inch) on all four sides
 %-------------------------------------------------------------
 \usepackage[
   letterpaper,
-  left=3cm,
-  right=2cm,
-  top=2cm,
-  bottom=2cm
+  left=2.54cm,
+  right=2.54cm,
+  top=2.54cm,
+  bottom=2.54cm
 ]{geometry}
 
 %-------------------------------------------------------------
-% Typography & Paragraph Formatting
-% Interlineado sencillo, espaciado posterior 6pt, sin sangría
+% Typography & Paragraph Formatting (APA 7th Edition)
+% Double line spacing, 0pt paragraph spacing, 1.27 cm first-line indent
 %-------------------------------------------------------------
 \usepackage{setspace}
-\singlespacing
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
+\usepackage{indentfirst}
+\setstretch{2.0}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
 
 %-------------------------------------------------------------
-% Headers & Footers
-% Numeración de página en el pie de página, centrado
+% Headers & Footers (APA 7th Edition)
+% Page number in top-right corner on all pages
 %-------------------------------------------------------------
 \usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\cfoot{\thepage}
+\rhead{\thepage}
 
 \fancypagestyle{plain}{%
   \fancyhf{}%
   \renewcommand{\headrulewidth}{0pt}%
   \renewcommand{\footrulewidth}{0pt}%
-  \cfoot{\thepage}%
+  \rhead{\thepage}%
 }
 
 %-------------------------------------------------------------
-% Titles and Subtitles Formatting (titlesec)
-% Títulos: Tamaño 12pt, solo letras mayúsculas, negrilla, centrado, ant 6pt, post 6pt
-% Subtítulos: Tamaño 11pt, negrilla, alineado a la izquierda, ant 6pt, post 6pt
-% Color: Negro
+% Titles and Subtitles Hierarchy (APA 7th Edition)
+% Same font size (12pt) throughout, bold, double-spaced
+% Level 1 (\chapter): Centered, Bold
+% Level 2 (\section): Left-aligned, Bold
+% Level 3 (\subsection): Left-aligned, Bold, Italic
+% Level 4 (\subsubsection): Indented 1.27 cm, Bold
 %-------------------------------------------------------------
 \usepackage{titlesec}
 
@@ -63,73 +68,111 @@
 \renewcommand{\thesubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
 \renewcommand{\thesubsubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
 
-% Títulos (Capítulos): 12pt, Mayúsculas, Negrilla, Centrado, Espaciado anterior 6pt, posterior 6pt
+% Level 1 (Chapters): Centered, Bold, same font size
 \titleformat{\chapter}[block]
-  {\fontsize{12pt}{14.4pt}\selectfont\bfseries\centering}
-  {\MakeUppercase{\chaptername\ \Roman{chapter}:}}
+  {\normalsize\bfseries\centering}
+  {\chaptername\ \Roman{chapter}:}
   {0.5em}
-  {\MakeUppercase}
+  {}
 
 \titleformat{name=\chapter,numberless}[block]
-  {\fontsize{12pt}{14.4pt}\selectfont\bfseries\centering}
+  {\normalsize\bfseries\centering}
   {}
   {0pt}
-  {\MakeUppercase}
+  {}
 
-\titlespacing*{\chapter}{0pt}{6pt}{6pt}
-\titlespacing*{name=\chapter,numberless}{0pt}{6pt}{6pt}
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{0pt}
 
-% Subtítulos (Nivel 1 - \section): 11pt, Negrilla, Izquierda, Espaciado anterior 6pt, posterior 6pt
+% Level 2 (\section): Left-aligned, Bold
 \titleformat{\section}[block]
-  {\fontsize{11pt}{13.2pt}\selectfont\bfseries\raggedright}
+  {\normalsize\bfseries\raggedright}
   {\thesection}
   {0.5em}
   {}
 
-\titlespacing*{\section}{0pt}{6pt}{6pt}
+\titlespacing*{\section}{0pt}{0pt}{0pt}
 
-% Subtítulos (Nivel 2 - \subsection): 11pt, Negrilla, Izquierda, Espaciado anterior 6pt, posterior 6pt
+% Level 3 (\subsection): Left-aligned, Bold, Italic
 \titleformat{\subsection}[block]
-  {\fontsize{11pt}{13.2pt}\selectfont\bfseries\raggedright}
+  {\normalsize\bfseries\itshape\raggedright}
   {\thesubsection}
   {0.5em}
   {}
 
-\titlespacing*{\subsection}{0pt}{6pt}{6pt}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
 
-% Subtítulos (Nivel 3 - \subsubsection): 11pt, Negrilla, Izquierda, Espaciado anterior 6pt, posterior 6pt
-\titleformat{\subsubsection}[block]
-  {\fontsize{11pt}{13.2pt}\selectfont\bfseries\raggedright}
+% Level 4 (\subsubsection): Indented 1.27 cm, Bold, Ending With a Period, Run-in
+\newcommand{\apaRunInPeriod}[1]{#1.}
+\titleformat{\subsubsection}[runin]
+  {\normalsize\bfseries}
   {\thesubsubsection}
   {0.5em}
-  {}
+  {\apaRunInPeriod}
 
-\titlespacing*{\subsubsection}{0pt}{6pt}{6pt}
+\titlespacing*{\subsubsection}{1.27cm}{0pt}{0.5em}
+
+% Level 5 (\paragraph): Indented 1.27 cm, Bold Italic, Ending With a Period, Run-in
+\titleformat{\paragraph}[runin]
+  {\normalsize\bfseries\itshape}
+  {}
+  {0pt}
+  {\apaRunInPeriod}
+
+\titlespacing*{\paragraph}{1.27cm}{0pt}{0.5em}
 
 %-------------------------------------------------------------
-% Figures, Tables, and Captions
-% Figura y cuadro centrados, con recuadro, formato de pie:
-% Figura [N]. [Descripción]. [Fuente]
+% Figures, Tables, and Captions (APA 7th Edition)
+% Number in bold on first line, Title in italics on second line,
+% left-aligned above the table/figure; no vertical borders on tables.
 %-------------------------------------------------------------
 \usepackage{graphicx}
 \usepackage{caption}
+\usepackage{booktabs}
 
 \captionsetup{
-  labelsep=period,
-  justification=centering,
-  font=small
+  position=top,
+  justification=raggedright,
+  singlelinecheck=false,
+  labelsep=newline,
+  labelfont=bf,
+  textfont=it,
+  font=normalsize
 }
-\captionsetup[figure]{name=Figura, labelfont=bf}
-\captionsetup[table]{name=Cuadro, labelfont=bf}
+\captionsetup[figure]{name=Figura}
+\captionsetup[table]{name=Tabla}
 
 % Spanish names for tables and indexes
 \addto\captionsspanish{%
-  \renewcommand{\tablename}{Cuadro}%
-  \renewcommand{\listtablename}{ÍNDICE DE CUADROS}%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\listtablename}{ÍNDICE DE TABLAS}%
   \renewcommand{\listfigurename}{ÍNDICE DE FIGURAS}%
   \renewcommand{\contentsname}{ÍNDICE DE CONTENIDO}%
   \renewcommand{\chaptername}{Capítulo}%
 }
+
+% Widen chapter number box in TOC so Roman numerals (III, IV) do not collide
+\makeatletter
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 1.0em \@plus\p@
+    \setlength\@tempdima{2.8em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+\renewcommand*\l@figure{\@dottedtocline{1}{1.5em}{3.6em}}
+\renewcommand*\l@table{\@dottedtocline{1}{1.5em}{3.6em}}
+% Align float-only pages to the top instead of vertically centering
+\@fptop=0pt
+\makeatother
 
 % Border configuration for figure recuadros
 \setlength{\fboxsep}{3pt}
@@ -146,7 +189,8 @@
 \usepackage{url}
 
 % Custom column type for longtable
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{ragged2e}
+\newcolumntype{L}[1]{>{\RaggedRight\hspace{0pt}\arraybackslash}p{#1}}
 
 %-------------------------------------------------------------
 % DOCUMENT BODY
@@ -162,9 +206,9 @@
   \includegraphics[height=2.8cm]{img/image3.png}\par
   \vspace{1.5cm}
   {\Large\bfseries UNIVERSIDAD MAYOR DE SAN SIMÓN\par}
-  \vspace{0.4cm}
+  \vspace{0.2cm}
   {\large\bfseries FACULTAD DE CIENCIAS Y TECNOLOGÍA\par}
-  \vspace{0.4cm}
+  \vspace{0.2cm}
   {\large\bfseries CARRERA DE INGENIERÍA DE SISTEMAS\par}
   \vspace{2.5cm}
   {\LARGE\bfseries SISTEMA INTELIGENTE PARA DETECTAR Y RESPONDER A INCIDENTES DE SEGURIDAD\par}
@@ -221,7 +265,7 @@
 
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{ÍNDICE DE FIGURAS Y CUADROS}
+\addcontentsline{toc}{chapter}{ÍNDICE DE FIGURAS Y TABLAS}
 \begingroup
 \let\clearpage\relax
 \listoffigures
@@ -265,6 +309,31 @@ El presente trabajo de grado desarrolla una herramienta inteligente diseñada pa
 
 \clearpage
 
+%-------------------------------------------------------------
+% ABSTRACT (English - APA 7th Edition)
+%-------------------------------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{ABSTRACT}
+\thispagestyle{plain}
+
+\begingroup
+\setstretch{2.0}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.27cm}
+
+\begin{center}
+\textbf{Abstract}
+\end{center}
+
+\noindent The proliferation of automated cyberattacks against exposed Virtual Private Servers (VPS) demands lightweight defense mechanisms capable of operating under strict hardware constraints. Enterprise SOAR and EDR platforms require several gigabytes of memory, making them impractical for single-node servers with 1 to 2 GB of RAM. This thesis presents Sentinel VPS, an autonomous, low-footprint incident detection and automated response agent built with Python, FastAPI, SQLite, and React 18 for Debian/Ubuntu and RHEL/Fedora Linux distributions. The system continuously monitors SSH authentication logs, \texttt{systemd-logind} sessions, and Netfilter firewall events to detect unauthorized logins, brute-force attacks, and port scans using sliding-window correlation. Events are evaluated by a hybrid engine combining Google Gemini API for natural-language forensic explainability (XAI) with a deterministic local heuristic fallback. Confirmed threats trigger multichannel Telegram and SMTP alerts alongside dual containment playbooks that terminate active TCP sockets via \texttt{SIGKILL} and insert kernel-level firewall rules under least-privilege \texttt{sudoers} delegation. Experimental validation demonstrated memory usage below 45 MB, sub-second containment, and a 100\% pass rate across 13 automated tests, complemented by GeoIP threat mapping, internet background-noise filtering, and executive PDF reporting.
+
+\emph{Keywords:} cybersecurity, incident response, explainable AI, Linux VPS, automated containment, Netfilter
+
+\endgroup
+
+\clearpage
+
 % Mainmatter page numbering in Arabic numerals
 \cleardoublepage
 \pagenumbering{arabic}
@@ -296,23 +365,23 @@ Las organizaciones tienen una capacidad finita para detectar, analizar y respond
 \subsection{Árbol de problemas}
 
 \begin{figure}[htbp]
+  \caption{Árbol de problemas. Elaboración propia.}
+  \label{fig:arbol_problemas}
   \centering
   \fbox{%
     \includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/image1.png}%
   }
-  \caption{Árbol de problemas. Elaboración propia.}
-  \label{fig:arbol_problemas}
 \end{figure}
 
 \subsection{Árbol de soluciones}
 
 \begin{figure}[htbp]
+  \caption{Árbol de soluciones. Elaboración propia.}
+  \label{fig:arbol_soluciones}
   \centering
   \fbox{%
     \includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/image2.png}%
   }
-  \caption{Árbol de soluciones. Elaboración propia.}
-  \label{fig:arbol_soluciones}
 \end{figure}
 
 \subsection{Problema central}
@@ -394,29 +463,34 @@ Por tanto, la propuesta constituye una oportunidad para aplicar conocimientos de
 Desde el punto de vista económico una reacción tardía ante un incidente de seguridad tendrá como resultado algunos costos relacionados con la interrupción de los servicios, la restauración del sistema, la pérdida de datos y el alto costo de los recursos humanos necesarios para analizar y neutralizar las amenazas. El sistema que se va a desarrollar tiene como objetivo la minimización de estos gastos a través de la automatización de los procedimientos repetitivos de detección, análisis y respuesta para permitir que los especialistas se concentren en los incidentes que requieren de la participación humana y de un análisis complejo. Además el desarrollo de la solución utilizando tecnologías y herramientas de software resultará en una implementación más barata y en experimentos en comparación con los sistemas comerciales especialmente para organizaciones con presupuestos limitados. Además la automatización de las reacciones ya establecidas conducirá a la minimización de los gastos relacionados con el manejo constante de los incidentes ya que es posible ejecutar algunos procedimientos de seguridad automáticamente y con prontitud.
 
 \section{Cuadro metodológico}
+\begingroup
+\singlespacing
 \small
 \setlength{\parskip}{0pt}
 \renewcommand{\arraystretch}{1.2}
-\setlength{\tabcolsep}{4pt}
-\begin{longtable}{|L{2.3cm}|L{4.4cm}|L{2.3cm}|L{2.4cm}|L{2.2cm}|L{1.1cm}|}
-\hline
-\textbf{Etapa} & \textbf{Actividades} & \textbf{Herramientas} & \textbf{Materiales / Recursos} & \textbf{Entregables} & \textbf{Tiempo est.} \\ \hline
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{L{2.8cm}L{3.8cm}L{2.3cm}L{2.5cm}L{2.3cm}L{1.25cm}}
+\caption{Cuadro metodológico. Elaboración propia.} \label{tab:cuadro_metodologico} \\
+\toprule
+\textbf{Etapa} & \textbf{Actividades} & \textbf{Herramientas} & \textbf{Materiales / Recursos} & \textbf{Entregables} & \textbf{Tiempo est.} \\
+\midrule
 \endfirsthead
 
-\hline
-\textbf{Etapa} & \textbf{Actividades} & \textbf{Herramientas} & \textbf{Materiales / Recursos} & \textbf{Entregables} & \textbf{Tiempo est.} \\ \hline
+\multicolumn{6}{l}{\textit{(Continuación de la Tabla \thetable)}} \\
+\toprule
+\textbf{Etapa} & \textbf{Actividades} & \textbf{Herramientas} & \textbf{Materiales / Recursos} & \textbf{Entregables} & \textbf{Tiempo est.} \\
+\midrule
 \endhead
 
-\hline
-\multicolumn{6}{|r|}{\small\textit{Continúa en la siguiente página\dots}} \\ \hline
+\midrule
+\multicolumn{6}{r}{\small\textit{Continúa en la siguiente página\dots}} \\
 \endfoot
 
-\hline
-\caption{Cuadro metodológico. Elaboración propia.} \label{tab:cuadro_metodologico} \\
+\bottomrule
 \endlastfoot
 
 \textbf{Investigación y revisión bibliográfica} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Revisión de artículos científicos relacionados con detección y respuesta automática a incidentes.
   \item Análisis de técnicas de IA \emph{Prompting}, respuesta automatizada.
   \item Identificación de tecnologías y metodologías aplicables.
@@ -426,7 +500,7 @@ Artículos científicos, libros, tesis, bases de datos académicas &
 Estado del arte, marco teórico y bibliografía seleccionada & \textbf{2 meses} \\ \hline
 
 \textbf{Análisis de requisitos y alcance} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Identificación de los requisitos funcionales y no funcionales.
   \item Definición de los tipos de incidentes que serán detectados y mitigados.
   \item Delimitación del alcance del sistema.
@@ -436,7 +510,7 @@ Requisitos del proyecto, documentación técnica, casos de uso &
 Documento de requisitos y definición del alcance & \textbf{2 meses} \\ \hline
 
 \textbf{Diseño de arquitectura del sistema} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Diseño de la arquitectura general del sistema.
   \item Definición de los componentes de detección, análisis y respuesta.
   \item Diseño de la comunicación entre módulos.
@@ -446,7 +520,7 @@ Diagramas, documentación de arquitectura, especificaciones técnicas &
 Arquitectura del sistema y diagramas de diseño & \textbf{2 meses} \\ \hline
 
 \textbf{Diseño y preparación de datos} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Identificación y recopilación de conjuntos de datos de tráfico e incidentes.
   \item Limpieza, transformación y etiquetado de los datos.
 \end{itemize} &
@@ -455,7 +529,7 @@ Datasets de ciberseguridad, registros de eventos, datos de tráfico de red &
 Dataset preparado y \emph{pipeline} de procesamiento de datos & \textbf{2 meses} \\ \hline
 
 \textbf{Implementación de IA} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Selección e implementación del modelo de inteligencia artificial.
   \item Pruebas y validación del modelo.
   \item Evaluación de métricas de detección y clasificación.
@@ -465,7 +539,7 @@ Dataset preparado, recursos computacionales, modelos y algoritmos de IA &
 Modelo con API adecuado al proyecto & \textbf{2 meses} \\ \hline
 
 \textbf{Desarrollo de infraestructura de ciberseguridad} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Implementación de los componentes para monitoreo y captura de eventos.
   \item Configuración de IDS, registros y mecanismos de comunicación.
   \item Integración de los componentes de seguridad con el sistema.
@@ -475,7 +549,7 @@ Servidor de pruebas, máquinas virtuales, tráfico de red, \emph{logs} de seguri
 Infraestructura de ciberseguridad funcional & \textbf{3 meses} \\ \hline
 
 \textbf{Desarrollo del módulo de detección} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Integración del modelo de IA con los eventos de seguridad.
   \item Implementación de la detección y clasificación de incidentes.
   \item Generación de alertas y registro de incidentes detectados.
@@ -485,7 +559,7 @@ LLM \emph{prompted}, eventos de seguridad, API y base de datos &
 Módulo de detección de incidentes funcional & \textbf{2 meses} \\ \hline
 
 \textbf{Desarrollo del módulo de respuesta automática} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Diseño de reglas y mecanismos de respuesta.
   \item Implementación de acciones automáticas ante incidentes detectados.
   \item Integración con los mecanismos de seguridad y registro de acciones.
@@ -495,7 +569,7 @@ Python, FastAPI, Docker, APIs de seguridad &
 Módulo de respuesta automática funcional & \textbf{2 meses} \\ \hline
 
 \textbf{Integración, pruebas y validación} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Integración de todos los módulos del sistema.
   \item Ejecución de pruebas funcionales y de seguridad.
   \item Validación de la detección y respuesta ante diferentes escenarios de ataque.
@@ -505,25 +579,26 @@ Casos de prueba, escenarios de ataque, métricas de evaluación &
 Sistema integrado, resultados de pruebas y validación & \textbf{1 mes} \\ \hline
 
 \textbf{Documentación, correcciones y presentación} &
-\begin{itemize}[leftmargin=*,nosep,after=\vspace{-\baselineskip}]
+\begin{itemize}[leftmargin=*,nosep,after=\vspace{2pt}]
   \item Elaboración de la documentación final.
   \item Corrección de errores y ajustes finales.
   \item Preparación de la presentación y defensa del proyecto.
 \end{itemize} &
 Microsoft Word/Google Docs, \LaTeX, PowerPoint, Git &
 Documentación del proyecto, resultados, diagramas y evidencias &
-Documento final de titulación y presentación & \textbf{1 mes} \\ \hline
+Documento final de titulación y presentación & \textbf{1 mes} \\
 \end{longtable}
+\endgroup
 
 \section{Cronograma}
 
 \begin{figure}[htbp]
+  \caption{Cronograma del proyecto. Elaboración propia.}
+  \label{fig:cronograma}
   \centering
   \fbox{%
     \includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/image5.png}%
   }
-  \caption{Cronograma del proyecto. Elaboración propia.}
-  \label{fig:cronograma}
 \end{figure}
 
 %=============================================================
@@ -533,8 +608,685 @@ Documento final de titulación y presentación & \textbf{1 mes} \\ \hline
 \chapter{Marco Teórico o Referencial}
 \label{cap:marco_teorico}
 
-% Límite reglamentario: máximo 10 páginas (5 hojas).
-\textit{[En este capítulo se desarrollan los fundamentos conceptuales, tecnologías de seguridad de la información, modelos de inteligencia artificial y el estado del arte que sustentan el proyecto.]}
+\section{Área de conocimiento}
+
+El desarrollo del prototipo Sentinel VPS se fundamenta en pilares teóricos pertenecientes al dominio de la ciberseguridad defensiva, las pruebas de penetración, la administración de sistemas operativos tipo UNIX/Linux y la inteligencia artificial aplicada.
+
+\subsection{Conceptos Fundamentales de Ciberseguridad}
+
+Antes de abordar las arquitecturas de detección y contención, resulta indispensable establecer las definiciones base que articulan la seguridad ofensiva y defensiva en servidores expuestos (Stallings \& Brown, 2018; Weidman, 2014):
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Pruebas de Penetración (\emph{Pentesting}):} Evaluación autorizada y metódica de la seguridad de un sistema informático mediante la simulación controlada de ataques reales, con el objetivo de identificar debilidades antes de que sean explotadas por actores maliciosos (Engebretson, 2013; Weidman, 2014). En el marco de esta investigación, el \emph{pentesting} se concibe como el mecanismo empírico indispensable para validar si un agente defensivo reacciona efectivamente ante intrusiones reales y no únicamente ante pruebas sintéticas.
+  \item \textbf{Escaneo (\emph{Scanning}):} Proceso activo de sondeo de red mediante el envío de paquetes estructurados para descubrir equipos activos, puertos abiertos, servicios en ejecución y versiones de software susceptibles de contener fallos (Engebretson, 2013; Lyon, 2009). Desde la perspectiva del presente proyecto, se define como la huella temprana de reconocimiento que antecede a casi todo intento de compromiso en un servidor VPS expuesto y que permite activar defensas preventivas antes de la explotación.
+  \item \textbf{Vulnerabilidad:} Debilidad técnica en el diseño, implementación o configuración de un sistema (como credenciales débiles, servicios expuestos o software desactualizado) que puede ser aprovechada para comprometer su seguridad (Pfleeger et al., 2015; Stallings \& Brown, 2018). Operativamente, se entiende en este trabajo como toda condición latente de exposición en servicios como SSH o puertos de bases de datos que amplía la superficie de ataque del nodo.
+  \item \textbf{Exploit y Carga Útil (\emph{Payload}):} Un \emph{exploit} es un fragmento de código o secuencia de comandos diseñada para aprovechar una vulnerabilidad específica; el \emph{payload} es la acción que se ejecuta tras el éxito de la explotación, como abrir una consola remota (\emph{reverse shell}) o elevar privilegios (Kennedy et al., 2011; Weidman, 2014). En términos propios del sistema desarrollado, representan la materialización técnica de una intrusión activa que debe ser neutralizada mediante el cierre inmediato de procesos y sockets.
+  \item \textbf{Ataque de Fuerza Bruta:} Técnica de ensayo y error automatizada que prueba sistemáticamente miles de combinaciones de usuarios y contraseñas hasta obtener acceso legítimo a un servicio de autenticación como SSH (Pfleeger et al., 2015; Stallings \& Brown, 2018). Para Sentinel VPS, se define operativamente como la superación de un umbral de intentos fallidos dentro de una ventana temporal acotada desde una misma dirección origen.
+  \item \textbf{IDS / IPS / EDR:} Un Sistema de Detección de Intrusiones (IDS) monitorea eventos y genera alertas; un Sistema de Prevención (IPS) bloquea activamente el tráfico malicioso en línea; y una solución EDR (\emph{Endpoint Detection and Response}) supervisa procesos, sesiones y comportamiento directamente en el host final (National Institute of Standards and Technology, 2012; Stallings \& Brown, 2018). Desde el enfoque de esta tesis, el prototipo fusiona la visibilidad de un IDS con la capacidad reactiva de un IPS y el control de sesiones de un EDR en un único agente liviano.
+  \item \textbf{SIEM y SOAR:} Plataformas que centralizan registros de múltiples fuentes (SIEM) y automatizan la ejecución de respuestas coordinadas mediante \emph{playbooks} (Karlzén \& Sommestad, 2023; PHOENI2X Consortium, 2023). En el contexto de servidores independientes, se redefine este concepto como una orquestación autónoma sin infraestructura distribuida pesada.
+  \item \textbf{Falso Positivo y Falso Negativo:} Un falso positivo ocurre cuando una actividad legítima del administrador es clasificada erróneamente como ataque; un falso negativo sucede cuando una intrusión real pasa inadvertida por el sistema de detección (Lee et al., 2002; Ogunseyi et al., 2026). Para este proyecto, equilibrar ambos errores significa proteger al administrador mediante listas blancas (\emph{Allowlist}) sin relajar la vigilancia sobre conexiones desconocidas.
+\end{itemize}
+
+La Figura \ref{fig:mapa_conceptos_ciberseguridad} sintetiza mediante un mapa conceptual la interrelación entre estos conceptos fundamentales.
+
+\begin{figure}[htbp]
+  \caption{Mapa conceptual de los conceptos fundamentales de ciberseguridad en servidores VPS. Elaboración propia.}
+  \label{fig:mapa_conceptos_ciberseguridad}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/1mapa_conceptual_conceptos_ciberseguridad.jpeg}}
+\end{figure}
+
+\subsection{Gestión y Respuesta a Incidentes de Ciberseguridad (IR / SOAR / EDR)}
+
+La gestión de incidentes de seguridad de la información constituye un proceso sistemático destinado a detectar, contener, erradicar y recuperarse de eventos que comprometen la confidencialidad, integridad o disponibilidad de los activos tecnológicos. De acuerdo con la guía estándar NIST SP 800-61 Rev. 2 (National Institute of Standards and Technology, 2012), el ciclo de vida de un incidente comprende cuatro fases fundamentales: preparación, detección y análisis, contención, erradicación y recuperación, y actividades posteriores al incidente.
+
+En las infraestructuras corporativas tradicionales, este ciclo se apoya en plataformas de Orquestación, Automatización y Respuesta de Seguridad (\emph{Security Orchestration, Automation and Response} - SOAR) y soluciones de Detección y Respuesta en Endpoint (\emph{Endpoint Detection and Response} - EDR). Estas soluciones permiten articular flujos de trabajo programados denominados \emph{playbooks}, los cuales traducen procedimientos operativos en secuencias automatizadas de respuesta técnica (Karlzén \& Sommestad, 2023; PHOENI2X Consortium, 2023). En síntesis propia de este estudio, la respuesta automatizada a incidentes en nodos VPS puede definirse como la capacidad de un agente local autónomo para ejecutar el ciclo completo de detección, evaluación y contención en espacio de núcleo en cuestión de milisegundos, prescindiendo de la intervención humana inmediata.
+
+Sin embargo, los sistemas comerciales y empresariales (tales como Splunk SOAR, Palo Alto Cortex XSOAR o Wazuh) presentan una marcada desventaja cuando se analizan desde la perspectiva de pequeños servidores virtuales privados (VPS) o nodos independientes en la nube. Dichas soluciones demandan arquitecturas distribuidas, clústeres de bases de datos pesadas (por ejemplo, Elasticsearch u OpenSearch) y consumos de memoria RAM que superan frecuentemente los 4 a 8 GB. Para organizaciones con presupuestos reducidos o profesionales que gestionan servidores VPS con capacidades de hardware limitadas (1 vCPU y 1 a 2 GB de RAM), la implementación de estos ecosistemas resulta técnicamente inviable, evidenciando una brecha que demanda agentes de seguridad livianos, autónomos y de bajo consumo.
+
+La Figura \ref{fig:ciclo_nist} ilustra las cuatro fases del ciclo estándar NIST SP 800-61 y su automatización mediante flujos \emph{playbook}.
+
+\begin{figure}[htbp]
+  \caption{Ciclo de vida de respuesta a incidentes (NIST SP 800-61) integrado con automatización SOAR. Elaboración propia.}
+  \label{fig:ciclo_nist}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{CICLO DE GESTIÓN DE INCIDENTES (NIST SP 800-61 REV. 2)} \par\vspace{0.5em}
+  \centering
+  \begin{tabular}{cccc}
+    \fbox{\parbox{0.19\linewidth}{\centering \textbf{1. Preparación} \\ \footnotesize{Reglas, listas blancas y alertas}}} &
+    $\longrightarrow$ &
+    \fbox{\parbox{0.19\linewidth}{\centering \textbf{2. Detección} \\ \footnotesize{Colectores SSH, red y análisis XAI}}} &
+    $\longrightarrow$
+  \end{tabular} \par\vspace{0.4em}
+  \begin{tabular}{cccc}
+    \fbox{\parbox{0.19\linewidth}{\centering \textbf{4. Post-Incidente} \\ \footnotesize{Auditoría, reportes PDF y métricas}}} &
+    $\longleftarrow$ &
+    \fbox{\parbox{0.19\linewidth}{\centering \textbf{3. Contención} \\ \footnotesize{\emph{Playbook}: bloqueo IP y \texttt{SIGKILL}}}} &
+    \phantom{$\longrightarrow$}
+  \end{tabular} \par\vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\subsection{Arquitectura de Red y Filtrado de Paquetes en el Núcleo Linux}
+
+En los sistemas operativos basados en Linux, la inspección y manipulación de paquetes de red se efectúa en el espacio de núcleo a través del subsistema \emph{Netfilter} (Love, 2010). Este subsistema proporciona ganchos (\emph{hooks}) en puntos clave de la pila de red (PREROUTING, INPUT, FORWARD, OUTPUT y POSTROUTING), permitiendo interceptar y aplicar decisiones de filtrado (ACCEPT, DROP, REJECT) antes de que los paquetes alcancen el espacio de usuario.
+
+Para interactuar con \emph{Netfilter}, coexisten diversas herramientas en el espacio de usuario, cuya adopción varía según la distribución Linux instalada (Nemeth et al., 2017):
+\begin{itemize}[leftmargin=*]
+  \item \textbf{iptables / nftables:} Representa la interfaz tradicional de configuración de tablas y cadenas de reglas en el núcleo. Aunque ofrece control absoluto, su sintaxis es compleja y carece de integración directa con eventos dinámicos del sistema.
+  \item \textbf{UFW (Uncomplicated Firewall):} Herramienta predominante en sistemas Debian y Ubuntu. Opera como un frontal simplificado que gestiona reglas persistentes en archivos de texto estructurado (\path{/etc/ufw/user.rules}), permitiendo la inserción ordenada de reglas de denegación con alta prioridad.
+  \item \textbf{Firewalld:} Demonio de cortafuegos dinámico adoptado como estándar en la familia Red Hat, Fedora, CentOS y Amazon Linux. Se diferencia de UFW al gestionar el filtrado mediante zonas de red y permitir la adición de reglas enriquecidas (\emph{rich rules}) en caliente sin reiniciar conexiones activas, manteniendo persistencia mediante directivas XML.
+\end{itemize}
+
+El bloqueo efectivo de un atacante a nivel de red requiere que el agente de seguridad identifique con precisión la herramienta de cortafuegos en ejecución y aplique las directivas directamente en el núcleo, impidiendo que el tráfico malicioso consuma recursos del servidor (Figura \ref{fig:cuadro_sinoptico_netfilter} y Figura \ref{fig:netfilter_hooks}).
+
+\begin{figure}[htbp]
+  \caption{Cuadro sinóptico de la arquitectura de red y cortafuegos en el núcleo Linux (Netfilter). Elaboración propia.}
+  \label{fig:cuadro_sinoptico_netfilter}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/2.cuadro_sinoptico.jpeg}}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Flujo de filtrado de paquetes en el subsistema Netfilter del núcleo Linux. Elaboración propia.}
+  \label{fig:netfilter_hooks}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{INTERCEPTACIÓN DE TRÁFICO EN NETFILTER (ESPACIO DE NÚCLEO)} \par\vspace{0.5em}
+  \centering
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{TRÁFICO ENTRANTE (\texttt{eth0})} $\longrightarrow$ \textbf{PREROUTING} $\longrightarrow$ \textbf{Decisión de Enrutamiento}}} \par
+  \vspace{0.3em}
+  $\Big\downarrow$ \footnotesize{(Paquetes destinados al servidor local)} \par
+  \vspace{0.3em}
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{GANCHO INPUT (Reglas UFW / Firewalld / iptables)} \\ \footnotesize{IP en lista negra $\longrightarrow$ \textbf{DROP} inmediato en núcleo \quad | \quad IP legítima $\longrightarrow$ \textbf{ACCEPT}}}} \par
+  \vspace{0.3em}
+  $\Big\downarrow$ \footnotesize{(Solo tráfico autorizado)} \par
+  \vspace{0.3em}
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{ESPACIO DE USUARIO (Servicios: OpenSSH :22, Sentinel :9000)}}} \par
+  \vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\subsection{Gestión de Procesos, Sesiones y Control de Acceso en Linux}
+
+El acceso remoto administrativo a servidores Linux se realiza casi universalmente a través del protocolo OpenSSH (\texttt{sshd}). Comprender su arquitectura de procesos resulta indispensable para los mecanismos de contención activa (Nemeth et al., 2017):
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Separación de Privilegios (\emph{Privilege Separation}):} Al recibir una conexión, el proceso maestro de \texttt{sshd} (ejecutado con UID 0, \texttt{root}) bifurca un proceso hijo privilegiado (\texttt{sshd [priv]}), el cual gestiona la autenticación mediante el subsistema PAM (\emph{Pluggable Authentication Modules}). Tras autenticar al usuario, se genera un trabajador no privilegiado (\texttt{sshd-session}) que inicia el intérprete de comandos (\emph{shell}) asignado al usuario en un pseudoterminal TTY (\texttt{pts/N}).
+  \item \textbf{Evolución del Rastreo de Sesiones: De utmp a systemd-logind:} Históricamente, las sesiones interactivas se registraban en el archivo de estructura fija \texttt{/var/run/utmp}, consultado por comandos tradicionales como \texttt{who} y \texttt{w}. No obstante, distribuciones modernas como Fedora 40+, RHEL 9 y Amazon Linux 2023 han deprecado y deshabilitado \texttt{utmp} debido a problemas de concurrencia y limitaciones arquitectónicas (como el problema del año 2038). En su lugar, el gestor de sesiones \texttt{systemd-logind} centraliza el seguimiento a través del bus de sistema D-Bus y asigna a cada sesión una unidad de alcance (\emph{scope}) dentro de los grupos de control (\emph{cgroups v2}).
+  \item \textbf{Inspección y Desconexión de Sockets TCP:} El comando \texttt{ss} (\emph{socket statistics}) permite inspeccionar en el pseudo-sistema de archivos \texttt{/proc} las conexiones activas en el puerto 22. Cuando se requiere expulsar a un intruso, no basta con aplicar una regla de cortafuegos; es necesario enviar una señal forzosa \texttt{SIGKILL} (señal POSIX 9) a los procesos de la sesión y a los descriptores de archivo del socket TCP, cerrando inmediatamente la conexión establecida (Love, 2010).
+\end{enumerate}
+
+La Figura \ref{fig:openssh_sesion} esquematiza la jerarquía de procesos de OpenSSH, su registro en \texttt{systemd-logind} y la secuencia de expulsión forzosa.
+
+\begin{figure}[htbp]
+  \caption{Arquitectura de sesiones OpenSSH en Linux y mecanismo de expulsión activa. Elaboración propia.}
+  \label{fig:openssh_sesion}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{JERARQUÍA DE SESIÓN OPENSSH Y EXPULSIÓN (\texttt{systemd-logind})} \par\vspace{0.5em}
+  \centering
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{Proceso Maestro \texttt{sshd} (UID 0 / root)} $\longrightarrow$ \textbf{\texttt{sshd [priv]} (Autenticación PAM)}}} \par
+  \vspace{0.3em}
+  $\Big\downarrow$ \footnotesize{(Sesión asignada a grupo de control \texttt{cgroups v2})} \par
+  \vspace{0.3em}
+  \begin{tabular}{ccc}
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Trabajador \texttt{sshd-session}} \\ \footnotesize{Pseudoterminal \texttt{pts/N} + Shell}}} &
+    $\longleftrightarrow$ &
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Registro \texttt{systemd-logind}} \\ \footnotesize{Rastreo D-Bus (\texttt{loginctl}) + Socket \texttt{ss}}}}
+  \end{tabular} \par
+  \vspace{0.3em}
+  $\Big\downarrow$ \footnotesize{(Ante intrusión: Terminación forzosa)} \par
+  \vspace{0.3em}
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{Contención Activa:} \texttt{loginctl terminate-session} + Señal \texttt{SIGKILL} (9) + Regla Firewall}} \par
+  \vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\subsection{Inteligencia Artificial Generativa y Explicabilidad Forense (XAI)}
+
+La aplicación de modelos de lenguaje de gran escala (LLM) y técnicas modernas de aprendizaje automático en ciberseguridad representa un cambio de paradigma respecto a las reglas estáticas y firmas heurísticas (Farzaan et al., 2024; Kremer et al., 2023; Xu et al., 2025; Yang et al., 2026). Modelos avanzados como Google Gemini (\texttt{gemini-1.5-flash} y \texttt{gemini-1.5-pro}) poseen la capacidad de interpretar registros desestructurados, comprender el contexto semántico de un evento de seguridad y sintetizar hipótesis forenses en milisegundos.
+
+En entornos de respuesta a incidentes, la Inteligencia Artificial Explicable (\emph{Explainable AI} - XAI) resulta crítica (Ogunseyi et al., 2026; Spring \& Illari, 2021). Un sistema automatizado no debe operar como una caja negra; el analista de seguridad necesita comprender la justificación técnica que fundamenta una decisión de contención. En definición propia del autor, la XAI aplicada a la defensa de servidores constituye el puente interpretativo que convierte registros técnicos crípticos en dictámenes auditables y comprensibles tanto para especialistas en sistemas como para personal directivo no técnico. Mediante técnicas de ingeniería de \emph{prompts} estructurados, es posible condicionar al modelo para que devuelva una evaluación probabilística estructurada (puntuación de riesgo del 0 al 100, categoría de severidad) acompañada de una explicación forense en lenguaje natural que describa los vectores de ataque involucrados y las acciones correctivas recomendadas.
+
+Asimismo, la robustez del sistema exige diseñar mecanismos de contingencia (\emph{fallback}) deterministas: si el servicio de IA externa no se encuentra disponible (por fallos de conectividad o límites de cuota), el agente debe aplicar reglas heurísticas locales preconfiguradas garantizando que el servidor permanezca protegido en todo momento (Figura \ref{fig:flujo_xai}).
+
+\begin{figure}[htbp]
+  \caption{Flujo de evaluación forense explicable (XAI) con contingencia heurística local. Elaboración propia.}
+  \label{fig:flujo_xai}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{ARQUITECTURA DE EVALUACIÓN HÍBRIDA (XAI + FALLBACK)} \par\vspace{0.5em}
+  \centering
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{Evento Crudo + Contexto IP} (\emph{Prompt} Estructurado)}} \par
+  \vspace{0.3em}
+  $\Big\downarrow$ \par
+  \vspace{0.3em}
+  \begin{tabular}{ccc}
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Camino Principal: Gemini API} \\ \footnotesize{Score 0--100 + Explicación Forense XAI}}} &
+    \footnotesize{o si falla} &
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Contingencia: Motor Heurístico} \\ \footnotesize{Reglas deterministas locales sin latencia}}}
+  \end{tabular} \par
+  \vspace{0.3em}
+  $\Big\downarrow$ \par
+  \vspace{0.3em}
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{Dictamen Unificado:} Severidad, Puntaje de Riesgo, Justificación y Acción Recomendada}} \par
+  \vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\subsection{Canales de Notificación y Alerta Temprana}
+
+La comunicación inmediata ante un incidente es un pilar esencial en la respuesta operativa. En infraestructuras de menor escala, la integración con plataformas de mensajería instantánea como Telegram, mediante la API de Bots oficial con cifrado TLS en tránsito, permite a los administradores recibir alertas en tiempo real en sus dispositivos móviles con formato enriquecido (Markdown). De forma complementaria, el protocolo SMTP (\emph{Simple Mail Transfer Protocol}) asegura el envío de registros formales a las cuentas de correo corporativas para fines de auditoría y archivo histórico (Figura \ref{fig:canales_alerta}).
+
+\begin{figure}[htbp]
+  \caption{Esquema de despacho de alertas tempranas multicanal. Elaboración propia.}
+  \label{fig:canales_alerta}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{DESPACHO ASINCRÓNICO DE ALERTAS TEMPRANAS} \par\vspace{0.5em}
+  \centering
+  \fbox{\parbox{0.60\linewidth}{\centering \textbf{Incidente Validado (Severidad HIGH / CRITICAL)}}} \par
+  \vspace{0.3em}
+  $\swarrow$ \hspace{3.2cm} $\searrow$ \par
+  \vspace{0.3em}
+  \begin{tabular}{cc}
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Bot Telegram (HTTPS / TLS)} \\ \footnotesize{Notificación móvil instantánea (< 1 s)}}} &
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Servidor SMTP (TLS / STARTTLS)} \\ \footnotesize{Respaldo formal y auditoría por correo}}}
+  \end{tabular} \par
+  \vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\subsection{Taxonomía de Amenazas en Servidores VPS según MITRE ATT\&CK}
+
+Para estandarizar la clasificación de comportamientos maliciosos observados en servidores expuestos a Internet, la industria de la ciberseguridad utiliza la base de conocimiento \textbf{MITRE ATT\&CK} (\emph{Adversarial Tactics, Techniques, and Common Knowledge}), la cual documenta tácticas y técnicas reales empleadas por adversarios (Strom et al., 2020). En el contexto de servidores virtuales privados administrados mediante SSH y servicios web, los incidentes monitoreados por Sentinel VPS se corresponden directamente con técnicas catalogadas dentro de las tácticas de \emph{Reconocimiento}, \emph{Acceso Inicial} y \emph{Acceso a Credenciales}.
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Fuerza Bruta (\emph{Brute Force} - T1110):} Consiste en el intento sistemático y automatizado de adivinar credenciales válidas mediante diccionarios o listas de contraseñas filtradas (\emph{credential stuffing}) contra el servicio OpenSSH en el puerto TCP 22.
+  \item \textbf{Descubrimiento de Servicios de Red (\emph{Network Service Discovery} - T1046):} Comprende el sondeo activo de puertos TCP/UDP mediante herramientas como Nmap o Masscan con el propósito de enumerar demonios vulnerables, bases de datos expuestas o paneles administrativos antes de lanzar una explotación dirigida.
+  \item \textbf{Uso de Cuentas Válidas (\emph{Valid Accounts} - T1078):} Representa un escenario de alto impacto en el cual el atacante ya posee una contraseña o clave privada SSH legítima (obtenida por filtración o ingeniería social) e inicia una sesión interactiva desde una dirección IP ajena a la organización.
+\end{enumerate}
+
+La Tabla \ref{tab:mitre_attack} resume la correspondencia entre las técnicas del marco MITRE ATT\&CK, los indicadores observables en el sistema operativo y la estrategia de contención automatizada.
+
+\begin{table}[htbp]
+  \caption{Mapeo de vectores de amenaza en servidores VPS según el marco MITRE ATT\&CK. Elaboración propia.}
+  \label{tab:mitre_attack}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{3.0cm}L{2.8cm}L{4.5cm}L{4.8cm}}
+    \toprule
+    \textbf{Táctica / Técnica} & \textbf{Código MITRE} & \textbf{Señal Observable en Linux} & \textbf{Contramedida Automatizada} \\
+    \midrule
+    Fuerza Bruta SSH & T1110 & Múltiples eventos \texttt{Failed password} o \texttt{Invalid user} en \texttt{auth.log} / \texttt{journalctl}. & Detección por ventana deslizante, evaluación de riesgo y bloqueo inmediato de IP origen. \\
+    Descubrimiento de Servicios & T1046 & Ráfagas de paquetes SYN hacia múltiples puertos en intervalos cortos (\emph{port scan}). & Correlación de sondas de red, alerta temprana y denegación perimetral en Netfilter. \\
+    Abuso de Cuentas Válidas & T1078 & Inicio de sesión exitoso (\texttt{Accepted publickey} / \texttt{password}) desde IP fuera de lista blanca. & Alerta crítica inmediata, análisis forense XAI, cierre de socket TCP y expulsión con \texttt{SIGKILL}. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Estado del Arte y Comparativa con Soluciones Existentes}
+
+En el ecosistema de código abierto y soluciones comerciales de seguridad para servidores, existen herramientas consolidadas que abordan parcialmente la detección y el bloqueo de intrusiones. Sin embargo, cada alternativa presenta compromisos arquitectónicos que limitan su idoneidad en nodos VPS de recursos reducidos (Stallings \& Brown, 2018):
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Fail2ban:} Es el estándar clásico para el bloqueo reactivo basado en expresiones regulares sobre archivos de registro. Aunque su consumo de memoria es bajo, carece de interfaz gráfica nativa, no ofrece explicabilidad forense mediante inteligencia artificial, no termina sesiones interactivas ya establecidas antes del bloqueo y presenta limitaciones en entornos modernos sin \texttt{auth.log} tradicional si no se configura manualmente con \texttt{systemd}.
+  \item \textbf{CrowdSec:} Introduce un enfoque colaborativo basado en inteligencia de amenazas compartida y análisis de comportamiento. No obstante, requiere agentes adicionales (\emph{bouncers}) separados del motor de análisis y su panel visual completo depende de una consola en la nube externa.
+  \item \textbf{Wazuh / OSSEC:} Constituyen plataformas completas de tipo SIEM y EDR con amplias capacidades de cumplimiento normativo. Sin embargo, su servidor central y su motor de indexación (Wazuh Indexer / OpenSearch) exigen varios gigabytes de RAM, volviéndolos inviables dentro de un único nodo VPS de 1 a 2 GB.
+  \item \textbf{Splunk SOAR y Plataformas Empresariales:} Están diseñados para centros de operaciones de seguridad (SOC) corporativos con equipos dedicados, licenciamiento costoso y orquestación distribuida.
+\end{itemize}
+
+La Tabla \ref{tab:comparativa_soluciones} presenta una matriz comparativa entre estas soluciones y la propuesta Sentinel VPS.
+
+\begin{table}[htbp]
+  \caption{Comparativa técnica entre soluciones de seguridad existentes y Sentinel VPS. Elaboración propia.}
+  \label{tab:comparativa_soluciones}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{2.7cm}L{2.2cm}L{2.4cm}L{2.5cm}L{2.4cm}L{2.5cm}}
+    \toprule
+    \textbf{Criterio Técnico} & \textbf{Fail2ban} & \textbf{CrowdSec} & \textbf{Wazuh (All-in-One)} & \textbf{Splunk SOAR} & \textbf{Sentinel VPS} \\
+    \midrule
+    Consumo de RAM & $\sim$20--40 MB & $\sim$80--150 MB & 4--8 GB & $>$ 8 GB & $<$ 50 MB \\
+    Explicabilidad IA (XAI) & No & No & No nativa & Integración paga & Sí (Gemini + fallback) \\
+    Expulsión de sesión activa & No & Parcial & Mediante script & Playbook externo & Sí (\texttt{loginctl} + \texttt{SIGKILL}) \\
+    Panel Web y Mapa GeoIP & No & Consola externa & Dashboard pesado & Sí (Empresarial) & Sí (SPA integrada) \\
+    Soporte Debian y RHEL & Sí & Sí & Sí & N/A (SaaS/Cluster) & Sí (Autodetección) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Principios de Defensa en Profundidad y Mínimo Privilegio}
+
+La arquitectura de seguridad del prototipo aplica dos principios fundamentales de la ingeniería de seguridad descritos en la literatura clásica (Pfleeger et al., 2015; Stallings \& Brown, 2018):
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Defensa en Profundidad (\emph{Defense in Depth}):} Establece que ningún mecanismo aislado debe ser el único punto de protección. Sentinel VPS combina múltiples capas independientes: monitoreo continuo de sesiones, listas de confianza (\emph{Allowlist}), detección heurística por ventana deslizante, validación semántica por IA, alerta temprana multicanal y bloqueo dual (terminación del proceso de sesión y regla de descarte en el núcleo).
+  \item \textbf{Principio de Mínimo Privilegio (\emph{Principle of Least Privilege}):} Indica que cada componente de software debe operar únicamente con los permisos estrictamente necesarios para cumplir su función. Al delegar la ejecución de binarios de red mediante una política restringida en \path{/etc/sudoers.d/sentinel-firewall} con permisos \texttt{0440}, una eventual vulnerabilidad en el servidor web FastAPI no otorga acceso administrativo irrestricto al sistema operativo.
+\end{enumerate}
+
+La Figura \ref{fig:defensa_profundidad} representa el modelo de capas concéntricas aplicado en el prototipo.
+
+\begin{figure}[htbp]
+  \caption{Modelo de defensa en profundidad y aislamiento de privilegios en Sentinel VPS. Elaboración propia.}
+  \label{fig:defensa_profundidad}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{CAPAS DE DEFENSA EN PROFUNDIDAD Y MÍNIMO PRIVILEGIO} \par\vspace{0.5em}
+  \centering
+  \fbox{\parbox{0.86\linewidth}{\centering \textbf{Capa 1 — Perímetro:} Filtrado en núcleo Netfilter (UFW / Firewalld / iptables)}} \par
+  \vspace{0.2em}
+  \fbox{\parbox{0.80\linewidth}{\centering \textbf{Capa 2 — Control de Acceso:} Lista Blanca (\emph{Allowlist}) y verificación PAM / SSH}} \par
+  \vspace{0.2em}
+  \fbox{\parbox{0.74\linewidth}{\centering \textbf{Capa 3 — Detección e IA:} Ventana deslizante + Razonamiento XAI (Gemini)}} \par
+  \vspace{0.2em}
+  \fbox{\parbox{0.68\linewidth}{\centering \textbf{Capa 4 — Aislamiento:} Usuario sin privilegios + \texttt{sudoers} acotado (\texttt{0440})}} \par
+  \vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\subsection{Detección Híbrida: Ventana Deslizante y Razonamiento Semántico}
+
+Los sistemas de detección de intrusiones enfrentan históricamente el dilema entre la tasa de detección y la tasa de falsos positivos (Lee et al., 2002; Xu et al., 2025). Un enfoque puramente estadístico basado en umbrales fijos resulta rápido y determinista, pero carece de contexto; por el contrario, depender exclusivamente de modelos de lenguaje externos introduce latencia de red y riesgo de indisponibilidad. En términos propios del diseño propuesto, la detección híbrida se define como la combinación sinérgica entre un filtro determinista de baja latencia en tiempo real y una capa de razonamiento semántico asistida por IA que valida y explica el incidente sin bloquear la reacción defensiva.
+
+Para resolver esta limitación, la detección híbrida modela los ataques de alta frecuencia mediante una \textbf{ventana temporal deslizante}: dado un origen IP $x$ y una ventana de tiempo $\Delta t$ (por ejemplo, 120 segundos), el colector contabiliza el conjunto de eventos fallidos $E(x, t) = \{e_i \mid t - \Delta t \le t_i \le t\}$. Cuando $|E(x, t)| \ge \theta$ (donde $\theta$ representa el umbral configurado, tal como 5 intentos fallidos o el sondeo de más de 5 puertos distintos), se dispara de forma determinista una alerta de severidad alta o crítica. Posteriormente, el evento es enriquecido mediante el modelo LLM para generar una explicación legible en lenguaje natural, manteniendo la heurística local como respaldo inmediato si la API externa falla (Figura \ref{fig:ventana_deslizante}).
+
+\begin{figure}[htbp]
+  \caption{Mecanismo de detección por ventana temporal deslizante ($\Delta t$) y umbral ($\theta$). Elaboración propia.}
+  \label{fig:ventana_deslizante}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{CORRELACIÓN TEMPORAL POR VENTANA DESLIZANTE} \par\vspace{0.5em}
+  \centering
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{Flujo de Eventos por IP $x$:} \quad $e_1(t_1) \rightarrow e_2(t_2) \rightarrow e_3(t_3) \rightarrow \dots \rightarrow e_n(t_n)$}} \par
+  \vspace{0.3em}
+  $\Big\downarrow$ \footnotesize{(Evaluación continua dentro de intervalo $\Delta t = 120\textrm{ s}$)} \par
+  \vspace{0.3em}
+  \begin{tabular}{ccc}
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Si $|E(x,t)| < \theta$} \\ \footnotesize{Tráfico registrado sin sanción}}} &
+    \quad &
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Si $|E(x,t)| \ge \theta$} \\ \footnotesize{Incidente disparado $\rightarrow$ Análisis IA + Bloqueo}}}
+  \end{tabular} \par
+  \vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\subsection{Conciencia Situacional, Geolocalización IP y Ruido de Fondo de Internet}
+
+En la operación de centros de seguridad modernos, la \textbf{conciencia situacional} (\emph{Situational Awareness}) implica no solo recolectar eventos técnicos, sino presentarlos de forma comprensible para acelerar la toma de decisiones (Endsley, 1995; Spring \& Illari, 2021). La traducción de direcciones IP numéricas a ubicaciones geográficas (país, ciudad y proveedor de servicios ASN) permite identificar rápidamente patrones anómalos, como inicios de sesión administrativos originados desde países donde la organización no opera.
+
+Adicionalmente, todo servidor conectado directamente a Internet con una dirección IPv4 pública está expuesto de forma permanente al denominado \textbf{ruido de fondo de Internet} (\emph{Internet Background Noise} - IBN). Este fenómeno está compuesto por escaneos automatizados de indexadores globales (como Shodan o Censys), paquetes malformados y sondeos oportunistas de botnets que recorren el espacio de direcciones IPv4 en busca de puertos abiertos (Pang et al., 2004). Distinguir visualmente entre el ruido pasivo descartado por el cortafuegos y los incidentes dirigidos que requieren intervención evita la fatiga por alertas en el operador y mejora la claridad diagnóstica de los mapas de amenazas (Figura \ref{fig:ruido_vs_amenaza}).
+
+\begin{figure}[htbp]
+  \caption{Clasificación situacional entre ruido pasivo de Internet (IBN) y amenazas activas. Elaboración propia.}
+  \label{fig:ruido_vs_amenaza}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{SEPARACIÓN SITUACIONAL DEL TRÁFICO EXTERNO EN UN VPS} \par\vspace{0.5em}
+  \centering
+  \fbox{\parbox{0.75\linewidth}{\centering \textbf{Tráfico Público Entrante + Resolución GeoIP (\texttt{GeoIPCache})}}} \par
+  \vspace{0.3em}
+  $\swarrow$ \hspace{3.2cm} $\searrow$ \par
+  \vspace{0.3em}
+  \begin{tabular}{cc}
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Ruido de Fondo (IBN)} \\ \footnotesize{Sondeos pasivos / \texttt{UFW BLOCK} \\ Capa informativa cian (\emph{Mostrar Ruido})}}} &
+    \fbox{\parbox{0.38\linewidth}{\centering \textbf{Amenaza Activa (Incidente)} \\ \footnotesize{Fuerza bruta / Login no autorizado \\ Alerta roja, XAI y contención activa}}}
+  \end{tabular} \par
+  \vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\subsection{Técnicas de Escaneo de Puertos y Métodos de Detección en Linux}
+
+El escaneo de puertos (\emph{port scanning}) constituye la fase inicial de reconocimiento activo mediante la cual un atacante enumera qué servicios TCP o UDP se encuentran escuchando en un servidor objetivo (Lyon, 2009). Su funcionamiento explota el comportamiento estándar de la pila de red definido en las especificaciones del protocolo TCP/IP:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Escaneo TCP SYN (\emph{Half-Open Scan} / \texttt{-sS}):} Es la técnica más utilizada por herramientas como Nmap. El atacante envía paquetes con la bandera \texttt{SYN} hacia múltiples puertos destino sin completar el saludo de tres vías (\emph{three-way handshake}). Si el puerto está abierto, el servidor responde con \texttt{SYN/ACK} y el atacante envía inmediatamente un paquete \texttt{RST} para cerrar la conexión antes de que la aplicación en espacio de usuario registre una sesión completa; si está cerrado, el núcleo responde directamente con \texttt{RST/ACK}.
+  \item \textbf{Escaneo TCP Connect (\texttt{-sT}):} Completa la conexión TCP completa mediante la llamada al sistema \texttt{connect()}, dejando rastro directo tanto en los registros del servicio como en las tablas de sockets activos (\texttt{ss}).
+  \item \textbf{Escaneos Sigilosos (FIN, NULL, XMAS) y UDP (\texttt{-sU}):} Envían combinaciones anómalas de banderas TCP (ninguna bandera en NULL; \texttt{FIN}, \texttt{PSH} y \texttt{URG} en XMAS) o datagramas UDP vacíos para inferir puertos filtrados frente a puertos abiertos a partir de la presencia o ausencia de mensajes ICMP \emph{Port Unreachable}.
+\end{enumerate}
+
+Dado que un escaneo \texttt{SYN} o sigiloso no establece una sesión SSH válida, su detección requiere observar las respuestas o descartes generados en capas inferiores del sistema operativo. En Linux, la detección efectiva combina dos mecanismos complementarios: (a) el análisis en tiempo real de los registros de paquetes descartados por el cortafuegos del núcleo (\texttt{[UFW BLOCK]} en Debian/Ubuntu o prefijos \texttt{FINAL\_REJECT} / \texttt{DROP} en Firewalld/Netfilter vía \texttt{journalctl} o \path{/var/log/kern.log}), extrayendo la dirección origen (\texttt{SRC=}) y el puerto destino (\texttt{DPT=}); y (b) la correlación por ventana deslizante sobre el conjunto de puertos distintos sondeados $P(x, t)$. Cuando una misma dirección IP origen $x$ intenta alcanzar más de un umbral $\theta$ de puertos distintos dentro de $\Delta t$ segundos (por ejemplo, $|P(x,t)| > 5$), el colector clasifica el patrón como \texttt{PORT\_SCAN} y dispara la alerta y el bloqueo perimetral (Figura \ref{fig:escaneo_puertos}).
+
+\begin{figure}[htbp]
+  \caption{Funcionamiento del escaneo de puertos TCP SYN y su detección por correlación en Linux. Elaboración propia.}
+  \label{fig:escaneo_puertos}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{DETECCIÓN DE ESCANEO DE PUERTOS EN NETFILTER / COLECTOR DE RED} \par\vspace{0.5em}
+  \centering
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{Atacante (Nmap \texttt{-sS}):} Ráfaga de paquetes \texttt{SYN} hacia puertos $\{21, 22, 80, 443, 3306, 8080\}$}} \par
+  \vspace{0.3em}
+  $\Big\downarrow$ \footnotesize{(Inspección en núcleo Netfilter / Registro \texttt{SRC=IP}, \texttt{DPT=Puerto})} \par
+  \vspace{0.3em}
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{Colector de Red Sentinel:} Agrupa puertos únicos $P(x, t)$ en ventana $\Delta t$}} \par
+  \vspace{0.3em}
+  $\Big\downarrow$ \footnotesize{(Si $|P(x, t)| > \theta$, ej. $> 5$ puertos distintos)} \par
+  \vspace{0.3em}
+  \fbox{\parbox{0.85\linewidth}{\centering \textbf{Incidente \texttt{PORT\_SCAN}:} Severidad HIGH + Alerta + Bloqueo en Firewall}} \par
+  \vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\section{Herramientas}
+
+La selección de herramientas tecnológicas para el desarrollo de Sentinel VPS respondió a criterios de ligereza, compatibilidad multiplataforma, productividad en el desarrollo y bajo consumo de memoria en entornos de producción restringidos (Pressman \& Maxim, 2020). En lugar de emplear pilas empresariales pesadas, se optó por tecnologías modernas de código abierto que permiten empaquetar el agente completo en un único servicio asincrónico.
+
+\subsection{Tecnologías de Interfaz de Usuario (Frontend)}
+
+Para la construcción del panel administrativo se adoptó una arquitectura de Aplicación de Página Única (\emph{Single Page Application} - SPA), desacoplada del servidor mediante peticiones HTTP/JSON. Desde el punto de vista teórico, una SPA traslada la lógica de renderizado de vistas al navegador del cliente, evitando recargas completas del documento HTML y reduciendo drásticamente el ancho de banda consumido en cada actualización de telemetría. Se seleccionó \textbf{React 18} por su modelo declarativo basado en componentes reutilizables, su arquitectura de renderizado concurrente (\emph{React Fiber}) y su algoritmo de reconciliación sobre el DOM virtual, el cual calcula diferencias mínimas en memoria antes de modificar el árbol visual del navegador (Meta Platforms, 2024). El manejo de estado local y sincronización periódica con los endpoints del agente se apoya en \emph{Hooks} funcionales (\texttt{useState}, \texttt{useEffect}, \texttt{useMemo}), garantizando una interfaz reactiva ante la llegada de nuevos incidentes o cambios en listas de control de acceso.
+
+El diseño visual se apoyó en \textbf{Tailwind CSS}, un marco de estilos basado en el paradigma \emph{utility-first} que genera únicamente las clases atómicas efectivamente referenciadas en el código fuente, eliminando reglas CSS muertas y minimizando el tamaño de la hoja de estilos en producción. Para las visualizaciones analíticas se integraron \textbf{Recharts} (gráficos declarativos de área y barras responsivos construidos sobre primitivas SVG) y la combinación de \textbf{d3-geo}, \textbf{topojson-client} y \textbf{world-atlas}. Teóricamente, el formato TopoJSON codifica arcos geográficos compartidos eliminando redundancias de vértices respecto a GeoJSON tradicional, mientras que la proyección cartográfica \emph{Natural Earth} (\texttt{geoNaturalEarth1}) preserva proporciones visuales equilibradas para representar rutas globales de ataque sobre gráficos vectoriales escalables (SVG) sin depender de servicios cartográficos externos pagos. Todo el código fuente se empaqueta con \textbf{Vite}, que utiliza \emph{esbuild} y \emph{Rollup} para aplicar eliminación de código muerto (\emph{tree-shaking}) y compresión estática, generando activos optimizados servidos directamente por el backend.
+
+\subsection{Tecnologías de Servidor, Persistencia y Control de Versiones (Backend)}
+
+El núcleo del agente fue desarrollado en \textbf{Python 3} debido a su madurez en automatización de sistemas Linux, su sistema de anotaciones de tipo (PEP 484) y su modelo de concurrencia cooperativa mediante \texttt{asyncio} (Van Rossum \& Drake, 2009). En aplicaciones de ciberseguridad orientadas a entrada/salida (I/O) —como la lectura continua de flujos de registros, consultas HTTP hacia modelos de lenguaje y ejecución de subprocesos del sistema—, un bucle de eventos asincrónico (\emph{event loop}) permite alternar cientos de tareas concurrentes en un único hilo sin el costo de memoria ni los cambios de contexto propios de arquitecturas multihilo tradicionales.
+
+Sobre este lenguaje se utilizó \textbf{FastAPI} junto con el servidor ASGI \textbf{Uvicorn}. A nivel arquitectónico, ASGI (\emph{Asynchronous Server Gateway Interface}) supera las limitaciones síncronas de WSGI al soportar nativamente corrutinas, peticiones concurrentes no bloqueantes y validación automática de contratos de entrada/salida mediante \textbf{Pydantic} (Ramírez, 2024). Cada endpoint expone automáticamente su especificación formal bajo el estándar OpenAPI, facilitando la integración entre el frontend React y los colectores del sistema.
+
+Para la persistencia de incidentes, listas de control de acceso y caché de geolocalización (\texttt{GeoIPCache}) se eligió \textbf{SQLite} con el mapeador objeto-relacional \textbf{SQLAlchemy}. Teóricamente, SQLite implementa un motor relacional transaccional completo con propiedades ACID (\emph{Atomicity, Consistency, Isolation, Durability}) almacenado sobre estructuras de árbol B (\emph{B-tree}) en un único archivo local, operando en el mismo espacio de memoria del proceso sin requerir demonios cliente-servidor ni gestión de conexiones de red (Hipp, 2020). El patrón ORM de SQLAlchemy abstrae las consultas SQL en clases Python tipadas y facilita el uso de sesiones en memoria (\texttt{StaticPool}) durante las pruebas automatizadas con \textbf{Pytest}. Finalmente, la gestión integral del código fuente, trazabilidad de cambios y trabajo colaborativo se administró mediante \textbf{Git}, permitiendo mantener ramas limpias y un historial auditable de cada incremento funcional (Chacon \& Straub, 2014).
+
+La Tabla \ref{tab:herramientas_proyecto} sintetiza las herramientas seleccionadas para la interfaz de usuario, el servidor backend, la persistencia y el control de versiones, junto con la justificación técnica de su elección.
+
+\begin{table}[htbp]
+  \caption{Herramientas tecnológicas seleccionadas para Sentinel VPS y justificación de su elección. Elaboración propia.}
+  \label{tab:herramientas_proyecto}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{2.8cm}L{2.5cm}L{3.8cm}L{6.2cm}}
+    \toprule
+    \textbf{Herramienta} & \textbf{Capa / Rol} & \textbf{Alternativas Evaluadas} & \textbf{Justificación de Elección} \\
+    \midrule
+    React 18 & Interfaz de Usuario (UI) & Angular, Vue, plantillas Jinja2 & Arquitectura modular basada en componentes, actualización reactiva de telemetría en tiempo real y amplio ecosistema de visualización (Meta Platforms, 2024). \\
+    Tailwind CSS y Vite & Estilos y Empaquetado UI & Bootstrap, Webpack & Compilación bajo demanda con mínimo tamaño de paquete estático (\emph{bundle} gzip reducido), servido directamente por el backend sin servidores web adicionales. \\
+    Recharts y d3-geo & Analítica y Mapa Global & Chart.js, Google Maps API & Renderizado vectorial SVG nativo para gráficos temporales y mapa mundial offline mediante \texttt{world-atlas} sin costos ni claves de API externas. \\
+    Python 3 & Lenguaje Backend & Go, Node.js, Bash puro & Ecosistema maduro para seguridad informática, integración directa con Gemini API, manejo de subprocesos del sistema y rápida iteración (Van Rossum \& Drake, 2009). \\
+    FastAPI y Uvicorn & API REST y Asincronía & Flask, Django & Alto rendimiento asincrónico (\texttt{asyncio}) para colectores concurrentes en segundo plano, tipado estático con Pydantic y documentación OpenAPI automática (Ramírez, 2024). \\
+    SQLite y SQLAlchemy & Base de Datos Embebida & PostgreSQL, MongoDB, Elasticsearch & Almacenamiento transaccional en un solo archivo local sin consumo extra de demonios en RAM, ideal para servidores VPS de 1 a 2 GB (Hipp, 2020). \\
+    Pytest & Pruebas Automatizadas & Unittest & Sintaxis concisa con \emph{fixtures} aisladas en memoria (\texttt{StaticPool}) para validar API REST, analizador heurístico y playbooks sin alterar datos reales. \\
+    Git & Control de Versiones & Subversion (SVN) & Control distribuido de código fuente, ramas aisladas por funcionalidad y trazabilidad completa de auditoría sobre cada cambio implementado (Chacon \& Straub, 2014). \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Protocolos de Comunicación y Presupuesto de Recursos}
+
+Desde el punto de vista de la ingeniería de software, la comunicación entre el navegador del administrador y el agente Sentinel VPS sigue el estilo arquitectónico REST sobre HTTP/JSON. A diferencia de servidores Python síncronos tradicionales basados en WSGI (como Gunicorn con Flask síncrono), la interfaz ASGI (\emph{Asynchronous Server Gateway Interface}) de FastAPI y Uvicorn permite atender peticiones HTTP simultáneas mientras los colectores permanecen escuchando flujos de eventos en un único bucle de eventos (\emph{event loop}), minimizando la creación de hilos pesados del sistema operativo (Ramírez, 2024).
+
+Asimismo, el cálculo de huella de recursos en tiempo real se apoya en la lectura directa de los archivos virtuales \path{/proc/self/status} (campo \texttt{VmRSS} para memoria física residente) y \path{/proc/meminfo}, evitando instalar agentes de telemetría adicionales. La Tabla \ref{tab:presupuesto_recursos} detalla el presupuesto teórico de recursos asignado por capa.
+
+\begin{table}[htbp]
+  \caption{Presupuesto teórico de consumo de recursos por capa arquitectónica. Elaboración propia.}
+  \label{tab:presupuesto_recursos}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{3.5cm}L{3.0cm}L{2.8cm}L{5.5cm}}
+    \toprule
+    \textbf{Subsistema} & \textbf{Tecnología} & \textbf{Presupuesto RAM} & \textbf{Justificación de Eficiencia} \\
+    \midrule
+    Servidor API y Colectores & FastAPI + Uvicorn & $<$ 50 MB & Bucle asincrónico único sin múltiples procesos trabajadores pesados. \\
+    Motor de Persistencia & SQLite (Archivo local) & $<$ 5 MB & Librería embebida en espacio de proceso; sin demonio de BD independiente. \\
+    Interfaz Web (Cliente) & React + Vite (Gzip) & $\sim$250 kB en red & Archivos estáticos servidos directamente desde memoria/disco por FastAPI. \\
+    Resolución GeoIP & Caché SQLite (\texttt{GeoIPCache}) & $<$ 1 MB & Evita consultas repetidas a APIs externas tras la primera resolución de cada IP. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Metodología de desarrollo}
+
+Para la planificación, construcción y validación del prototipo Sentinel VPS se adoptó el marco de trabajo ágil \textbf{Scrum}. De acuerdo con la guía oficial, Scrum es un marco ligero que ayuda a las personas y equipos a generar valor mediante soluciones adaptativas para problemas complejos, estructurando el trabajo en ciclos iterativos e incrementales denominados \emph{Sprints} (Schwaber \& Sutherland, 2020).
+
+La elección de Scrum sobre metodologías secuenciales tradicionales (como el modelo en cascada) se justifica por cuatro razones técnicas y operativas propias de los sistemas de ciberseguridad (Pressman \& Maxim, 2020; Sommerville, 2016):
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Entrega Incremental de Valor Verificable:} Cada \emph{Sprint} permitió producir un incremento funcional operable y demostrable: en los primeros ciclos se implementó la ingesta de registros SSH y la base de datos SQLite; en los siguientes, el motor de análisis con Google Gemini y los playbooks de contención en UFW/Firewalld; y en los últimos, el tablero visual, el mapa geográfico y la generación de reportes ejecutivos.
+  \item \textbf{Adaptabilidad ante Hallazgos del Entorno Real:} Durante las pruebas en distribuciones heterogéneas (como la transición de \texttt{utmp} a \texttt{systemd-logind} en Amazon Linux 2023 o los distintos formatos de registro entre Debian y RHEL), surgieron requerimientos técnicos no previstos inicialmente. La naturaleza empírica de Scrum —basada en transparencia, inspección y adaptación— permitió ajustar las prioridades del \emph{Product Backlog} sin paralizar el proyecto (Beck et al., 2001).
+  \item \textbf{Retroalimentación Temprana y Validación Continua:} Al concluir cada iteración, se realizaron revisiones funcionales simulando ataques controlados (fuerza bruta con Hydra, escaneos con Nmap e intrusiones SSH) y ejecutando la suite automatizada en \texttt{pytest}, reduciendo drásticamente el riesgo de acumular defectos hasta el final del desarrollo.
+  \item \textbf{Trazabilidad con Control de Versiones:} La combinación de historias de usuario cortas con ramas e integraciones en Git facilitó medir el avance real frente al cronograma establecido y garantizar la estabilidad del producto en cada hito.
+\end{enumerate}
+
+\subsection{Artefactos, Eventos y Planificación por Sprints}
+
+Siguiendo la estructura formal de Scrum (Schwaber \& Sutherland, 2020), el proyecto se articuló mediante tres artefactos principales: el \emph{Product Backlog} (lista priorizada de requisitos funcionales y no funcionales), el \emph{Sprint Backlog} (subconjunto comprometido para cada iteración) y el \emph{Incremento} (versión funcional y verificada mediante pruebas). Cada ciclo contempló eventos de planificación (\emph{Sprint Planning}), seguimiento diario, revisión con demostración de escenarios simulados (\emph{Sprint Review}) y retrospectiva de mejora técnica. La Tabla \ref{tab:sprints_scrum} resume la distribución incremental ejecutada.
+
+\begin{table}[htbp]
+  \caption{Planificación incremental por Sprints bajo el marco Scrum. Elaboración propia.}
+  \label{tab:sprints_scrum}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{2.0cm}L{3.5cm}L{5.0cm}L{4.3cm}}
+    \toprule
+    \textbf{Iteración} & \textbf{Objetivo del Sprint} & \textbf{Entregables Implementados} & \textbf{Criterio de Aceptación} \\
+    \midrule
+    Sprint 1 & Núcleo de ingesta y persistencia & Esquema SQLite (\texttt{Incident}, \texttt{TrustedIP}, \texttt{BlockedIP}), colectores \texttt{journalctl} y \texttt{auth.log}. & Detección de eventos SSH en menos de 2 segundos. \\
+    Sprint 2 & Analítica IA y contención & Integración con Google Gemini, respaldo heurístico, playbooks UFW/Firewalld y expulsión \texttt{SIGKILL}. & Bloqueo y cierre de sesión verificados en Debian y RHEL. \\
+    Sprint 3 & Interfaz SPA y alertas & Dashboard React 18, modales de explicabilidad, listas blanca/negra y alertas Telegram/SMTP. & Gestión completa sin uso obligatorio de terminal. \\
+    Sprint 4 & Visualización situacional y reportes & Mapa global \texttt{d3-geo}, capa de ruido de Internet, gráficos \texttt{Recharts}, índice 0--100 y reporte PDF. & Suite completa de 13 pruebas en \texttt{pytest} aprobada al 100\%. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Herramientas de ciberseguridad}
+
+Para diseñar defensas eficaces en un servidor VPS, es indispensable comprender el ciclo metodológico y las herramientas que emplean tanto los auditores éticos (\emph{pentesters}) como los atacantes reales para descubrir, penetrar y comprometer un sistema (Engebretson, 2013; Weidman, 2014). Un proceso estándar de prueba de penetración se estructura en cinco fases secuenciales: (1) \textbf{Reconocimiento} (recolección pasiva y activa de información sobre dominios, rangos IP y tecnologías), (2) \textbf{Escaneo y Enumeración} (identificación de puertos abiertos, servicios y versiones), (3) \textbf{Explotación} (aprovechamiento de vulnerabilidades o credenciales débiles para obtener acceso inicial), (4) \textbf{Post-Explotación} (elevación de privilegios, persistencia y movimiento lateral), y (5) \textbf{Documentación} (Figura \ref{fig:fases_pentesting}).
+
+\begin{figure}[htbp]
+  \caption{Fases metodológicas de una prueba de penetración y puntos de interceptación de Sentinel VPS. Elaboración propia.}
+  \label{fig:fases_pentesting}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \fbox{\begin{minipage}{0.92\linewidth}
+  \centering
+  \vspace{0.2em}
+  \centering\textbf{CICLO DE PENETRACIÓN (PENTESTING) Y DEFENSA TEMPRANA} \par\vspace{0.5em}
+  \centering
+  \begin{tabular}{ccccc}
+    \fbox{\parbox{0.18\linewidth}{\centering \textbf{1. Reconocimiento} \\ \footnotesize{OSINT / DNS / IP}}} &
+    $\rightarrow$ &
+    \fbox{\parbox{0.18\linewidth}{\centering \textbf{2. Escaneo} \\ \footnotesize{Nmap / Puertos}}} &
+    $\rightarrow$ &
+    \fbox{\parbox{0.18\linewidth}{\centering \textbf{3. Explotación} \\ \footnotesize{Hydra / Metasploit}}}
+  \end{tabular} \par\vspace{0.3em}
+  $\Big\downarrow$ \footnotesize{(Contención temprana en Fases 2 y 3 evita la Fase 4)} \par\vspace{0.3em}
+  \begin{tabular}{ccc}
+    \fbox{\parbox{0.34\linewidth}{\centering \textbf{4. Post-Explotación} \\ \footnotesize{Shell / Persistencia / Root}}} &
+    \quad &
+    \fbox{\parbox{0.42\linewidth}{\centering \textbf{Bloqueo Sentinel VPS} \\ \footnotesize{Detección \texttt{PORT\_SCAN}, \texttt{BRUTE\_FORCE} y \texttt{SIGKILL}}}}
+  \end{tabular} \par\vspace{0.4em}
+  \end{minipage}}
+\end{figure}
+
+\subsection{Herramientas Comunes de Ataque y Auditoría}
+
+En la práctica profesional de auditoría ofensiva y en incidentes reales contra servidores Linux, destacan las siguientes herramientas de código abierto y comerciales:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Nmap (\emph{Network Mapper}):} Es la herramienta estándar para el descubrimiento de redes y auditoría de seguridad (Lyon, 2009). Permite mapear puertos TCP/UDP abiertos, identificar versiones exactas de demonios (por ejemplo, \texttt{OpenSSH 9.x}) mediante \emph{banner grabbing} y ejecutar secuencias de reconocimiento mediante su motor de scripts NSE (\emph{Nmap Scripting Engine}).
+  \item \textbf{Metasploit Framework:} Plataforma modular de explotación desarrollada para validar vulnerabilidades y automatizar intrusiones (Kennedy et al., 2011). Integra miles de módulos de \emph{exploits}, escáneres auxiliares (incluyendo módulos de fuerza bruta SSH como \texttt{auxiliary/scanner/ssh/ssh\_login}) y cargas útiles como \emph{Meterpreter}, las cuales permiten al atacante establecer sesiones de control remoto interactivas en memoria tras comprometer un servicio.
+  \item \textbf{THC-Hydra:} Herramienta paralela de ataque de fuerza bruta de alta velocidad orientada a protocolos de autenticación en red (SSH, FTP, HTTP, RDP). Es capaz de probar decenas de combinaciones de usuario y contraseña por segundo utilizando diccionarios como \texttt{rockyou.txt}, constituyendo uno de los vectores más frecuentes contra servidores VPS con contraseñas débiles.
+  \item \textbf{Burp Suite y Nikto / Gobuster:} Utilizadas en la superficie web expuesta en puertos 80 y 443. Mientras Burp Suite actúa como proxy interceptador para auditar peticiones HTTP/API e inyecciones, Nikto y Gobuster enumeran directorios ocultos, archivos de configuración expuestos (\texttt{.env}, \texttt{.git}) y cabeceras inseguras.
+  \item \textbf{Wireshark / tcpdump:} Analizadores de protocolos de red (\emph{sniffers}) que capturan e inspeccionan paquetes en tiempo real a nivel de trama, permitiendo reconstruir sesiones TCP sin cifrar o diagnosticar anomalías de tráfico.
+  \item \textbf{John the Ripper y Hashcat:} Herramientas de auditoría y descifrado de contraseñas fuera de línea (\emph{offline cracking}) mediante CPU o GPU, empleadas en fase de post-explotación si el atacante logra extraer archivos de resúmenes criptográficos como \path{/etc/shadow}.
+\end{itemize}
+
+La Tabla \ref{tab:herramientas_ciberseguridad} resume el rol ofensivo de estas herramientas y el mecanismo mediante el cual Sentinel VPS mitiga su impacto en un servidor en producción.
+
+\begin{table}[htbp]
+  \caption{Herramientas comunes de pentesting, fase de ataque y contramedida en Sentinel VPS. Elaboración propia.}
+  \label{tab:herramientas_ciberseguridad}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{2.8cm}L{2.6cm}L{4.6cm}L{4.8cm}}
+    \toprule
+    \textbf{Herramienta} & \textbf{Fase Pentest} & \textbf{Uso Ofensivo / Técnico} & \textbf{Detección / Mitigación Sentinel} \\
+    \midrule
+    Nmap & Escaneo y Enumeración & Sondeo TCP SYN (\texttt{-sS}), UDP y detección de versiones de servicios. & Correlación de puertos distintos en registros Netfilter (\texttt{PORT\_SCAN}) y bloqueo IP. \\
+    Metasploit Framework & Explotación y Post-Explotación & Ejecución de \emph{exploits}, módulos \texttt{ssh\_login} y despliegue de sesiones remotas. & Bloqueo de escaneos previos, detección de acceso anómalo y cierre forzoso con \texttt{SIGKILL}. \\
+    THC-Hydra & Explotación (Acceso) & Ataques paralelos de diccionario contra el puerto SSH (TCP 22). & Detección por ventana deslizante ($\ge 5$ fallos en $\Delta t$) y baneo inmediato en UFW/Firewalld. \\
+    Burp Suite / Nikto & Escaneo Web & Enumeración de rutas y pruebas de inyección en servicios HTTP/API. & Monitoreo de sondas en puertos web y aislamiento de servicios administrativos tras TLS. \\
+    Wireshark / tcpdump & Análisis / Sniffing & Captura e inspección de paquetes en la interfaz de red. & Cifrado obligatorio (SSH/TLS) y limitación de acceso administrativo por lista blanca. \\
+    John / Hashcat & Post-Explotación & Descifrado de \emph{hashes} tras comprometer credenciales del sistema. & Contención antes de lograr acceso \texttt{root} y principio de mínimo privilegio (\texttt{sudoers}). \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Despliegue}
+
+El diseño arquitectónico y los mecanismos de contención de Sentinel VPS exigen que el despliegue en producción se realice exclusivamente sobre sistemas operativos \textbf{GNU/Linux}, específicamente en las familias \textbf{Debian/Ubuntu} o \textbf{RHEL/Fedora} (incluyendo CentOS Stream, Rocky Linux y Amazon Linux 2023), descartando el sistema operativo Microsoft Windows como plataforma objetivo.
+
+Esta decisión de despliegue se fundamenta en razones estructurales del núcleo del sistema operativo, compatibilidad de herramientas de seguridad y eficiencia económica en servidores VPS (Love, 2010; Nemeth et al., 2017):
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Acceso Directo al Subsistema de Red del Núcleo (\emph{Netfilter}):} Linux expone interfaces estándar y scriptables en espacio de usuario (\texttt{ufw}, \texttt{firewall-cmd}, \texttt{iptables}) que permiten insertar reglas de bloqueo en milisegundos con prioridad máxima (\texttt{ufw insert 1 deny}) sin reiniciar conexiones legítimas. En contraste, Windows utiliza la plataforma propietaria \emph{Windows Filtering Platform} (WFP) administrada vía PowerShell o Win32 API, lo que obligaría a reescribir completamente el módulo de contención y perder compatibilidad POSIX.
+  \item \textbf{Primitivas Nativas de Gestión de Procesos, Sesiones y Sockets:} Sentinel VPS depende de herramientas estándar de Linux como OpenSSH (\texttt{sshd}), \texttt{systemd-logind} (\texttt{loginctl}), inspección de sockets mediante \texttt{ss} sobre \path{/proc} y terminación inmediata mediante señales POSIX (\texttt{SIGKILL}). Además, la lectura en tiempo real de métricas de memoria (\path{/proc/self/status}, \path{/proc/meminfo}) y registros centralizados (\texttt{journalctl}, \path{/var/log/auth.log}, \path{/var/log/secure}) no tiene equivalente directo en la arquitectura de Windows (basada en el Registro de Windows, WMI y Visor de Eventos).
+  \item \textbf{Delegación Granular de Privilegios (\texttt{sudoers}):} El modelo de seguridad UNIX permite ejecutar el servidor web de Sentinel bajo un usuario sin privilegios y autorizar únicamente los binarios exactos de cortafuegos y expulsión mediante \path{/etc/sudoers.d/sentinel-firewall}, reduciendo la superficie de ataque conforme al principio de mínimo privilegio.
+  \item \textbf{Consumo Mínimo de Recursos y Costo en VPS:} Las distribuciones servidor de Debian y RHEL operan sin entorno gráfico (\emph{headless}), consumiendo entre 150 y 300 MB de RAM en reposo y sin costos de licenciamiento. Por el contrario, Windows Server demanda habitualmente más de 2 a 4 GB de RAM solo para sostener el sistema operativo base y requiere licencias comerciales adicionales, lo cual resulta incompatible con el segmento de servidores VPS de bajos recursos (1 a 2 GB de RAM) al que se orienta esta investigación.
+\end{itemize}
+
+Por las razones expuestas, el despliegue en Linux Debian/Ubuntu o RHEL/Fedora garantiza la portabilidad entre los dos ecosistemas dominantes de la nube actual, asegurando tiempos de respuesta sub-segundo y una huella operativa inferior a 50 MB de memoria RAM.
+
+\subsection{Comparativa Técnica de Plataformas de Despliegue}
+
+La Tabla \ref{tab:comparativa_despliegue} contrasta las capacidades nativas requeridas por Sentinel VPS entre las dos familias Linux soportadas y Microsoft Windows Server.
+
+\begin{table}[htbp]
+  \caption{Comparativa técnica de sistemas operativos para el despliegue de Sentinel VPS. Elaboración propia.}
+  \label{tab:comparativa_despliegue}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{3.2cm}L{3.8cm}L{3.8cm}L{4.0cm}}
+    \toprule
+    \textbf{Componente / Criterio} & \textbf{Debian / Ubuntu} & \textbf{RHEL / Fedora / AL2023} & \textbf{Windows Server} \\
+    \midrule
+    Cortafuegos del núcleo & \texttt{UFW} / \texttt{iptables} sobre Netfilter & \texttt{Firewalld} / \texttt{nftables} sobre Netfilter & Windows Filtering Platform (WFP) propietario \\
+    Registro de autenticación & \path{/var/log/auth.log} y \texttt{journalctl -u ssh} & \path{/var/log/secure} y \texttt{journalctl -u sshd} & Visor de Eventos binario (EVTX) \\
+    Rastreo de sesiones & \texttt{systemd-logind} (\texttt{loginctl}) & \texttt{systemd-logind} (\texttt{cgroups v2}) & WMI / Terminal Services API \\
+    Métricas de memoria & Lectura directa en \path{/proc/self/status} & Lectura directa en \path{/proc/self/status} & Contadores de rendimiento Win32 \\
+    RAM base del SO (VPS) & $\sim$150--250 MB (sin GUI) & $\sim$200--300 MB (sin GUI) & $>$ 2.000 MB (2--4 GB recomendados) \\
+    Licenciamiento & Software Libre (Sin costo) & Libre / Suscripción cloud incluida & Licencia comercial requerida \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Ciclo de Vida como Servicio y Endurecimiento en Producción}
+
+En un entorno VPS en producción, Sentinel VPS se despliega como una unidad de servicio gestionada por \texttt{systemd} (\path{/etc/systemd/system/sentinel.service}), lo cual garantiza el arranque automático junto con el sistema operativo y el reinicio inmediato ante fallos inesperados (\texttt{Restart=always}). Para proteger el acceso al panel web administrativo en el puerto 9000, las buenas prácticas de despliegue recomiendan exponer la interfaz únicamente en \texttt{127.0.0.1} o detrás de un túnel SSH o proxy inverso con cifrado TLS (como Nginx o Caddy), evitando exponer credenciales administrativas en texto plano sobre redes públicas (Nemeth et al., 2017).
+
+\section{Sistemas Reales Existentes y Referentes de la Industria}
+
+El diseño conceptual de Sentinel VPS toma como referencia arquitectónica diversas soluciones reales que operan actualmente en el mercado de la ciberseguridad defensiva, desde herramientas ligeras para servidores independientes hasta plataformas corporativas y mapas globales de inteligencia de amenazas:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Sistemas de Prevención de Intrusiones en Host (IPS / Host-Based):}
+  \begin{itemize}[leftmargin=*]
+    \item \textbf{Fail2ban:} Herramienta de código abierto ampliamente utilizada en servidores Debian y RHEL que supervisa archivos de registro en busca de fallos de autenticación y añade reglas temporales en \texttt{iptables}, \texttt{ufw} o \texttt{firewalld}. No obstante, opera únicamente por línea de comandos sin tablero visual ni análisis explicable con IA.
+    \item \textbf{SSHGuard:} Demonio escrito en C orientado específicamente a proteger servicios SSH mediante agregación de ataques y bloqueo dinámico de direcciones IP con bajo consumo de recursos.
+    \item \textbf{CrowdSec:} Motor de seguridad colaborativo moderno inspirado en Fail2ban que analiza registros mediante escenarios YAML y comparte reputación de IPs maliciosas entre su comunidad de usuarios.
+  \end{itemize}
+  \item \textbf{Plataformas Empresariales SIEM, EDR y SOAR:}
+  \begin{itemize}[leftmargin=*]
+    \item \textbf{Wazuh:} Plataforma unificada de código abierto que combina capacidades XDR y SIEM para monitoreo de integridad de archivos, detección de vulnerabilidades y respuesta activa, aunque requiere un servidor central y un clúster de indexación con alto consumo de RAM.
+    \item \textbf{Splunk SOAR y Palo Alto Cortex XSOAR:} Soluciones comerciales líderes en centros de operaciones de seguridad (SOC) que orquestan cientos de integraciones y \emph{playbooks} automatizados en infraestructuras corporativas de gran escala.
+    \item \textbf{Microsoft Sentinel e IBM QRadar:} Plataformas SIEM nativas en la nube y corporativas que correlacionan millones de eventos diarios mediante reglas analíticas y modelos de aprendizaje automático.
+  \end{itemize}
+  \item \textbf{Mapas Situacionales en Vivo y Asistentes con IA:}
+  \begin{itemize}[leftmargin=*]
+    \item \textbf{Radware Live Threat Map y Check Point ThreatCloud Map:} Visualizadores cartográficos en tiempo real que representan vectores de ataque globales entre países de origen y redes objetivo, inspirando el módulo \emph{Mapa Global de Amenazas} integrado en Sentinel VPS.
+    \item \textbf{Microsoft Security Copilot:} Asistente generativo basado en modelos de lenguaje de gran escala diseñado para resumir incidentes complejos y asistir a analistas en lenguaje natural, concepto que Sentinel VPS adapta de forma liviana y económica mediante Google Gemini API.
+  \end{itemize}
+\end{enumerate}
+
+La Tabla \ref{tab:sistemas_reales} sintetiza estos referentes reales de la industria, su categoría operativa y la inspiración funcional que aportaron al diseño de Sentinel VPS.
+
+\begin{table}[htbp]
+  \caption{Sistemas reales existentes en la industria y su relación con Sentinel VPS. Elaboración propia.}
+  \label{tab:sistemas_reales}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{3.2cm}L{2.8cm}L{4.3cm}L{4.5cm}}
+    \toprule
+    \textbf{Sistema Real} & \textbf{Categoría} & \textbf{Enfoque Principal} & \textbf{Aporte / Diferenciación en Sentinel VPS} \\
+    \midrule
+    Fail2ban / SSHGuard & IPS Basado en Host & Bloqueo automático por patrones en logs SSH/red. & Adopta su ligereza en Linux, añadiendo tablero web SPA, expulsión \texttt{SIGKILL} y análisis IA. \\
+    CrowdSec & Seguridad Colaborativa & Detección conductual y listas comunitarias de IPs. & Mantiene la filosofía modular separando colectores, motor analítico y cortafuegos. \\
+    Wazuh & SIEM / XDR & Monitoreo empresarial integral y cumplimiento normativo. & Reduce drásticamente el consumo ($<$ 50 MB RAM frente a varios GB) para nodos VPS pequeños. \\
+    Splunk SOAR / Cortex XSOAR & Orquestación SOAR & Automatización de \emph{playbooks} en SOC corporativos. & Simplifica los \emph{playbooks} en acciones de un clic (expulsión, bloqueo y reporte PDF). \\
+    Radware Live Threat Map & Inteligencia Situacional & Mapa mundial en tiempo real de ciberataques. & Inspira el mapa interactivo \texttt{d3-geo} con distinción entre amenazas y ruido de Internet. \\
+    Microsoft Security Copilot & IA Generativa (XAI) & Resúmenes forenses de incidentes en lenguaje natural. & Implementa explicabilidad forense accesible mediante Google Gemini API y respaldo local. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 %=============================================================
 % CAPÍTULO III: ÁREA DE APLICACIÓN
@@ -543,8 +1295,135 @@ Documento final de titulación y presentación & \textbf{1 mes} \\ \hline
 \chapter{Área de Aplicación}
 \label{cap:area_aplicacion}
 
-% Límite reglamentario: máximo 6 páginas (3 hojas).
-\textit{[En este capítulo se describe el entorno organizacional, contexto institucional y la infraestructura tecnológica específica donde se aplica y valida la herramienta inteligente.]}
+\section{Lógica de Negocio}
+
+La lógica de negocio de \textbf{Sentinel VPS} define el conjunto de reglas operativas, criterios de decisión y flujos de respuesta automatizada que gobiernan el comportamiento del agente desde que un evento ocurre en el servidor hasta que es clasificado, notificado y contenido. A diferencia de un recolector pasivo de registros, el sistema aplica políticas deterministas y contextuales orientadas a minimizar falsos positivos para el administrador legítimo y maximizar la velocidad de reacción frente a intrusos reales.
+
+\subsection{Política de Prioridad de Lista Blanca (Allowlist-First)}
+Antes de emitir una alerta crítica o ejecutar cualquier acción punitiva, el motor verifica si la dirección IP de origen se encuentra registrada en la entidad \texttt{trusted\_ips}. Si existe coincidencia, el evento de inicio de sesión se clasifica automáticamente con severidad \texttt{LOW} (puntaje de riesgo $\le 20$) y no dispara notificaciones intrusivas ni bloqueos, evitando que el propio administrador quede excluido de su servidor.
+
+\subsection{Correlación Temporal y Umbrales de Detección}
+Los eventos individuales de fallo de autenticación o paquetes descartados no generan incidentes aislados para evitar saturar al operador. La lógica de negocio exige que una misma dirección IP acumule $\ge 5$ intentos fallidos de SSH dentro de la ventana deslizante para disparar \texttt{SSH\_BRUTE\_FORCE}, o sondee $> 5$ puertos distintos en el cortafuegos para disparar \texttt{PORT\_SCAN}. Por el contrario, un único inicio de sesión exitoso desde una IP desconocida se considera de alto riesgo inmediato (\texttt{UNAUTHORIZED\_SSH\_LOGIN}).
+
+\subsection{Evaluación Híbrida de Riesgo y Contingencia Obligatoria}
+Todo evento anómalo se somete primero al modelo de inteligencia artificial (Google Gemini) para obtener un puntaje de 0 a 100 y una explicación forense en español. Si la clave de API no está configurada o el servicio externo no responde, la regla de negocio conmuta transparentemente al motor heurístico determinista local (asignando 90 puntos /\texttt{CRITICAL} si el usuario es \texttt{root}, 75 /\texttt{HIGH} para otros usuarios, 80 /\texttt{HIGH} en fuerza bruta y 70 /\texttt{HIGH} en escaneo de puertos), garantizando continuidad operativa del 100\%.
+
+\subsection{Contención Dual y Ciclo de Vida Reversible de Sanciones}
+Cuando se ejecuta la expulsión de una IP atacante (de forma automática si \texttt{auto\_block\_enabled} está activo, o manualmente mediante el botón \emph{Expulsar IP}), la lógica de negocio impone la ejecución conjunta de dos acciones: cerrar todas las sesiones y sockets TCP existentes (\texttt{loginctl} + \texttt{SIGKILL}) e insertar la regla de denegación en el cortafuegos del núcleo, registrando la sanción activa en \texttt{blocked\_ips}. Asimismo, toda sanción es reversible desde el panel web mediante \texttt{unblock\_ip}, asegurando sincronización entre la base SQLite y el firewall del sistema operativo.
+
+\subsection{Cálculo de Postura de Seguridad y Separación de Ruido}
+El índice de seguridad (0--100) pondera de manera transparente cuatro factores de negocio: presencia de cortafuegos activo (+25), ausencia de incidentes críticos sin resolver (+25, penalizando $-10$ por cada crítico pendiente), disponibilidad de IA (+15) y canales de alerta temprana activos (+15), sobre una base de monitoreo (+20). Paralelamente, la regla de filtrado de \emph{ruido de Internet} excluye explícitamente las IPs ya clasificadas como incidentes para mostrar los sondeos pasivos únicamente como capa informativa no amenazante.
+
+La Tabla \ref{tab:reglas_negocio} resume las reglas de negocio principales, sus condiciones de activación y el resultado esperado dentro del sistema.
+
+\begin{table}[htbp]
+  \caption{Matriz de reglas de lógica de negocio implementadas en Sentinel VPS. Elaboración propia.}
+  \label{tab:reglas_negocio}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{1.8cm}L{3.5cm}L{4.8cm}L{4.5cm}}
+    \toprule
+    \textbf{Regla} & \textbf{Evento / Condición} & \textbf{Evaluación de Negocio} & \textbf{Acción Resultante} \\
+    \midrule
+    RN-01 & Login SSH desde IP en \texttt{trusted\_ips} & Riesgo mínimo (Score $\le 20$, \texttt{LOW}); sin amenaza. & Registro silencioso; sin alerta ni bloqueo. \\
+    RN-02 & Login SSH desde IP desconocida & Compromiso potencial alto; si es \texttt{root} $\rightarrow$ \texttt{CRITICAL} ($\ge 85$). & Análisis XAI + Alerta Telegram/SMTP + opción de expulsión. \\
+    RN-03 & $\ge 5$ fallos SSH de misma IP en $\Delta t$ & Patrón \texttt{SSH\_BRUTE\_FORCE} (\texttt{HIGH}, Score $\ge 75$). & Incidente registrado + notificación + bloqueo si es automático. \\
+    RN-04 & $> 5$ puertos sondeados en Netfilter & Patrón \texttt{PORT\_SCAN} (\texttt{HIGH}, Score $\ge 70$). & Incidente registrado + visualización GeoIP + bloqueo. \\
+    RN-05 & Falla o ausencia de Gemini API & Conmutación automática a matriz heurística determinista. & Dictamen técnico local sin interrumpir la defensa. \\
+    RN-06 & Expulsión o desbloqueo de IP & Sincronización obligatoria entre SQLite y kernel Linux. & \texttt{SIGKILL} + regla firewall (o remoción en \texttt{unblock}). \\
+    RN-07 & Sondeo pasivo externo sin ataque & Clasificado como ruido de fondo (\texttt{internet-noise}). & Mostrado en capa cian sin generar falsas alertas críticas. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Contexto de Despliegue: Servidores Virtuales Privados (VPS) y Nodos Cloud}
+
+El área de aplicación del presente trabajo se sitúa en los Servidores Virtuales Privados (VPS) y nodos informáticos alojados en proveedores de infraestructura como servicio (IaaS), tales como Amazon Web Services (AWS EC2), DigitalOcean, Linode, Vultr, Hetzner Cloud y servidores dedicados de bajo costo. Este segmento de infraestructura representa la base operativa de miles de pequeñas y medianas empresas (PyMEs), laboratorios universitarios, entornos de desarrollo y servicios web independientes que requieren control total del sistema operativo sin incurrir en los costos de una arquitectura corporativa redundante.
+
+Estos entornos presentan características operativas particulares que condicionan el diseño de cualquier solución de seguridad:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Recursos de Hardware Restringidos:} Un servidor VPS estándar para pequeñas empresas, instituciones educativas o proyectos independientes suele configurarse con 1 o 2 núcleos virtuales de CPU (vCPU) y entre 1 y 2 GB de memoria RAM. Dado que dicha memoria debe sostener el servidor web (Nginx/Apache), la base de datos de negocio (PostgreSQL/MySQL) y la aplicación principal, el margen disponible para agentes de seguridad rara vez supera los 100 MB.
+  \item \textbf{Exposición Directa a Internet:} A diferencia de los servidores protegidos tras cortafuegos de red perimetrales dedicados en redes corporativas, un nodo VPS cuenta típicamente con una dirección IPv4 pública enrutada directamente a su interfaz de red (\texttt{eth0} o \texttt{ens5}), recibiendo tráfico constante e indiscriminado desde cualquier punto de la red global las 24 horas del día.
+  \item \textbf{Heterogeneidad de Distribuciones Linux:} Los administradores eligen entre dos familias dominantes de sistemas operativos: distribuciones basadas en Debian (como Debian 12/13 y Ubuntu Server) y distribuciones basadas en Red Hat/Fedora (como Fedora Server, Rocky Linux y Amazon Linux 2023). Cada familia posee convenciones diferentes para la ubicación de registros, gestión de sesiones y administración de cortafuegos.
+  \item \textbf{Ausencia de Equipos SOC Dedicados:} En organizaciones pequeñas o proyectos independientes, la administración del servidor recae en un único desarrollador o ingeniero de sistemas sin personal dedicado las 24 horas para revisar bitácoras, lo que vuelve indispensable la automatización inteligente y la notificación temprana.
+\end{itemize}
+
+La Tabla \ref{tab:perfiles_vps} detalla los perfiles típicos de servidores VPS en los que Sentinel VPS está diseñado para operar sin degradar los servicios productivos.
+
+\begin{table}[htbp]
+  \caption{Perfiles de servidores VPS objetivo y presupuesto de recursos para seguridad. Elaboración propia.}
+  \label{tab:perfiles_vps}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{3.0cm}L{2.8cm}L{4.5cm}L{4.3cm}}
+    \toprule
+    \textbf{Perfil / Instancia} & \textbf{Hardware Típico} & \textbf{Cargas Habituales} & \textbf{Viabilidad de Agentes} \\
+    \midrule
+    Micro VPS / Educativo (AWS \texttt{t3.micro}) & 1--2 vCPU, 1 GB RAM & APIs REST, proyectos académicos, portales institucionales. & Solo agentes $<$ 60 MB (Wazuh/ELK inviable). \\
+    VPS PyME Estándar (Droplet / Linode) & 2 vCPU, 2 GB RAM & Aplicaciones web, comercio electrónico, bases de datos locales. & Sentinel VPS consume $<$ 2,5\% de la RAM total. \\
+    Nodo Cloud Corporativo (EC2 \texttt{t3.medium}) & 2--4 vCPU, 4 GB RAM & Microservicios, contenedores Docker y paneles internos. & Margen amplio para telemetría continua y mapas en vivo. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Caracterización del Vector de Amenazas y Superficie de Exposición}
+
+El análisis de registros en servidores expuestos a Internet evidencia patrones de ataque recurrentes y automatizados ejecutados por redes de bots (\emph{botnets}) y actores maliciosos oportunistas:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Ataques de Fuerza Bruta y Diccionario SSH:} Escaneo constante sobre el puerto TCP 22 intentando adivinar contraseñas de cuentas predeterminadas o comunes (\texttt{root}, \texttt{admin}, \texttt{ubuntu}, \texttt{ec2-user}, \texttt{postgres}). Estas ráfagas suelen superar los 15 a 30 intentos por minuto desde direcciones IP rotativas.
+  \item \textbf{Inicios de Sesión No Autorizados con Credenciales Comprometidas:} Ocurren cuando un atacante obtiene una credencial válida (a través de fugas de datos, ataques de ingeniería social o claves SSH privadas expuestas) e inicia sesión desde una dirección IP no reconocida ni autorizada por la organización.
+  \item \textbf{Reconocimiento y Escaneo de Puertos:} Sondeos secuenciales o aleatorios (TCP SYN scans) dirigidos a identificar servicios expuestos en el host (como bases de datos en puertos 3306, 5432 o paneles de control en puertos no estándar) para planificar fases posteriores de explotación.
+  \item \textbf{Ruido de Fondo de Internet (\emph{Internet Background Noise}):} Tráfico masivo no dirigido originado por escáneres de inventario global (Shodan, Censys) y gusanos automatizados que generan miles de líneas de registro diarias y dificultan distinguir las intrusiones reales.
+\end{enumerate}
+
+La Tabla \ref{tab:superficie_exposicion} resume los puertos y servicios más expuestos en un nodo VPS estándar junto con su nivel de riesgo asociado.
+
+\begin{table}[htbp]
+  \caption{Superficie de exposición habitual en servidores VPS y vectores de riesgo asociados. Elaboración propia.}
+  \label{tab:superficie_exposicion}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{2.2cm}L{2.8cm}L{4.8cm}L{4.8cm}}
+    \toprule
+    \textbf{Puerto / Proto} & \textbf{Servicio Habitual} & \textbf{Vector de Ataque Principal} & \textbf{Cobertura en Sentinel VPS} \\
+    \midrule
+    TCP 22 & OpenSSH (\texttt{sshd}) & Fuerza bruta, diccionario y abuso de cuentas válidas. & Monitoreo en tiempo real, \texttt{loginctl}, \texttt{SIGKILL} y bloqueo en núcleo. \\
+    TCP 80 / 443 & Nginx / Apache & Enumeración de rutas, sondas web y bots automatizados. & Correlación de sondas y aislamiento de panel tras TLS. \\
+    TCP 3306 / 5432 & MySQL / PostgreSQL & Sondeo de puertos expuestos y explotación de acceso remoto. & Detección \texttt{PORT\_SCAN} en Netfilter y cierre perimetral. \\
+    TCP 9000 & Panel Sentinel VPS & Intentos de acceso no autorizado a la consola de gestión. & Lista blanca de IPs confiables y recomendación de túnel SSH/TLS. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Actores, Roles de Usuario y Escenarios Operativos}
+
+En el contexto de aplicación definido, el sistema Sentinel VPS interactúa con cuatro actores diferenciados que condicionan tanto la experiencia de usuario como las políticas de respuesta:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Administrador de Sistemas / DevOps:} Responsable de instalar el agente, configurar el archivo de delegación \texttt{sudoers}, registrar las IPs administrativas en la lista blanca (\emph{Allowlist}) y ejecutar acciones de bloqueo o desbloqueo desde el panel web.
+  \item \textbf{Analista o Responsable de Seguridad:} Encargado de revisar la telemetría en tiempo real, inspeccionar los dictámenes forenses generados por Google Gemini en \texttt{ExplainModal}, correlacionar tendencias temporales y verificar el estado del cortafuegos.
+  \item \textbf{Personal Directivo o Auditor No Técnico:} Interesado en comprender la postura de seguridad del servidor sin interpretar registros crudos del núcleo. Utiliza el \emph{Índice de Seguridad (0--100)}, el \emph{Mapa Global de Amenazas} y la descarga del \emph{Reporte Ejecutivo en PDF}.
+  \item \textbf{Actor Malicioso / Botnet Externa:} Entidad externa que origina el tráfico anómalo (sondeos de puertos, fuerza bruta SSH o conexiones no autorizadas) y cuyas sesiones y paquetes son interceptados por los módulos de contención.
+\end{itemize}
+
+\section{Requerimientos de Diseño y Alcance Evolutivo del Prototipo}
+
+A partir de las condiciones descritas, se derivan los siguientes requerimientos esenciales para la solución actual y su evolución futura:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Consumo Ultraliviano:} El agente no debe superar los 100 MB de consumo de memoria RAM ni sobrecargar la CPU, asegurando que los servicios de producción del servidor mantengan su rendimiento nominal.
+  \item \textbf{Independencia de Infraestructura Externa Pesada:} Debe operar con almacenamiento persistente embebido (SQLite) y un servidor web asincrónico integrado (FastAPI) en un puerto configurable (puerto 9000), prescindiendo de clústeres de bases de datos externas.
+  \item \textbf{Contención Activa Multinivel:} No limitarse a generar alertas informativas; el agente debe tener la capacidad de terminar activamente las sesiones del atacante y bloquear su dirección IP en el cortafuegos del sistema operativo en milisegundos.
+  \item \textbf{Compatibilidad Cruzada:} Adaptabilidad transparente entre distribuciones basadas en Debian (UFW) y Fedora/RHEL (Firewalld), detectando de forma autónoma el subsistema disponible.
+  \item \textbf{Extensibilidad Modular:} La arquitectura desacoplada permite incorporar progresivamente capacidades avanzadas como soporte integral IPv6, enriquecimiento con fuentes externas de reputación (\emph{Threat Intelligence}), sondas de núcleo eBPF y control de acceso multiusuario.
+\end{itemize}
 
 %=============================================================
 % CAPÍTULO IV: METODOLOGÍA O DESARROLLO DEL PROYECTO
@@ -553,8 +1432,534 @@ Documento final de titulación y presentación & \textbf{1 mes} \\ \hline
 \chapter{Metodología o Desarrollo del Proyecto}
 \label{cap:desarrollo_proyecto}
 
-% Límite reglamentario: máximo 114 páginas (57 hojas).
-\textit{[En este capítulo se detallan la ingeniería de software, arquitectura del sistema, ingeniería de datos, modelos de IA entrenados, diseño de playbooks, implementación y resultados experimentales.]}
+En el presente capítulo se detalla la ejecución sistemática del desarrollo de \textbf{Sentinel VPS} bajo el marco ágil \textbf{Scrum}, abarcando desde el levantamiento formal de requerimientos y la planificación incremental por \emph{Sprints}, hasta el diseño arquitectónico, el modelo de persistencia de datos, el desarrollo detallado de cada iteración y la validación experimental del prototipo.
+
+\section{Fase de Requerimientos}
+
+Durante la fase inicial de levantamiento y análisis de requerimientos se identificaron las necesidades operativas de administradores de servidores VPS con recursos restringidos, estableciendo tanto las capacidades técnicas obligatorias (requerimientos funcionales) como los atributos de calidad, rendimiento y seguridad (requerimientos no funcionales).
+
+\subsection{Requerimientos Funcionales}
+
+Los requerimientos funcionales definen los servicios, flujos de detección, mecanismos de contención activa y herramientas de visualización que el sistema Sentinel VPS debe proveer al usuario final (Tabla \ref{tab:req_funcionales}).
+
+\begin{table}[htbp]
+  \caption{Especificación de Requerimientos Funcionales (RF) de Sentinel VPS. Elaboración propia.}
+  \label{tab:req_funcionales}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{1.6cm}L{3.6cm}L{7.2cm}L{2.2cm}}
+    \toprule
+    \textbf{Código} & \textbf{Nombre} & \textbf{Descripción Técnica} & \textbf{Prioridad} \\
+    \midrule
+    RF-01 & Monitoreo continuo SSH & Supervisar en tiempo real sesiones activas e intentos de autenticación mediante \texttt{journalctl}, \texttt{auth.log}, \texttt{secure} y \texttt{loginctl}. & Alta \\
+    RF-02 & Detección de fuerza bruta & Correlacionar intentos fallidos en ventana deslizante ($\Delta t$) y disparar alertas al superar el umbral configurable. & Alta \\
+    RF-03 & Detección de escaneo de puertos & Identificar ráfagas de sondeo sobre múltiples puertos destino en registros Netfilter (\texttt{UFW BLOCK} / \texttt{Firewalld}). & Alta \\
+    RF-04 & Evaluación híbrida XAI & Clasificar severidad y riesgo (0--100) usando Google Gemini API con respaldo determinista heurístico local. & Alta \\
+    RF-05 & Expulsión y bloqueo en núcleo & Terminar sesiones activas (\texttt{loginctl} + \texttt{SIGKILL}) y aplicar bloqueo perimetral en UFW, Firewalld o iptables. & Crítica \\
+    RF-06 & Gestión de listas blancas y negras & Permitir operaciones CRUD sobre IPs confiables (\emph{Allowlist}) e IPs sancionadas (\emph{BlockedIPs}) con desbloqueo inmediato. & Alta \\
+    RF-07 & Alertas tempranas multicanal & Enviar notificaciones automáticas ante incidentes críticos vía Telegram Bot API (TLS) y correo SMTP. & Media \\
+    RF-08 & Geolocalización GeoIP y caché & Resolver país, ciudad, ISP y coordenadas de IPs atacantes almacenando resultados en caché SQLite (\texttt{GeoIPCache}). & Media \\
+    RF-09 & Analítica visual y línea temporal & Presentar gráficos interactivos de tendencia (24h / 7 días), distribución por vector y ranking de países. & Media \\
+    RF-10 & Mapa global y ruido de Internet & Visualizar arcos de ataque en un mapa mundial y diferenciar tráfico pasivo de fondo en Debian y RHEL. & Media \\
+    RF-11 & Índice de seguridad y huella RAM & Calcular puntuación de postura (0--100) y leer consumo de RAM/CPU en tiempo real desde \path{/proc}. & Media \\
+    RF-12 & Reporte ejecutivo en PDF & Generar un informe estructurado con resumen en lenguaje natural, KPIs y tabla de incidentes imprimible a PDF. & Media \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Requerimientos No Funcionales}
+
+Los requerimientos no funcionales establecen las restricciones de rendimiento, portabilidad, seguridad y mantenibilidad indispensables para operar en un servidor VPS económico (Tabla \ref{tab:req_no_funcionales}).
+
+\begin{table}[htbp]
+  \caption{Especificación de Requerimientos No Funcionales (RNF) de Sentinel VPS. Elaboración propia.}
+  \label{tab:req_no_funcionales}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{1.8cm}L{3.2cm}L{6.8cm}L{2.8cm}}
+    \toprule
+    \textbf{Código} & \textbf{Atributo} & \textbf{Criterio Cuantitativo / Cualitativo} & \textbf{Verificación} \\
+    \midrule
+    RNF-01 & Consumo de memoria & El agente completo (API, colectores y SQLite) debe consumir menos de 100 MB de RAM en operación normal. & Métricas \path{/proc/self/status} \\
+    RNF-02 & Latencia de detección & El tiempo entre la conexión SSH no autorizada y la emisión de alerta debe ser inferior a 3 segundos. & Pruebas de simulación \\
+    RNF-03 & Portabilidad Linux & Compatibilidad nativa y autodetección entre Debian/Ubuntu (UFW) y RHEL/Fedora/AL2023 (Firewalld). & Despliegue dual \\
+    RNF-04 & Mínimo privilegio & El servidor web debe ejecutarse sin usuario \texttt{root}, delegando comandos exactos vía \texttt{sudoers} (\texttt{0440}). & Auditoría \texttt{setup\_sudoers.sh} \\
+    RNF-05 & Disponibilidad offline & Ante caída de Internet o cuota Gemini agotada, el motor heurístico debe mantener el 100\% de protección. & Test de contingencia \\
+    RNF-06 & Usabilidad en español & Interfaz SPA responsiva completamente en español, con explicaciones comprensibles para personal no técnico. & Revisión UI \\
+    RNF-07 & Calidad y pruebas & Cobertura automatizada de endpoints API y lógica de detección mediante \texttt{pytest} en base en memoria. & Ejecución continua CI \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Historias de Usuario (Product Backlog Inicial)}
+
+Para traducir los requerimientos en unidades de entrega incrementales bajo Scrum, se redactaron diez Historias de Usuario (HU) priorizadas por valor de negocio y riesgo técnico (Tabla \ref{tab:historias_usuario}).
+
+\begin{table}[htbp]
+  \caption{Historias de Usuario del proyecto Sentinel VPS. Elaboración propia.}
+  \label{tab:historias_usuario}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{1.5cm}L{6.8cm}L{4.8cm}L{1.5cm}}
+    \toprule
+    \textbf{ID} & \textbf{Historia de Usuario} & \textbf{Criterio de Aceptación Principal} & \textbf{Puntos} \\
+    \midrule
+    HU-01 & \textbf{Como} administrador de VPS, \textbf{quiero} detectar inicios de sesión SSH desde IPs no autorizadas, \textbf{para} enterarme de intrusiones en segundos. & Al conectarse desde una IP fuera de \texttt{TrustedIP}, se registra un incidente \texttt{CRITICAL} en $<$ 3 s. & 5 \\
+    HU-02 & \textbf{Como} administrador, \textbf{quiero} detectar ataques de fuerza bruta y escaneos de puertos, \textbf{para} frenar bots automatizados. & Al superar 5 intentos o 5 puertos en $\Delta t$, se genera incidente \texttt{HIGH} automáticamente. & 5 \\
+    HU-03 & \textbf{Como} operador, \textbf{quiero} recibir una explicación forense en lenguaje natural con IA, \textbf{para} entender el riesgo sin leer logs crudos. & El modal \emph{Explicar} muestra puntaje 0--100 y justificación clara (Gemini o heurística). & 8 \\
+    HU-04 & \textbf{Como} administrador, \textbf{quiero} expulsar y bloquear una IP atacante en un solo clic, \textbf{para} cortar la sesión activa inmediatamente. & La sesión SSH se cierra (\texttt{SIGKILL}) y la IP queda bloqueada en UFW/Firewalld. & 8 \\
+    HU-05 & \textbf{Como} administrador, \textbf{quiero} gestionar listas de IPs confiables y bloqueadas desde la web, \textbf{para} evitar bloqueos accidentales. & Operaciones de alta, listado y desbloqueo sincronizadas entre SQLite y firewall. & 5 \\
+    HU-06 & \textbf{Como} responsable de TI, \textbf{quiero} recibir alertas en Telegram y correo, \textbf{para} actuar aunque no esté frente al navegador. & Bot de Telegram y SMTP envían notificaciones con pruebas de conectividad exitosas. & 3 \\
+    HU-07 & \textbf{Como} evaluador no técnico, \textbf{quiero} ver el país de origen y banderas de los atacantes, \textbf{para} comprender de dónde vienen las amenazas. & Endpoint GeoIP resuelve y cachea país/ciudad mostrando banderas en la lista y ranking. & 5 \\
+    HU-08 & \textbf{Como} director, \textbf{quiero} visualizar gráficos de tendencia y un mapa mundial en vivo con ruido de Internet, \textbf{para} evaluar la exposición real. & Gráficos 24h/7d en Recharts y mapa \texttt{d3-geo} con selector \emph{Mostrar Ruido}. & 8 \\
+    HU-09 & \textbf{Como} auditor, \textbf{quiero} consultar un índice de seguridad 0--100 y el consumo de RAM del agente, \textbf{para} verificar ligereza y postura. & Widget muestra puntuación, lista de chequeo y memoria residente exacta desde \path{/proc}. & 5 \\
+    HU-10 & \textbf{Como} gerente, \textbf{quiero} descargar un reporte ejecutivo en PDF con un clic, \textbf{para} archivar y presentar evidencias de seguridad. & Botón \emph{Reporte PDF} abre vista imprimible limpia con resumen, KPIs e incidentes. & 5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Fase de Planificación}
+
+Con base en las historias de usuario estimadas en puntos de esfuerzo (escala Fibonacci), se planificaron cuatro iteraciones (\emph{Sprints}) de dos semanas cada una, totalizando 57 puntos de historia y garantizando entregas funcionales verificables al cierre de cada ciclo (Tabla \ref{tab:planificacion_sprints}).
+
+\begin{table}[htbp]
+  \caption{Planificación detallada de Sprints, asignación de historias y metas de entrega. Elaboración propia.}
+  \label{tab:planificacion_sprints}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{2.0cm}L{2.2cm}L{2.8cm}L{4.8cm}L{2.8cm}}
+    \toprule
+    \textbf{Sprint} & \textbf{Duración} & \textbf{Historias} & \textbf{Meta del Sprint} & \textbf{Puntos Totales} \\
+    \midrule
+    Sprint 1 & Semanas 1--2 & HU-01, HU-02 & Levantar base SQLite, colectores asincrónicos Debian/RHEL y detección por ventana deslizante. & 10 pts \\
+    Sprint 2 & Semanas 3--4 & HU-03, HU-04 & Integrar Google Gemini XAI, contingencia local, delegación \texttt{sudoers} y expulsión en kernel. & 16 pts \\
+    Sprint 3 & Semanas 5--6 & HU-05, HU-06 & Construir interfaz SPA en React 18, gestión de listas, simulador y alertas Telegram/SMTP. & 8 pts \\
+    Sprint 4 & Semanas 7--8 & HU-07, HU-08, HU-09, HU-10 & Implementar GeoIP, gráficos Recharts, mapa \texttt{d3-geo}, ruido de Internet, índice 0--100 y reporte PDF. & 23 pts \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Como parte de la planificación de calidad, se estableció como \emph{Definition of Done} (DoD) que toda historia de usuario completada debía contar con pruebas unitarias o de integración en \texttt{pytest}, compilación limpia del paquete web con Vite y validación en entornos Debian y RHEL/Fedora.
+
+\section{Fase de Diseño General del Sistema}
+
+En esta fase se definió la estructura modular del agente, la comunicación entre capas, el modelo relacional de persistencia en SQLite y los flujos de ejecución críticos.
+
+\subsection{Arquitectura General del Sistema Sentinel VPS}
+
+El sistema desarrollado, denominado \textbf{Sentinel VPS}, es un agente de ciberseguridad liviano y autónomo diseñado bajo un enfoque modular desacoplado. Su arquitectura integra seis subsistemas fundamentales, ilustrados conceptualmente en la estructura del proyecto:
+
+\begin{figure}[htbp]
+  \caption{Arquitectura general del agente Sentinel VPS. Elaboración propia.}
+  \label{fig:arquitectura_sentinel}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/3ArquitecturaGeneral.png}}
+\end{figure}
+
+El agente se ejecuta como un servicio asincrónico en Python con FastAPI y el servidor de alto rendimiento Uvicorn. Los componentes estáticos del panel web (compilados con Vite) son servidos directamente por el mismo proceso, eliminando la necesidad de servidores proxy inversos adicionales en despliegues básicos.
+
+\subsection{Modelo de Base de Datos y Diccionario de Datos}
+
+Para garantizar la persistencia transaccional sin sobrecargar la memoria RAM del servidor VPS, se diseñó un esquema relacional embebido en \textbf{SQLite} administrado mediante \textbf{SQLAlchemy ORM} (\path{app/db/models.py}). El modelo consta de cinco entidades principales: \texttt{incidents} (registro central de eventos de seguridad), \texttt{trusted\_ips} (lista blanca de direcciones exentas de sanción), \texttt{blocked\_ips} (direcciones sancionadas en el cortafuegos del núcleo), \texttt{geoip\_cache} (caché persistente de geolocalización por IP para evitar consultas repetidas) y \texttt{settings} (pares clave-valor para credenciales de Gemini, Telegram, SMTP y umbrales).
+
+La Figura \ref{fig:modelo_er} representa el diagrama de entidades y relaciones lógicas del esquema de datos, mientras que la Tabla \ref{tab:diccionario_datos} detalla la estructura de atributos, tipos y restricciones de cada tabla.
+
+\begin{figure}[htbp]
+  \caption{Modelo Entidad-Relación del esquema de persistencia SQLite en Sentinel VPS. Elaboración propia.}
+  \label{fig:modelo_er}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/base_de_datoser.png}}
+\end{figure}
+
+\begin{table}[htbp]
+  \caption{Diccionario de datos de las entidades persistentes en SQLite. Elaboración propia.}
+  \label{tab:diccionario_datos}
+  \centering
+  \singlespacing
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{L{2.4cm}L{3.2cm}L{2.8cm}L{6.2cm}}
+    \toprule
+    \textbf{Tabla} & \textbf{Atributos Clave} & \textbf{Tipo / Restricción} & \textbf{Propósito Operativo} \\
+    \midrule
+    \texttt{incidents} & \texttt{id}, \texttt{timestamp}, \texttt{event\_type}, \texttt{source\_ip}, \texttt{user\_attempted}, \texttt{severity}, \texttt{risk\_score}, \texttt{raw\_log}, \texttt{explanation}, \texttt{action\_taken}, \texttt{is\_resolved} & \texttt{INT PK}, \texttt{DateTime}, \texttt{String(45) IDX}, \texttt{Text}, \texttt{Boolean} & Almacena la telemetría completa de cada incidente detectado, su dictamen XAI y el estado de mitigación. \\
+    \texttt{trusted\_ips} & \texttt{id}, \texttt{ip\_address}, \texttt{label}, \texttt{created\_at} & \texttt{INT PK}, \texttt{String(45) UQ}, \texttt{String(100)} & Lista blanca de IPs administrativas exentas de bloqueo automático. \\
+    \texttt{blocked\_ips} & \texttt{id}, \texttt{ip\_address}, \texttt{reason}, \texttt{blocked\_at}, \texttt{is\_active} & \texttt{INT PK}, \texttt{String(45) UQ}, \texttt{Boolean} & Registro histórico y activo de direcciones sancionadas en UFW/Firewalld. \\
+    \texttt{geoip\_cache} & \texttt{ip\_address}, \texttt{country}, \texttt{country\_code}, \texttt{city}, \texttt{isp}, \texttt{lat}, \texttt{lon} & \texttt{String(45) PK}, \texttt{String(100)}, \texttt{Float} & Caché local de geolocalización para mapas, banderas y reportes PDF sin latencia externa. \\
+    \texttt{settings} & \texttt{key}, \texttt{value}, \texttt{description} & \texttt{String(50) PK}, \texttt{Text} & Configuración dinámica en caliente (API keys, Telegram, SMTP y modo automático). \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Diagrama de Flujo y Secuencia de Detección y Contención}
+
+Para ilustrar la interacción temporal entre los componentes internos ante un evento real de intrusión, la Figura \ref{fig:secuencia_deteccion} detalla el flujo completo desde la captura del registro en el sistema operativo hasta la contención en el núcleo y la actualización del tablero web.
+
+\begin{figure}[htbp]
+  \caption{Flujo secuencial de detección, evaluación XAI y contención activa en Sentinel VPS. Elaboración propia.}
+  \label{fig:secuencia_deteccion}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/2Diagrama_Secuencia.png}}
+\end{figure}
+
+\section{Fase de Desarrollo de las Iteraciones}
+
+Siguiendo la planificación establecida en la Tabla \ref{tab:planificacion_sprints}, la construcción del sistema se ejecutó en cuatro iteraciones incrementales. Cada \emph{Sprint} integró desarrollo de backend, interfaz gráfica y pruebas de verificación.
+
+\subsection{Desarrollo del Sprint 1: Núcleo de Ingesta, Persistencia y Ventana Deslizante}
+En la primera iteración se construyó la base estructural del servidor en FastAPI (\path{app/main.py}), la inicialización automática del esquema SQLite mediante \texttt{init\_db()} y los colectores asincrónicos de eventos (\path{app/collectors/auth_collector.py} y \texttt{network\_collector.py}). Se implementó el monitoreo dual de \texttt{journalctl} y archivos planos (\path{/var/log/auth.log} y \path{/var/log/secure}), superando el problema de la ausencia de \texttt{/var/run/utmp} en Amazon Linux 2023 mediante la integración con \texttt{systemd-logind} (\texttt{loginctl}). Adicionalmente, se programó la correlación temporal por ventana deslizante ($\Delta t = 120$ s) para ataques de fuerza bruta y escaneos de puertos.
+
+\subsection{Desarrollo del Sprint 2: Motor Analítico IA, Contingencia Local y Playbooks de Expulsión}
+Durante el segundo \emph{Sprint} se desarrolló el módulo \path{app/engine/analyzer.py}, conectando de forma asincrónica con Google Gemini API mediante \texttt{httpx} e incorporando un respaldo determinista local para garantizar continuidad operativa sin conexión a Internet. En paralelo, se implementaron los \emph{playbooks} de contención en \path{app/playbooks/firewall.py}, con detección automática del backend de cortafuegos (\texttt{UFW}, \texttt{Firewalld} o \texttt{iptables}) y cierre forzoso de sockets TCP mediante \texttt{ss} y señal \texttt{SIGKILL}. Para cumplir con el principio de mínimo privilegio, se creó el script \texttt{setup\_sudoers.sh}.
+
+\subsection{Desarrollo del Sprint 3: Interfaz Web SPA, Gestión de Listas y Alertas Multicanal}
+En la tercera iteración se construyó la interfaz de usuario en React 18 con Tailwind CSS y Lucide React, compilada mediante Vite hacia \path{backend/static/} para ser servida directamente por FastAPI sin proxy inverso obligatorio. Se implementaron los modales interactivos \texttt{ExplainModal.jsx}, \texttt{AllowlistModal.jsx}, \texttt{BannedIPsModal.jsx} (con detección del estado de \texttt{sudo} en el kernel), \texttt{SettingsModal.jsx} y el panel de simulación controlada \texttt{SimulationPanel.jsx}. Asimismo, se integraron los despachadores de alerta temprana por Telegram Bot API y correo SMTP con botones de prueba en vivo.
+
+\subsection{Desarrollo del Sprint 4: Geolocalización, Mapa Global, Ruido de Internet y Reportes PDF}
+En la cuarta y última iteración se incorporaron las capacidades de conciencia situacional y análisis ejecutivo orientadas tanto a operadores técnicos como a evaluadores no especializados:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Módulo GeoIP (\texttt{geoip.py}):} Resolución de país, código ISO, ciudad, ISP y coordenadas con persistencia en \texttt{geoip\_cache} y clasificación local de redes privadas.
+  \item \textbf{Colector de Ruido Pasivo (\texttt{noise\_collector.py}):} Extracción de sondeos oportunistas no críticos desde registros de Debian/Ubuntu y RHEL/Fedora para alimentar la capa \emph{Mostrar Ruido} en el endpoint \path{/api/incidents/internet-noise}.
+  \item \textbf{Analítica y Mapa Cartográfico (\texttt{AnalyticsDashboard.jsx} y \texttt{ThreatMapModal.jsx}):} Gráficos temporales 24h/7d con Recharts y mapa mundial SVG con \texttt{d3-geo} y arcos animados hacia el nodo protegido.
+  \item \textbf{Índice de Seguridad y Reporte PDF (\texttt{SecurityScoreWidget.jsx} e \texttt{IncidentReportModal.jsx}):} Puntuación de postura (0--100), telemetría de RAM desde \path{/proc} y exportación ejecutiva imprimible a PDF.
+\end{itemize}
+
+\subsection{Capacidades Proyectadas y Hoja de Ruta Técnica (Evolución del Sistema)}
+
+Aprovechando la modularidad de la arquitectura diseñada, se proyecta una quinta iteración evolutiva (\emph{Sprint 5}) orientada a incorporar funcionalidades empresariales adicionales sin comprometer la ligereza del núcleo:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Control de Acceso Basado en Roles (RBAC) y Autenticación JWT:} Incorporar inicio de sesión cifrado con tokens JWT y perfiles diferenciados (\emph{Administrador} con permisos de expulsión frente a \emph{Auditor} de solo lectura) para entornos compartidos.
+  \item \textbf{Enriquecimiento Automático con Inteligencia de Amenazas (AbuseIPDB / OTX):} Consultar puntajes históricos de reputación externa antes de invocar al modelo Gemini, reduciendo falsos negativos en ataques distribuidos de baja frecuencia.
+  \item \textbf{Soporte Integral IPv6 y Subredes CIDR:} Extender los validadores de \texttt{TrustedIP}, \texttt{BlockedIP} y reglas de UFW/Firewalld para gestionar bloques completos en notación CIDR (por ejemplo, \texttt{/24} o \texttt{/64}).
+  \item \textbf{Sondas de Llamadas al Sistema con eBPF:} Capturar ejecuciones anómalas de binarios y escalamiento de privilegios directamente en el núcleo Linux con sobrecarga despreciable.
+  \item \textbf{Envío Programado de Reportes Ejecutivos:} Automatizar el envío semanal del resumen ejecutivo en formato HTML/PDF por correo SMTP hacia la gerencia de TI.
+\end{enumerate}
+
+\section{Módulo de Recolección e Ingestión de Eventos en Tiempo Real}
+
+El módulo colector (\texttt{auth\_collector.py} y \texttt{network\_collector.py}) procesa eventos en tiempo real mediante tres mecanismos complementarios:
+
+\subsection{Ingestión de Registros de Autenticación}
+El colector tailéa de forma asincrónica el diario del sistema a través de \texttt{journalctl -u ssh -u sshd -f -n 0 --no-pager}. De manera concurrente, verifica y abre los archivos de registro tradicionales si existen en el sistema operativo:
+\begin{itemize}[leftmargin=*]
+  \item En distribuciones Debian y Ubuntu: \texttt{/var/log/auth.log}.
+  \item En distribuciones Fedora, RHEL y Amazon Linux: \texttt{/var/log/secure}.
+\end{itemize}
+Mediante expresiones regulares compiladas (\texttt{ACCEPTED\_PATTERN} y \texttt{FAILED\_PATTERN}), se extraen los campos clave de cada intento de acceso: usuario, dirección IP de origen y método de autenticación (\texttt{password} o \texttt{publickey}).
+
+\subsection{Monitor de Sesiones Interactivas Multiplataforma (loginctl + who)}
+Uno de los principales hallazgos durante el desarrollo fue que en distribuciones modernas como Fedora 40 y Amazon Linux 2023, el comando tradicional \texttt{who} retorna una cadena vacía debido a la eliminación de \texttt{/var/run/utmp}. 
+
+Para resolver este desafío de manera transparente, se implementó un monitor híbrido continuo que ejecuta dos inspecciones concurrentes:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Consulta al Bus systemd (\texttt{loginctl}):} Ejecuta \texttt{loginctl list-sessions --no-legend} para enumerar identificadores de sesión (\texttt{sid}). Para cada sesión, invoca \texttt{loginctl show-session <sid>} extrayendo propiedades estructuradas (\texttt{RemoteHost}, \texttt{Name}, \texttt{TTY}, \texttt{Leader}). Si \texttt{RemoteHost} contiene una dirección IP remota válida no local, el evento se detecta inmediatamente.
+  \item \textbf{Consulta a utmp (\texttt{who}):} Se mantiene como mecanismo complementario para sistemas Debian, Ubuntu y derivados donde \texttt{utmp} permanece activo.
+\end{enumerate}
+
+La Figura \ref{fig:flujo_multiplataforma} ilustra el flujo de autodetección entre distribuciones Debian/Ubuntu y RHEL/Fedora para la captura de eventos y tráfico de ruido pasivo.
+
+\begin{figure}[htbp]
+  \caption{Flujo de recolección multiplataforma entre Debian/Ubuntu y RHEL/Fedora. Elaboración propia.}
+  \label{fig:flujo_multiplataforma}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.85\linewidth-2\fboxsep-2\fboxrule\relax]{img/flujo_multiplataforma.png}}
+\end{figure}
+
+\subsection{Detección de Ataques de Fuerza Bruta y Escaneo de Red}
+Para detectar ataques de fuerza bruta, el sistema mantiene en memoria una ventana deslizante temporal (\texttt{\_failed\_attempts}) indexada por dirección IP. Si una misma dirección acumula cinco o más intentos fallidos en una ventana de 60 segundos, se dispara automáticamente un incidente clasificado como \texttt{SSH\_BRUTE\_FORCE}.
+
+Asimismo, el colector de red evalúa ráfagas de conexiones entrantes no reconocidas para identificar actividades de sondeo y escaneo de puertos (\texttt{PORT\_SCAN}), siguiendo el flujo de correlación por ventana deslizante mostrado en la Figura \ref{fig:flujo_ventana_deslizante}.
+
+\begin{figure}[htbp]
+  \caption{Flujo de correlación por ventana deslizante para escaneo de puertos y fuerza bruta. Elaboración propia.}
+  \label{fig:flujo_ventana_deslizante}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.85\linewidth-2\fboxsep-2\fboxrule\relax]{img/flujo_ventana_deslizante.png}}
+\end{figure}
+
+\subsection{Lista Blanca de Direcciones IP Confiables (Allowlist)}
+Antes de procesar un inicio de sesión exitoso, el sistema consulta la tabla \texttt{trusted\_ips}. Si la IP de origen se encuentra registrada como de confianza por el administrador (por ejemplo, la IP fija de la oficina o la VPN corporativa), el evento se califica con riesgo mínimo (score $\le 20$) y no se emiten alertas intrusivas, eliminando falsos positivos.
+
+\section{Motor de Análisis Inteligente, Explicabilidad Forense y Clasificación}
+
+Cuando se detecta un inicio de sesión desde una dirección IP no confiable o una anomalía de red, el evento se envía al motor de evaluación inteligente (\texttt{analyzer.py}):
+
+\subsection{Integración con Google Gemini API}
+El agente se comunica mediante solicitudes HTTP asincrónicas (\texttt{httpx}) con la API REST de Google Gemini, utilizando preferentemente el modelo \texttt{gemini-1.5-flash} por su balance óptimo entre latencia de respuesta (inferior a 1,2 segundos) y capacidad de razonamiento forense.
+
+El \emph{prompt} de ciberseguridad inyecta el contexto del incidente y exige una respuesta en formato JSON estricto:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{risk\_score:} Valor entero normalizado entre 0 y 100, indicando la probabilidad de compromiso.
+  \item \textbf{severity:} Categorización estandarizada en cinco niveles: \texttt{INFO}, \texttt{LOW}, \texttt{MEDIUM}, \texttt{HIGH} y \texttt{CRITICAL}.
+  \item \textbf{explanation:} Análisis forense detallado redactado en español, explicando el motivo de la alerta, el riesgo para el servidor y las recomendaciones de contención.
+\end{itemize}
+
+\subsection{Heurística Determinista de Contingencia (Offline Fallback)}
+Para asegurar alta disponibilidad, el motor cuenta con una función heurística determinista local. Si la clave de API de Gemini no está configurada, se agota la cuota de peticiones o falla la conexión a Internet, el sistema aplica matrices de reglas preprogramadas:
+\begin{itemize}[leftmargin=*]
+  \item Inicios de sesión SSH desde IPs no confiables con usuario \texttt{root}: Score = 90 (\texttt{CRITICAL}).
+  \item Inicios de sesión SSH desde IPs no confiables con usuarios estándar: Score = 75 (\texttt{HIGH}).
+  \item Fuerza bruta SSH superando el umbral: Score = 80 (\texttt{HIGH}).
+  \item Escaneo de puertos confirmado: Score = 70 (\texttt{HIGH}).
+\end{itemize}
+Esto garantiza que la capacidad de respuesta y contención del agente nunca dependa exclusivamente de servicios en la nube externa, tal como detalla el diagrama de flujo de evaluación híbrida en la Figura \ref{fig:flujo_evaluacion_hibrida}.
+
+\begin{figure}[htbp]
+  \caption{Flujo de evaluación híbrida de riesgo (Gemini API y contingencia heurística local). Elaboración propia.}
+  \label{fig:flujo_evaluacion_hibrida}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.85\linewidth-2\fboxsep-2\fboxrule\relax]{img/flujo_evaluacion_hibrida.png}}
+\end{figure}
+
+\section{Módulo de Respuesta Automatizada y Playbooks de Contención Activa}
+
+El módulo de respuesta (\texttt{playbooks/}) ejecuta acciones de contención inmediata ante incidentes confirmados:
+
+\subsection{Playbook de Notificaciones Multi-Canal}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Telegram Bot Notifier (\texttt{telegram.py}):} Despacha un mensaje estructurado en Markdown con íconos de severidad, dirección IP de origen, usuario involucrado, puntaje de riesgo y el resumen explicativo elaborado por la IA.
+  \item \textbf{Email Notifier (\texttt{email\_notifier.py}):} Genera un correo electrónico formal con encabezados técnicos y detalles forenses del evento.
+\end{itemize}
+
+\subsection{Playbook de Expulsión Forzosa de Sesiones Activas (Active Session Expulsion)}
+Un problema crítico identificado en pruebas reales con servidores Linux es que bloquear una IP en el cortafuegos (\emph{firewall}) \textbf{no cierra las conexiones SSH ya establecidas}, debido a que el módulo \emph{conntrack} del núcleo clasifica los paquetes de la sesión existente en estado \texttt{ESTABLISHED}, permitiendo que el intruso continúe ejecutando comandos en su terminal interactiva.
+
+Para lograr una expulsión inmediata e implacable, se desarrolló la función \texttt{expel\_ip\_\allowbreak sessions(\allowbreak ip\_address)} en \texttt{firewall.py}, la cual aplica un procedimiento en cuatro capas sucesivas:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Terminación y Destrucción de Alcance en systemd:} Consulta \texttt{loginctl show-session} identificando las sesiones vinculadas con la IP del atacante. Ejecuta \texttt{loginctl terminate-session <sid>} y emite la orden \texttt{systemctl kill --kill-who=all session-<sid>.scope}, destruyendo atómicamente el grupo de control (\emph{cgroup}) que aloja al shell del intruso y cualquier subproceso creado.
+  \item \textbf{Terminación Forzosa del Líder de Sesión:} Si el líder de proceso (\texttt{Leader}) se encuentra identificado, se envía una señal \texttt{kill -9 <PID>} con privilegios.
+  \item \textbf{Interrupción de Sockets de Red TCP (\texttt{ss}):} Ejecuta de forma privilegiada \texttt{ss -t -n -p} filtrando por la IP del atacante. El comando localiza con precisión el PID del trabajador de red de OpenSSH (\texttt{sshd-session}) y le envía una señal \texttt{SIGKILL}, provocando el cierre instantáneo de la conexión TCP del lado del cliente.
+  \item \textbf{Limpieza de Pseudoterminales TTY:} Si la sesión tenía asignada una terminal (\texttt{pts/N}), ejecuta \texttt{pkill -9 -t pts/N} para liquidar cualquier proceso huérfano remanente.
+\end{enumerate}
+
+La Figura \ref{fig:flujo_expulsion_kernel} resume el flujo de decisión completo desde la orden de expulsión hasta el cierre de sockets TCP y la inserción de la regla en el cortafuegos del núcleo.
+
+\begin{figure}[htbp]
+  \caption{Flujo de expulsión activa de sesiones SSH y bloqueo en el núcleo Linux. Elaboración propia.}
+  \label{fig:flujo_expulsion_kernel}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.85\linewidth-2\fboxsep-2\fboxrule\relax]{img/flujo_expulsion_kernel.png}}
+\end{figure}
+
+\subsection{Playbook de Bloqueo a Nivel de Kernel (Multi-Firewall Banning)}
+El agente implementa autodetección del cortafuegos disponible (\texttt{detect\_firewall\_backend}) y aplica la sintaxis correspondiente:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{En Ubuntu y Debian (UFW):} Aplica \texttt{ufw insert 1 deny from <IP> to any}, insertando la directiva de descarte con la prioridad máxima (regla número 1).
+  \item \textbf{En Fedora, RHEL y Amazon Linux (Firewalld):} Ejecuta en tiempo de ejecución:
+  \par\smallskip\noindent
+  \path{firewall-cmd --add-rich-rule="rule family='ipv4' source address='[IP]' drop"}
+  \par\smallskip\noindent
+  y replica la directiva con la bandera \texttt{--permanent} para garantizar que el bloqueo sobreviva a reinicios del sistema o recargas del servicio de red.
+  \item \textbf{En contenedores o sistemas genéricos (iptables):} Inserta la regla en el encabezado de la cadena de entrada: \texttt{iptables -I INPUT -s <IP> -j DROP}.
+\end{itemize}
+
+El sistema también provee la contraparte de desbloqueo (\texttt{unblock\_ip}), permitiendo levantar la sanción desde el panel administrativo de forma segura y consistente.
+
+\subsection{Modelo de Delegación Granular de Privilegios (setup\_sudoers.sh)}
+Por principios de seguridad en ingeniería de software (\emph{Principle of Least Privilege}), el servidor web de Sentinel VPS no debe ejecutarse directamente como superusuario (\texttt{root}) si es posible evitarlo.
+
+Para permitir que el proceso de Sentinel (ejecutado bajo el usuario del sistema, como \texttt{dylan-gnu} o \texttt{ec2-user}) ejecute comandos de cortafuegos y expulsión sin requerir ingreso manual de contraseñas, se diseñó el script de aprovisionamiento \texttt{setup\_sudoers.sh}. Este script instala una directiva segura en \path{/etc/sudoers.d/sentinel-firewall} que autoriza exclusivamente los binarios requeridos:
+\begin{quote}
+\footnotesize\ttfamily
+USER ALL=(ALL) NOPASSWD: /usr/sbin/ufw, /usr/bin/firewall-cmd, \textbackslash\\
+\phantom{USER ALL=(ALL) NOPASSWD: }/usr/sbin/iptables, /sbin/iptables, /usr/bin/loginctl, \textbackslash\\
+\phantom{USER ALL=(ALL) NOPASSWD: }/usr/bin/systemctl, /usr/bin/pkill, /usr/bin/kill, /usr/bin/ss
+\end{quote}
+De este modo, se garantiza máxima seguridad operativa: el servidor opera con privilegios acotados, pero dispone de capacidad quirúrgica para defender el sistema ante incidentes.
+
+\section{Interfaz de Usuario y Gestión Administrativa}
+
+La interfaz gráfica de Sentinel VPS se implementó como una Aplicación de Página Única (\emph{Single Page Application} - SPA) moderna utilizando React 18, componentes de interfaz con Tailwind CSS y la biblioteca de iconos Lucide React. La interfaz está completamente traducida al idioma español para facilitar la supervisión operativa del personal técnico local, integrando el tablero general ilustrado en la Figura \ref{fig:ui_dashboard}.
+
+\begin{figure}[htbp]
+  \caption{Vista general del tablero principal de Sentinel VPS. Elaboración propia.}
+  \label{fig:ui_dashboard}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_todo_el_dashboard.png}}
+\end{figure}
+
+Entre los componentes operativos principales de la consola administrativa destacan:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Tablero Central de Monitoreo:} Presenta métricas consolidadas en tiempo real (total de incidentes registrados, incidentes críticos, advertencias preventivas e incidentes resueltos), complementado con una barra de estado de amenaza global.
+  \item \textbf{Listado de Incidentes con Acciones Rápidas:} Cada fila del registro muestra la marca temporal, la dirección IP de origen, su bandera geográfica, el evento detectado, la severidad cromática y botones de acción rápida: \emph{Explicar (IA)} y \emph{Expulsar IP} (Figura \ref{fig:ui_incidentes}).
+  \item \textbf{Modal de Explicabilidad Forense (ExplainModal):} Permite al operador examinar el dictamen elaborado por el modelo de IA, revisar el registro crudo (\emph{raw log}), añadir la IP a la lista de confianza o desencadenar la contención forzosa.
+  \item \textbf{Panel Especializado de IPs Bloqueadas (BannedIPsModal):} Muestra el cortafuegos del núcleo detectado (\texttt{UFW}, \texttt{Firewalld} o \texttt{iptables}), el estado de verificación de permisos en el kernel y la tabla con todas las IPs bajo sanción activa con opción de desbloqueo inmediato (Figura \ref{fig:ui_baneadas}).
+  \item \textbf{Modal de Gestión de IPs Confiables (AllowlistModal):} Permite al administrador registrar y remover direcciones IP y etiquetas descriptivas para eximirlas de bloqueos automáticos (Figura \ref{fig:ui_allowlist}).
+  \item \textbf{Configuración de Playbooks, IA y Alertas (SettingsModal):} Centraliza de forma segura la gestión en caliente de tokens, secretos de Telegram, credenciales SMTP y clave de Google Gemini API (Figura \ref{fig:ui_settings}).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \caption{Listado de últimos incidentes detectados con etiquetas GeoIP y acciones rápidas. Elaboración propia.}
+  \label{fig:ui_incidentes}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_ultimas_incidecnias.png}}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Panel de direcciones IP bloqueadas en el cortafuegos del sistema. Elaboración propia.}
+  \label{fig:ui_baneadas}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_ip_baneadas_lista.png}}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Modal de administración de lista blanca de IPs confiables. Elaboración propia.}
+  \label{fig:ui_allowlist}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_list_blanca_ip_confiables.png}}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Modal de configuración de secretos, tokens de alerta y credenciales de IA. Elaboración propia.}
+  \label{fig:ui_settings}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.50\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_configuracion_secretos_tokens_credenciales.png}}
+\end{figure}
+
+\subsection{Módulos de Visualización Avanzada, Geolocalización y Reportes Ejecutivos}
+Con el objetivo de facilitar la interpretación operativa de los eventos de seguridad tanto para administradores técnicos como para personal directivo no especializado, se incorporaron cinco capacidades complementarias de visualización y diagnóstico:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Geolocalización de Atacantes y Caché GeoIP (\texttt{GeoIPCache}):} Cada dirección IP pública involucrada en un incidente es resuelta geográficamente (país, código ISO, ciudad, proveedor ISP y coordenadas) mediante el módulo \texttt{geoip.py} y almacenada en la tabla \texttt{geoip\_cache} de SQLite para evitar consultas repetidas, alimentando el ranking de orígenes mostrado en la Figura \ref{fig:ui_paises}.
+  \item \textbf{Analítica Visual y Línea de Tiempo (\texttt{AnalyticsDashboard}):} Mediante la biblioteca \texttt{Recharts} y el endpoint \path{/api/incidents/analytics}, el tablero presenta un gráfico de área temporal (ventana configurable de 24 horas o 7 días) que contrasta el volumen total de incidentes frente a las alertas críticas y un gráfico de barras por vector de ataque (Figura \ref{fig:ui_graficos}).
+  \item \textbf{Mapa Global de Amenazas en Vivo y Ruido de Internet (\texttt{ThreatMapModal}):} Utilizando proyecciones cartográficas (\texttt{d3-geo}, \texttt{topojson-client} y \texttt{world-atlas}), el sistema despliega un mapa mundial interactivo con arcos animados desde cada país de origen hacia el nodo protegido (Figura \ref{fig:ui_mapamundi}). Adicionalmente, el selector \emph{Mostrar Ruido} consulta \path{/api/incidents/internet-noise} y \texttt{noise\_collector.py} para diferenciar visualmente las amenazas reales del tráfico pasivo de fondo de Internet en sistemas Debian/Ubuntu y RHEL/Fedora.
+  \item \textbf{Índice de Seguridad y Monitor de Huella de Recursos (\texttt{SecurityScoreWidget}):} A través de \path{/api/incidents/system-health}, el agente calcula en tiempo real una puntuación de seguridad de 0 a 100 (\emph{Óptimo}, \emph{Bueno}, \emph{Atención} o \emph{Crítico}) y lee directamente \path{/proc/self/status} y \path{/proc/meminfo} para exhibir en vivo el consumo mínimo de RAM y CPU del servidor (Figura \ref{fig:ui_huella_ram}).
+  \item \textbf{Reporte Ejecutivo Imprimible en PDF (\texttt{IncidentReportModal}):} El botón \emph{Reporte PDF} consulta \path{/api/incidents/report} y genera una vista previa estructurada lista para imprimir o exportar a PDF, incluyendo resumen ejecutivo, indicadores clave, orígenes geográficos, IPs bloqueadas e incidentes recientes (Figura \ref{fig:ui_reporte_pdf}).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \caption{Gráficos de línea de tiempo y distribución por tipo de ataque en el tablero. Elaboración propia.}
+  \label{fig:ui_graficos}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_graficos_de_dashboard.png}}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Ranking porcentual de países de origen de los ataques detectados. Elaboración propia.}
+  \label{fig:ui_paises}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.75\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_paises_atacantes.png}}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Mapa mundial interactivo de amenazas en vivo y ruido de Internet. Elaboración propia.}
+  \label{fig:ui_mapamundi}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_paises_atacantes_mas_mapamundi.png}}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Widget de índice de seguridad (0--100) y huella de recursos RAM/CPU del agente. Elaboración propia.}
+  \label{fig:ui_huella_ram}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.92\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_huella_de_recursos_ram.png}}
+\end{figure}
+
+\begin{figure}[htbp]
+  \caption{Vista previa del reporte ejecutivo de seguridad listo para exportar a PDF. Elaboración propia.}
+  \label{fig:ui_reporte_pdf}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.88\linewidth-2\fboxsep-2\fboxrule\relax]{img/Screenshot_reporte-pdf.png}}
+\end{figure}
+
+El proceso interno para construir dicho informe ejecutivo y calcular el índice de seguridad desde \path{/proc} se muestra en la Figura \ref{fig:flujo_reporte_pdf}.
+
+\begin{figure}[htbp]
+  \caption{Flujo de generación del índice de seguridad y reporte ejecutivo PDF. Elaboración propia.}
+  \label{fig:flujo_reporte_pdf}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.36\linewidth-2\fboxsep-2\fboxrule\relax]{img/flujo_reporte_pdf.png}}
+\end{figure}
+
+\section{Validación Experimental, Pruebas y Resultados}
+
+La efectividad del prototipo Sentinel VPS fue validada rigurosamente mediante pruebas automatizadas y experimentos en entornos reales:
+
+\subsection{Banco de Pruebas Automatizadas (Pytest)}
+Se construyó una suite de pruebas unitarias y de integración en \texttt{sentinel/backend/tests/}, ejecutada mediante el framework \texttt{pytest}. Para garantizar aislamiento completo y evitar la alteración o corrupción de la base de datos operativa, se configuró un motor SQLite en memoria utilizando \texttt{StaticPool} en el archivo de prueba:
+
+\begin{table}[htbp]
+  \caption{Resultados de la suite de pruebas automatizadas en Sentinel VPS. Elaboración propia.}
+  \label{tab:pruebas_pytest}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{p{6.6cm}p{3.2cm}p{4.8cm}}
+    \toprule
+    \textbf{Prueba Unitaria / Integración} & \textbf{Componente Validado} & \textbf{Resultado Obtenido} \\
+    \midrule
+    \texttt{test\_untrusted\_ssh\_login\_critical} & Motor Analítico & Clasificación CRITICAL, Score $\ge 85$ (\textbf{Aprobado}) \\
+    \texttt{test\_trusted\_ssh\_login\_low} & Lista Blanca & Clasificación LOW, Score $\le 20$ (\textbf{Aprobado}) \\
+    \texttt{test\_ssh\_brute\_force\_high} & Ventana Deslizante & Detección umbral 5 intentos (\textbf{Aprobado}) \\
+    \texttt{test\_port\_scan\_detection} & Colector de Red & Identificación de sondeo (\textbf{Aprobado}) \\
+    \texttt{test\_smart\_evaluation\_fallback} & Contingencia Offline & Dictamen heurístico determinista (\textbf{Aprobado}) \\
+    \texttt{test\_health\_check} & API REST / Salud & Estado 200 OK, Puerto 9000 (\textbf{Aprobado}) \\
+    \texttt{test\_trusted\_ip\_crud} & Módulo Allowlist & Operaciones CRUD completas (\textbf{Aprobado}) \\
+    \texttt{test\_simulation\_and\_incident\_flow} & Ciclo de Incidentes & Ingestión y cálculo de métricas (\textbf{Aprobado}) \\
+    \texttt{test\_ssh\_collector\_webhook} & Endpoints Colectores & Integración de eventos de log (\textbf{Aprobado}) \\
+    \texttt{test\_expel\_and\_blocked\_ips\_crud} & Playbook de Expulsión & Registro y eliminación de reglas (\textbf{Aprobado}) \\
+    \texttt{test\_incident\_analytics\_and\_geoip} & Analítica y GeoIP & Series temporales y orígenes (\textbf{Aprobado}) \\
+    \texttt{test\_system\_health\_and\_report} & Salud y Reporte PDF & Índice 0--100, RAM y resumen (\textbf{Aprobado}) \\
+    \texttt{test\_internet\_noise\_endpoint} & Ruido Debian / RHEL & Sondeos pasivos geolocalizados (\textbf{Aprobado}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Las trece pruebas de la suite fueron ejecutadas con éxito continuo (\textbf{13 passed in 4.06s, 100\% de tasa de aprobación}).
+
+\subsection{Simulación Controlada de Escenarios de Ataque}
+Se realizaron ensayos de penetración controlados desde una máquina virtual atacante externa hacia el servidor protegido con Sentinel VPS:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Escenario 1: Conexión SSH no autorizada desde IP desconocida (\texttt{192.168.122.252}):}
+  El atacante estableció una conexión interactiva en \texttt{pts/4}. El monitor híbrido detectó el evento en 1,1 segundos; la IA generó una advertencia de severidad CRITICAL con un puntaje de riesgo de 92 y remitió la alerta a Telegram. Al pulsar el botón \emph{Expulsar IP}, la sesión interactiva del atacante se cerró instantáneamente (\texttt{Connection closed by remote host}) y la regla de descarte en UFW (\texttt{ufw insert 1 deny}) impidió nuevos intentos de conexión.
+  \item \textbf{Escenario 2: Ataque de fuerza bruta SSH con diccionario (\texttt{Hydra}):}
+  Se lanzaron 20 intentos de contraseña fallidos por segundo. Al quinto intento, el colector disparó el incidente de fuerza bruta, bloqueando la IP en el cortafuegos antes de que el ataque completase su primer ciclo.
+  \item \textbf{Escenario 3: Reconocimiento con Nmap (\texttt{nmap -sS -p 22,80,5432,9000}):}
+  El colector de red identificó el patrón de escaneo y registró el incidente con severidad HIGH, emitiendo la notificación correspondiente al administrador.
+\end{enumerate}
+
+\subsection{Evaluación de Rendimiento Multiplataforma y Consumo de Recursos}
+El sistema fue desplegado y evaluado en dos entornos heterogéneos: un servidor local con Debian GNU/Linux 13 (trixie) x86\_64 y una instancia virtual en la nube Amazon Web Services (AWS EC2) ejecutando Amazon Linux 2023 (basado en Fedora).
+
+\begin{table}[htbp]
+  \caption{Métricas de rendimiento y consumo de recursos en entornos de prueba. Elaboración propia.}
+  \label{tab:metricas_rendimiento}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{p{5.2cm}p{3.8cm}p{4.2cm}}
+    \toprule
+    \textbf{Métrica de Rendimiento / Recurso} & \textbf{Entorno Debian 13 (UFW)} & \textbf{Amazon Linux 2023 (Firewalld)} \\
+    \midrule
+    Consumo de Memoria RAM (Backend) & 42,4 MB & 44,1 MB \\
+    Consumo de Memoria RAM (Base de Datos) & Embebida en SQLite ($<$ 5 MB) & Embebida en SQLite ($<$ 5 MB) \\
+    Tamaño del Bundle Web (Frontend Gzip) & 58,14 kB (Vite) & 58,14 kB (Vite) \\
+    Tiempo de Detección de Sesión SSH & 1,1 segundos & 1,4 segundos (vía loginctl) \\
+    Tiempo de Inferencia IA (Gemini Flash) & 1,15 segundos & 1,22 segundos \\
+    Tiempo de Expulsión y Cierre de Socket & $<$ 250 milisegundos & $<$ 320 milisegundos \\
+    Tiempo de Inserción en Cortafuegos & $<$ 120 milisegundos (UFW) & $<$ 180 milisegundos (Firewalld) \\
+    Uso promedio de CPU en reposo & $<$ 0,5\% & $<$ 0,6\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Los resultados confirman que el agente opera holgadamente por debajo del límite de diseño de 100 MB de RAM y ofrece tiempos de contención activa inferiores a medio segundo, validando la hipótesis de que es posible brindar protección inteligente y automática en servidores VPS sin degradar el rendimiento del sistema host.
 
 %=============================================================
 % CAPÍTULO V: CONCLUSIONES Y RECOMENDACIONES
@@ -563,66 +1968,380 @@ Documento final de titulación y presentación & \textbf{1 mes} \\ \hline
 \chapter{Conclusiones y Recomendaciones}
 \label{cap:conclusiones_recomendaciones}
 
-% Límite reglamentario: máximo 2 páginas (1 hoja).
-
 \section{Conclusiones}
-\textit{[Conclusiones derivadas de los objetivos cumplidos, métricas de rendimiento y validación experimental del sistema.]}
+
+En correspondencia directa con el objetivo general y los cinco objetivos específicos planteados al inicio de la investigación, el desarrollo y validación experimental del prototipo \textbf{Sentinel VPS} permiten establecer las siguientes conclusiones:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Respecto al Objetivo General (Herramienta inteligente integral de detección y respuesta):} Se cumplió satisfactoriamente al diseñar, implementar y validar \textbf{Sentinel VPS}, un agente autónomo y ultraliviano capaz de detectar, analizar, priorizar y contener incidentes de seguridad en servidores virtuales privados. Las pruebas de rendimiento demostraron un consumo inferior a 45 MB de RAM en reposo y una tasa de aprobación del 100\% en las 13 pruebas automatizadas de la suite \texttt{pytest}, confirmando su viabilidad en nodos VPS de 1 a 2 GB de memoria.
+  \item \textbf{Respecto al Primer Objetivo Específico (Análisis de eventos desde múltiples fuentes):} Se consolidó un subsistema de recolección multiplataforma que ingesta eventos de forma concurrente desde \texttt{journalctl}, registros planos (\path{/var/log/auth.log} en Debian/Ubuntu y \path{/var/log/secure} en RHEL/Fedora), sesiones interactivas (\texttt{systemd-logind} / \texttt{loginctl} y \texttt{who}), sockets TCP (\texttt{ss}) y descartes de cortafuegos Netfilter. Además, se integró la recolección de ruido pasivo de Internet (\texttt{noise\_collector.py}) y resolución geográfica en caché (\texttt{GeoIPCache}), logrando tiempos de detección de 1,1 segundos en Debian y 1,4 segundos en Amazon Linux 2023.
+  \item \textbf{Respecto al Segundo Objetivo Específico (Clasificación y priorización por riesgo e impacto):} Se implementó un modelo híbrido de evaluación que asigna un puntaje normalizado de riesgo (0 a 100) y cinco niveles de severidad (\texttt{INFO}, \texttt{LOW}, \texttt{MEDIUM}, \texttt{HIGH} y \texttt{CRITICAL}), combinando el razonamiento contextual de Google Gemini API con una matriz heurística determinista local para garantizar continuidad operativa sin conexión. De manera complementaria, el sistema calcula en tiempo real un índice global de postura de seguridad (0--100) en función de las amenazas activas y protecciones habilitadas.
+  \item \textbf{Respecto al Tercer Objetivo Específico (Playbooks de respuesta automática):} Se desarrollaron e integraron \emph{playbooks} de contención multinivel que combinan alertas tempranas multicanal (Telegram Bot API sobre TLS y correo SMTP) con expulsión activa de sesiones establecidas (\texttt{loginctl terminate-session}, destrucción de \texttt{cgroups v2}, señal \texttt{SIGKILL} y cierre de sockets) y bloqueo persistente en el núcleo mediante autodetección de UFW ($< 120$ ms), Firewalld ($< 180$ ms) o iptables, operando bajo delegación granular de mínimo privilegio (\path{/etc/sudoers.d/sentinel-firewall}).
+  \item \textbf{Respecto al Cuarto Objetivo Específico (Mecanismos de aprendizaje y adaptación a nuevos patrones):} La incorporación de correlación temporal por ventana deslizante ($\Delta t$), la adaptación dinámica de umbrales, el filtrado mediante lista blanca (\emph{Allowlist}) para reducir falsos positivos y el análisis semántico mediante ingeniería de \emph{prompts} en modelos LLM permiten identificar tanto patrones conocidos (fuerza bruta SSH y escaneos de puertos) como anomalías descriptivas en registros desestructurados sin depender exclusivamente de firmas estáticas rígidas.
+  \item \textbf{Respecto al Quinto Objetivo Específico (Sistema de explicabilidad y supervisión):} Se integró una capa completa de explicabilidad (\emph{Explainable AI}) y conciencia situacional en español: el modal \texttt{ExplainModal} traduce cada decisión técnica en una justificación comprensible en menos de 1,3 segundos; el tablero analítico (\texttt{AnalyticsDashboard}) presenta tendencias de 24 horas y 7 días; el \emph{Mapa Global de Amenazas} (\texttt{ThreatMapModal}) diferencia visualmente amenazas reales de ruido de fondo de Internet; y el módulo \texttt{IncidentReportModal} genera reportes ejecutivos exportables a PDF para auditoría y toma de decisiones gerenciales.
+  \item \textbf{Respecto a la Metodología Ágil (Scrum) y Aseguramiento de Calidad:} La aplicación de \textbf{Scrum} en cuatro \emph{Sprints} incrementales demostró ser altamente efectiva para gestionar la incertidumbre técnica en entornos heterogéneos, permitiendo adaptar el \emph{Product Backlog} ante hallazgos críticos (como la ausencia de \texttt{utmp} en Amazon Linux 2023) sin retrasar el cronograma. Asimismo, la combinación de control de versiones en \textbf{Git} y una suite de pruebas aisladas en memoria (\texttt{pytest} + \texttt{StaticPool}) garantizó la estabilidad continua de cada incremento funcional.
+  \item \textbf{Respecto a la Pila Tecnológica Backend y Persistencia Embebida (Python, FastAPI y SQLite):} La elección de \textbf{Python 3} sobre el servidor ASGI asincrónico \textbf{FastAPI / Uvicorn} permitió ejecutar concurrentemente los colectores de registros y la API REST dentro de un único bucle de eventos de bajo consumo ($<$ 45 MB de RAM). De igual forma, el uso de \textbf{SQLite} con \textbf{SQLAlchemy ORM} evitó la sobrecarga de memoria y administración de motores cliente-servidor externos, manteniendo persistencia transaccional y caché geográfica local (\texttt{GeoIPCache}) con impacto mínimo en el host.
+  \item \textbf{Respecto a la Tecnología de Interfaz y Visualización (React 18, Vite, Recharts y d3-geo):} El empaquetado de la aplicación SPA mediante \textbf{Vite} y \textbf{Tailwind CSS} directamente hacia archivos estáticos servidos por FastAPI eliminó la necesidad de mantener procesos Node.js activos en producción. Además, la integración de \textbf{Recharts} y las proyecciones vectoriales SVG de \textbf{d3-geo} junto con \textbf{world-atlas} proporcionaron analítica temporal y un mapa global interactivo sin depender de servicios cartográficos externos ni costos adicionales por licencia.
+  \item \textbf{Respecto a la Plataforma de Despliegue (Linux Debian/RHEL frente a Windows):} La validación empírica en Debian 13 y Amazon Linux 2023 confirmó que el despliegue nativo en \textbf{GNU/Linux} es determinante para aprovechar las primitivas del núcleo (\emph{Netfilter}, \texttt{systemd-logind}, \texttt{cgroups v2}, señales \texttt{SIGKILL} y métricas en \path{/proc}), operando sin entorno gráfico en servidores VPS de 1 a 2 GB de RAM, escenario donde la sobrecarga base y el licenciamiento de Windows Server resultarían técnicamente inviables.
+\end{enumerate}
 
 \section{Recomendaciones}
-\textit{[Recomendaciones y sugerencias para la continuidad, optimización y escalabilidad del proyecto en futuros trabajos.]}
+
+Con el propósito de dar continuidad al proyecto, fortalecer sus capacidades adaptativas y proyectar su adopción en entornos productivos más complejos, se formulan las siguientes recomendaciones alineadas con los objetivos y límites identificados:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Ampliar el Análisis Multifuente hacia Sondas de Núcleo eBPF (Objetivo Específico 1):} Explorar la incorporación de \emph{Extended Berkeley Packet Filter} (eBPF) para capturar llamadas al sistema (\emph{syscalls}) y ejecuciones anómalas de procesos posteriores a la autenticación con sobrecarga mínima en CPU.
+  \item \textbf{Enriquecer la Priorización de Riesgo con Inteligencia de Amenazas Externa (Objetivo Específico 2):} Integrar consultas automatizadas hacia fuentes de reputación IP como AbuseIPDB o AlienVault OTX antes de la evaluación por IA, mejorando la precisión en ataques distribuidos de baja frecuencia.
+  \item \textbf{Extender los Playbooks hacia Soporte Integral IPv6 y Subredes CIDR (Objetivo Específico 3):} Ampliar la validación de direcciones y la generación de reglas en UFW y Firewalld para cubrir rangos completos IPv6 y bloques en notación CIDR (\texttt{/24}, \texttt{/64}).
+  \item \textbf{Incorporar Aprendizaje Continuo y Detección de Anomalías Locales (Objetivo Específico 4):} Complementar el motor heurístico con modelos ligeros de detección de anomalías entrenados sobre el historial local de incidentes almacenado en SQLite, optimizando la identificación de patrones emergentes en modo completamente desconectado.
+  \item \textbf{Fortalecer la Supervisión Multiusuario y Reportes Programados (Objetivo Específico 5):} Implementar autenticación con tokens JWT y control de acceso basado en roles (RBAC) para separar perfiles de \emph{Administrador} y \emph{Auditor}, junto con el envío semanal automatizado de reportes ejecutivos PDF/HTML por correo SMTP.
+\end{enumerate}
 
 %=============================================================
-% BIBLIOGRAFÍA (Estilo APA)
-% (Máximo 2 páginas / 1 hoja)
+% REFERENCIAS (Normas APA 7ma Edición)
 %=============================================================
 \cleardoublepage
 \phantomsection
 \addcontentsline{toc}{chapter}{BIBLIOGRAFÍA}
-\chapter*{Bibliografía}
+\chapter*{Referencias}
 
 \begingroup
-\setlength{\parindent}{-0.75cm}
-\setlength{\leftskip}{0.75cm}
-\setlength{\parskip}{6pt}
 \raggedright
+\setstretch{2.0}
+\setlength{\parindent}{1.27cm}
+\setlength{\leftskip}{0pt}
+\setlength{\parskip}{0pt}
+
+Beck, K., Beedle, M., van Bennekum, A., Cockburn, A., Cunningham, W., Fowler, M., Grenning, J., Highsmith, J., Hunt, A., Jeffries, R., Kern, J., Marick, B., Martin, R. C., Mellor, S., Schwaber, K., Sutherland, J., \& Thomas, D. (2001). \emph{Manifesto for agile software development}. \url{https://agilemanifesto.org/}
+
+Chacon, S., \& Straub, B. (2014). \emph{Pro Git} (2nd ed.). Apress. \url{https://git-scm.com/book/en/v2}
+
+Endsley, M. R. (1995). Toward a theory of situation awareness in dynamic systems. \emph{Human Factors}, 37(1), 32--64. \url{https://doi.org/10.1518/001872095779049543}
+
+Engebretson, P. (2013). \emph{The basics of hacking and penetration testing: Ethical hacking and penetration testing made easy} (2nd ed.). Syngress.
+
+Farzaan, M. A. M., Chahine Ghanem, M., El-Hajjar, A., \& Ratnayake, D. N. (2024). AI-enabled system for efficient and effective cyber incident detection and response in cloud environments. \emph{arXiv preprint arXiv:2404.05602}. \url{https://doi.org/10.48550/arXiv.2404.05602}
+
+Hipp, D. R. (2020). \emph{Appropriate uses for SQLite}. SQLite Consortium. \url{https://www.sqlite.org/whentouse.html}
 
 Karlzén, H., \& Sommestad, T. (2023). Automatic incident response solutions: A review of proposed solutions' input and output. \emph{Proceedings of the 18th International Conference on Availability, Reliability and Security (ARES 2023)}, 37, 1--9. \url{https://doi.org/10.1145/3600160.3605066}
 
-Farzaan, M. A. M., Chahine Ghanem, M., El-Hajjar, A., \& Ratnayake, D. N. (2024). AI-enabled system for efficient and effective cyber incident detection and response in cloud environments. arXiv. \url{https://doi.org/10.48550/arXiv.2404.05602}
+Kennedy, D., O'Gorman, J., Kearns, D., \& Aharoni, M. (2011). \emph{Metasploit: The penetration tester's guide}. No Starch Press.
 
-Kremer, R., Wudali, P. N., Momiyama, S., Araki, T., Furukawa, J., Elovici, Y., \& Shabtai, A. (2023). IC-SECURE: Intelligent system for assisting security experts in generating playbooks for automated incident response. arXiv. \url{https://arxiv.org/abs/2311.03825}
+Kremer, R., Wudali, P. N., Momiyama, S., Araki, T., Furukawa, J., Elovici, Y., \& Shabtai, A. (2023). IC-SECURE: Intelligent system for assisting security experts in generating playbooks for automated incident response. \emph{arXiv preprint arXiv:2311.03825}. \url{https://arxiv.org/abs/2311.03825}
 
 Lee, W., Fan, W., Miller, M., Stolfo, S. J., \& Zadok, E. (2002). Toward cost-sensitive modeling for intrusion detection and response. \emph{Journal of Computer Security}, 10(1--2), 5--22. \url{https://doi.org/10.3233/JCS-2002-101-202}
 
+Love, R. (2010). \emph{Linux kernel development} (3rd ed.). Addison-Wesley.
+
+Lyon, G. F. (2009). \emph{Nmap network scanning: The official Nmap project guide to network discovery and security scanning}. Insecure.Com.
+
+Meta Platforms. (2024). \emph{React: The library for web and native user interfaces}. \url{https://react.dev/}
+
+National Institute of Standards and Technology. (2012). \emph{Computer security incident handling guide} (NIST Special Publication 800-61 Revision 2). U.S. Department of Commerce. \url{https://doi.org/10.6028/NIST.SP.800-61r2}
+
+Nemeth, E., Snyder, G., Hein, T. R., Whaley, B., \& Mackin, D. (2017). \emph{UNIX and Linux system administration handbook} (5th ed.). Addison-Wesley.
+
+Ogunseyi, T. B., Thiyagarajan, G., He, H., Bist, V., \& Du, Z. (2026). Performance analysis of explainable deep learning-based intrusion detection systems for IoT networks: A systematic review. \emph{Sensors}, 26(2), 363. \url{https://doi.org/10.3390/s26020363}
+
+Pang, R., Yegneswaran, V., Barford, P., Paxson, V., \& Peterson, L. (2004). Characteristics of internet background radiation. \emph{Proceedings of the 4th ACM SIGCOMM Conference on Internet Measurement (IMC '04)}, 27--40. \url{https://doi.org/10.1145/1028788.1028794}
+
+Pfleeger, C. P., Pfleeger, S. L., \& Margulies, J. (2015). \emph{Security in computing} (5th ed.). Prentice Hall.
+
 PHOENI2X Consortium. (2023). PHOENI2X -- A European cyber resilience framework with artificial-intelligence-assisted orchestration, automation \& response capabilities for business continuity and recovery, incident response, and information exchange. \emph{2023 IEEE International Conference on Cyber Security and Resilience}. \url{https://doi.org/10.1109/CSR57506.2023.10224995}
 
+Pressman, R. S., \& Maxim, B. R. (2020). \emph{Software engineering: A practitioner's approach} (9th ed.). McGraw-Hill Education.
+
+Ramírez, S. (2024). \emph{FastAPI: High performance, easy to learn, fast to code, ready for production}. \url{https://fastapi.tiangolo.com/}
+
+Schwaber, K., \& Sutherland, J. (2020). \emph{The Scrum guide: The definitive guide to Scrum: The rules of the game}. Scrum.org. \url{https://scrumguides.org/}
+
+Sommerville, I. (2016). \emph{Software engineering} (10th ed.). Pearson.
+
 Spring, J. M., \& Illari, P. (2021). Review of human decision-making during computer security incident analysis. \emph{Digital Threats: Research and Practice}, 2(2), Article 11. \url{https://doi.org/10.1145/3427787}
+
+Stallings, W., \& Brown, L. (2018). \emph{Computer security: Principles and practice} (4th ed.). Pearson.
+
+Strom, B. E., Applebaum, A., Miller, D. P., Nickels, K. C., Pennington, A. G., \& Thomas, C. B. (2020). \emph{MITRE ATT\&CK: Design and philosophy} (Technical Report MP180360R1). The MITRE Corporation. \url{https://attack.mitre.org/docs/ATTACK_Design_and_Philosophy_March_2020.pdf}
+
+Van Rossum, G., \& Drake, F. L. (2009). \emph{Python 3 reference manual}. CreateSpace.
+
+Weidman, G. (2014). \emph{Penetration testing: A hands-on introduction to hacking}. No Starch Press.
 
 Xu, Z., Wu, Y., Wang, S., Gao, J., Qiu, T., Wang, Z., Wan, H., \& Zhao, X. (2025). \emph{Deep learning-based intrusion detection systems: A survey}. arXiv. \url{https://arxiv.org/abs/2504.07839}
 
 Yang, W., Acuto, A., Zhou, Y., \& Wojtczak, D. (2026). A survey for deep reinforcement learning based network intrusion detection. \emph{Applied AI Letters}, 7(2), e70026. \url{https://doi.org/10.1002/ail2.70026}
 
-Ogunseyi, T. B., Thiyagarajan, G., He, H., Bist, V., \& Du, Z. (2026). Performance analysis of explainable deep learning-based intrusion detection systems for IoT networks: A systematic review. \emph{Sensors}, 26(2), 363. \url{https://doi.org/10.3390/s26020363}
-
 \endgroup
 
 %=============================================================
-% ANEXOS
-% (Máximo 12 páginas / 6 hojas)
+% ANEXOS (Cada Anexo inicia numeración en página 1)
 %=============================================================
-\cleardoublepage
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\def\theHpage{AnexoA.\arabic{page}}
 \phantomsection
-\addcontentsline{toc}{chapter}{ANEXOS}
-\chapter*{Anexos}
+\addcontentsline{toc}{chapter}{ANEXO A: MANUAL DE USUARIO}
+\begin{center}
+\textbf{Anexo A} \\
+\textbf{Manual de Usuario de Sentinel VPS}
+\end{center}
 
-% Límite reglamentario: máximo 12 páginas (6 hojas).
-% DVD de Anexos (opcional): planos, diagramas, fotos, imágenes, esquemas,
-% cuestionarios, código fuente, pruebas, etc.
+\subsection*{1. Acceso, Inicio de Sesión y Control por Roles}
+Al ingresar desde el navegador web a la dirección del servidor (\texttt{http://<IP\_DEL\_SERVIDOR>:9000}), se presenta la pantalla de autenticación (Figura \ref{fig:cd_login}). Sentinel VPS gestiona dos roles almacenados en SQLite:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Administrador (\texttt{admin}):} Control total sobre la plataforma (simulación de ataques, expulsión y bloqueo de IPs, gestión de listas blanca y bloqueada, configuración de claves de IA/alertas y eliminación de incidentes). Credencial inicial: \texttt{admin@gmail.com} / \texttt{202103865}.
+  \item \textbf{Usuario (\texttt{usuario}):} Acceso de \emph{solo lectura} para auditores o personal directivo (Figura \ref{fig:cd_readonly}). Permite visualizar métricas, índice de seguridad, gráficos, mapa global, explicaciones de IA y descargar el reporte PDF, ocultando botones de modificación o expulsión.
+\end{itemize}
+Para finalizar la sesión activa en cualquier momento, utilice el botón \textbf{Cerrar sesión} ubicado en el extremo superior derecho de la barra de navegación.
 
-\textit{[Sección destinada a anexos documentales: especificaciones técnicas detalladas, configuraciones de infraestructura, instrumentos de prueba y código fuente complementario.]}
+\begin{figure}[htbp]
+  \caption{Pantalla de inicio de sesión de Sentinel VPS. Elaboración propia.}
+  \label{fig:cd_login}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.75\linewidth-2\fboxsep-2\fboxrule\relax]{img/cd_login_Screen.png}}
+\end{figure}
 
-\vspace{1cm}
-\textbf{Nota sobre DVD de Anexos (opcional):}\par
-\textit{Los recursos digitales complementarios (código fuente completo, datasets procesados, grabaciones de pruebas, esquemas de despliegue y scripts de automatización) pueden adjuntarse en el medio digital o repositorio correspondiente.}
+\begin{figure}[htbp]
+  \caption{Vista del panel web en modo solo lectura para el rol \texttt{usuario}. Elaboración propia.}
+  \label{fig:cd_readonly}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.90\linewidth-2\fboxsep-2\fboxrule\relax]{img/cd_read-only-badge.png}}
+\end{figure}
+
+\subsection*{2. Panel Principal, Índice de Seguridad y Huella de Recursos}
+Tras iniciar sesión, el tablero superior exhibe cuatro tarjetas de estado en tiempo real: \textbf{Estado del Sistema}, \textbf{Total de Incidentes}, \textbf{Alertas Críticas} y \textbf{Bloqueos en Firewall}, junto al botón de actualización manual en la barra superior. Debajo se muestra el módulo \textbf{Índice de Seguridad (0--100)}, que califica la postura de protección (\emph{Óptimo}, \emph{Bueno}, \emph{Atención} o \emph{Crítico}) verificando el cortafuegos activo, amenazas críticas pendientes, conectividad con Gemini y canales de alerta, acompañado de la \textbf{Huella de Recursos} en vivo (RAM residente del agente y carga de CPU leídas desde \path{/proc}) (Figura \ref{fig:ui_huella_ram}).
+
+\subsection*{3. Analítica Visual, Mapa Global de Amenazas y Ruido de Internet}
+La sección analítica presenta la \textbf{Línea de Tiempo de Amenazas} con selector de ventana (\emph{Últimas 24h} o \emph{7 días}), la \textbf{Distribución por Tipo de Ataque} y el ranking porcentual de \textbf{Origen Geográfico de Ataques} con banderas de país (Figura \ref{fig:ui_graficos} y Figura \ref{fig:ui_paises}). Al pulsar \textbf{Ver Mapa}, se abre el \emph{Mapa Global de Amenazas en Vivo} con arcos animados hacia el nodo protegido; activando el interruptor \textbf{Mostrar Ruido}, el operador visualiza en color cian el tráfico pasivo de fondo de Internet recolectado en registros Debian/RHEL sin confundirlo con incidentes reales (Figura \ref{fig:ui_mapamundi}).
+
+\subsection*{4. Flujo de Incidentes, Filtros, Explicabilidad IA y Expulsión}
+En la sección inferior se listan los incidentes detectados, filtrables por severidad (\textbf{TODOS}, \textbf{CRÍTICO}, \textbf{ALTO}, \textbf{MEDIO}) (Figura \ref{fig:ui_incidentes}). Cada tarjeta ofrece las siguientes acciones:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Explicar (IA):} Abre el modal forense (\texttt{ExplainModal}) con la puntuación de riesgo (0--100), el dictamen en español generado por Google Gemini (o el respaldo heurístico local) y el registro crudo del sistema (Figura \ref{fig:cd_explain}).
+  \item \textbf{Expulsar IP (solo \texttt{admin}):} Cierra de forma inmediata todas las sesiones SSH activas de la IP atacante mediante \texttt{loginctl} y \texttt{SIGKILL}, e inserta la regla de bloqueo en UFW, Firewalld o iptables.
+  \item \textbf{Agregar a Allowlist (\texttt{+}) y Eliminar (solo \texttt{admin}):} Permite autorizar rápidamente una IP legítima o depurar registros del historial.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \caption{Modal de explicabilidad forense (ExplainModal) con dictamen de IA y registro crudo. Elaboración propia.}
+  \label{fig:cd_explain}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.85\linewidth-2\fboxsep-2\fboxrule\relax]{img/cd_explainabilty_modal.png}}
+\end{figure}
+
+\subsection*{5. Gestión de IPs Confiables e IPs Bloqueadas (Solo \texttt{admin})}
+Desde los botones superiores de la barra principal:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{IPs Confiables (\emph{Allowlist}):} Permite registrar direcciones IP administrativas (incluyendo la autodetección de la IP actual del operador) para eximirlas de alertas críticas y sanciones automáticas (Figura \ref{fig:ui_allowlist}).
+  \item \textbf{IPs Bloqueadas:} Muestra el motor de cortafuegos detectado, el estado de verificación de permisos en el kernel (\texttt{sudo}), y permite bloquear manualmente nuevas IPs o desbloquear direcciones sancionadas retirando la regla tanto de SQLite como del firewall (Figura \ref{fig:ui_baneadas}).
+\end{itemize}
+
+\subsection*{6. Simulador de Ataques Controlados (Solo \texttt{admin})}
+El panel \textbf{Simulador de Ataques} permite validar el funcionamiento completo de Sentinel VPS sin herramientas externas, ofreciendo tres escenarios con un clic: \emph{Acceso SSH No Autorizado}, \emph{Fuerza Bruta SSH} y \emph{Escaneo de Puertos de Red}.
+
+\subsection*{7. Configuración de Playbooks, IA y Alertas (Solo \texttt{admin})}
+El botón \textbf{Playbooks, IA y Alertas} abre el panel de configuración en caliente (Figura \ref{fig:ui_settings}), donde el administrador puede ingresar o actualizar la clave de Google Gemini API, el token y chat ID del bot de Telegram, los parámetros SMTP, activar/desactivar el bloqueo automático y validar cada canal mediante botones de prueba en vivo (Figura \ref{fig:cd_telegram}).
+
+\begin{figure}[htbp]
+  \caption{Notificación de incidente crítico recibida en tiempo real mediante Telegram Bot API. Elaboración propia.}
+  \label{fig:cd_telegram}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.30\linewidth-2\fboxsep-2\fboxrule\relax]{img/cd_telegram.jpeg}}
+\end{figure}
+
+\subsection*{8. Generación de Reporte Ejecutivo PDF}
+Cualquier usuario autenticado puede pulsar el botón \textbf{Reporte PDF} en la barra superior para generar una vista previa ejecutiva en formato claro que incluye un resumen redactado en lenguaje natural, indicadores KPI, principales países de origen, IPs bloqueadas activas y tabla de incidentes recientes, lista para imprimir o guardar como PDF desde el navegador mediante \textbf{Imprimir / Guardar PDF} (Figura \ref{fig:ui_reporte_pdf}).
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\def\theHpage{AnexoB.\arabic{page}}
+\phantomsection
+\addcontentsline{toc}{chapter}{ANEXO B: MANUAL DE INSTALACIÓN}
+\begin{center}
+\textbf{Anexo B} \\
+\textbf{Manual de Instalación de Sentinel VPS}
+\end{center}
+
+\subsection*{1. Requisitos del Sistema Operativo (Exclusivo para GNU/Linux)}
+\textbf{Sentinel VPS ha sido diseñado exclusivamente para sistemas operativos GNU/Linux y ha sido probado y validado empíricamente en distribuciones Debian (Debian 12/13, Ubuntu Server) y RHEL (Fedora, Rocky Linux y Amazon Linux 2023).} No es compatible con Microsoft Windows debido a la dependencia directa de \emph{Netfilter} (\texttt{ufw}, \texttt{firewall-cmd}, \texttt{iptables}), \texttt{systemd-logind}, el pseudosistema \path{/proc} y señales POSIX (\texttt{SIGKILL}).
+
+Requisitos mínimos recomendados:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Sistema Operativo:} Debian 12/13, Ubuntu 22.04+, Fedora 39+, RHEL 9 o Amazon Linux 2023 (arquitectura \texttt{x86\_64} o \texttt{arm64}).
+  \item \textbf{Hardware:} 1 vCPU, 1 GB de memoria RAM (consumo del agente $<$ 50 MB) y 500 MB de espacio libre en disco.
+  \item \textbf{Software Base:} Python 3.10+, \texttt{python3-venv}, OpenSSH Server (\texttt{sshd}), \texttt{sudo} y cortafuegos activo (\texttt{ufw} en Debian/Ubuntu o \texttt{firewalld} en RHEL/Fedora). Node.js 18+ es requerido únicamente si se desea recompilar la interfaz web desde código fuente.
+\end{itemize}
+
+\subsection*{2. Instalación de Dependencias del Sistema}
+Según la familia de distribución Linux instalada, ejecute los siguientes comandos:
+
+\textbf{En Debian / Ubuntu:}
+\begingroup
+\singlespacing
+\begin{verbatim}
+sudo apt update && sudo apt install -y python3 python3-venv python3-pip ufw git
+sudo ufw enable
+\end{verbatim}
+\endgroup
+
+\textbf{En RHEL / Fedora / Amazon Linux 2023:}
+\begingroup
+\singlespacing
+\begin{verbatim}
+sudo dnf install -y python3 python3-pip firewalld git
+sudo systemctl enable --now firewalld
+\end{verbatim}
+\endgroup
+
+\subsection*{3. Configuración del Entorno Backend (Python y SQLite)}
+Ubíquese en el directorio del proyecto, cree el entorno virtual aislado e instale las dependencias de FastAPI, SQLAlchemy y \texttt{httpx}:
+
+\begingroup
+\singlespacing
+\begin{verbatim}
+cd sentinel/backend
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+\end{verbatim}
+\endgroup
+
+Al iniciar el backend por primera vez, \texttt{init\_db()} creará automáticamente la base de datos SQLite (\path{sentinel.db}), los roles (\texttt{admin} y \texttt{usuario}) y las credenciales iniciales.
+
+\subsection*{4. Compilación de la Interfaz Web (Opcional si ya existe \texttt{static/})}
+Si requiere generar nuevamente los archivos estáticos de React 18 hacia \path{sentinel/backend/static/}:
+
+\begingroup
+\singlespacing
+\begin{verbatim}
+cd sentinel/frontend
+npm install
+npm run build
+\end{verbatim}
+\endgroup
+
+\subsection*{5. Delegación Granular de Privilegios (\texttt{setup\_sudoers.sh})}
+Para permitir que Sentinel ejecute bloqueos en el cortafuegos y cierre de sockets sin correr el servidor web como \texttt{root}, ejecute el script incluido en el Anexo D (Figura \ref{fig:cd_sudoers}):
+
+\begingroup
+\singlespacing
+\begin{verbatim}
+chmod +x setup_sudoers.sh
+./setup_sudoers.sh
+\end{verbatim}
+\endgroup
+
+\begin{figure}[htbp]
+  \caption{Ejecución de \texttt{setup\_sudoers.sh} y creación de la regla de privilegios mínimos. Elaboración propia.}
+  \label{fig:cd_sudoers}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.90\linewidth-2\fboxsep-2\fboxrule\relax]{img/cd_sudoers.png}}
+\end{figure}
+
+\subsection*{6. Ejecución del Servicio y Verificación}
+Inicie el agente en el puerto TCP 9000 mediante Uvicorn (o configúrelo como unidad \texttt{systemd} con \texttt{Restart=always}), tal como se muestra en la Figura \ref{fig:cd_run_sh}:
+
+\begingroup
+\singlespacing
+\begin{verbatim}
+cd sentinel/backend
+./venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 9000
+\end{verbatim}
+\endgroup
+
+\begin{figure}[ht!]
+  \caption{Arranque del agente Sentinel VPS y verificación del servicio en el puerto 9000. Elaboración propia.}
+  \label{fig:cd_run_sh}
+  \centering
+  \fbox{\includegraphics[width=\dimexpr0.90\linewidth-2\fboxsep-2\fboxrule\relax]{img/cd_run_sh.png}}
+\end{figure}
+
+Verifique que el servicio responde correctamente ejecutando \texttt{curl http://localhost:9000/api/health} y acceda desde el navegador a \texttt{http://<IP\_DEL\_SERVIDOR>:9000}. Para entornos de producción en Internet, se recomienda restringir el puerto 9000 detrás de un túnel SSH o proxy inverso con TLS (Nginx/Caddy).
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\def\theHpage{AnexoC.\arabic{page}}
+\phantomsection
+\addcontentsline{toc}{chapter}{ANEXO C: ESPECIFICACIÓN DE LA API REST DE SENTINEL VPS}
+\begin{center}
+\textbf{Anexo C} \\
+\textbf{Especificación de la API REST de Sentinel VPS}
+\end{center}
+
+La comunicación entre la interfaz de usuario, los colectores y el motor de playbooks se realiza mediante una API REST desarrollada con FastAPI, escuchando por defecto en el puerto TCP 9000. La Tabla \ref{tab:endpoints_api} resume los principales endpoints operativos del prototipo:
+
+\begin{table}[htbp]
+  \caption{Endpoints principales de la API REST de Sentinel VPS. Elaboración propia.}
+  \label{tab:endpoints_api}
+  \centering
+  \singlespacing
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{llp{7.5cm}}
+    \toprule
+    \textbf{Método} & \textbf{Ruta del Endpoint} & \textbf{Función Técnica} \\
+    \midrule
+    \texttt{GET} & \texttt{/api/health} & Verificación del estado de salud del agente y puerto de escucha. \\
+    \texttt{GET} & \texttt{/api/incidents} & Lista cronológica de incidentes detectados con paginación y filtros. \\
+    \texttt{GET} & \texttt{/api/incidents/stats} & Métricas consolidadas (críticos, advertencias, resueltos, estado global). \\
+    \texttt{GET} & \texttt{/api/incidents/analytics} & Series temporales (24h/7d), vectores de ataque y geolocalización GeoIP. \\
+    \texttt{GET} & \texttt{/api/incidents/system-health} & Índice de seguridad (0--100) y métricas de RAM/CPU desde \path{/proc}. \\
+    \texttt{GET} & \texttt{/api/incidents/report} & Resumen ejecutivo e historial estructurado para exportación a PDF. \\
+    \texttt{GET} & \texttt{/api/incidents/internet-noise} & Recolección de tráfico pasivo de fondo en logs Debian/Ubuntu y RHEL. \\
+    \texttt{POST} & \texttt{/api/incidents/[id]/explain} & Generación bajo demanda de análisis forense mediante Google Gemini. \\
+    \texttt{GET} & \texttt{/api/blocked-ips} & Consulta de direcciones IP bajo sanción activa de bloqueo en el host. \\
+    \texttt{POST} & \texttt{/api/blocked-ips/expel} & Expulsión forzosa de sesiones activas (SIGKILL) y bloqueo en cortafuegos. \\
+    \texttt{GET} & \texttt{/api/blocked-ips/firewall-info} & Consulta del cortafuegos detectado (UFW/Firewalld) y estado de sudo. \\
+    \texttt{POST} & \texttt{/api/blocked-ips/[id]/unblock} & Remoción de la regla de bloqueo en el cortafuegos y reactivación de IP. \\
+    \texttt{GET} & \texttt{/api/trusted-ips} & Lista blanca de direcciones IP autorizadas exentas de sanciones. \\
+    \texttt{POST} & \texttt{/api/trusted-ips} & Registro de una nueva dirección IP en la lista blanca de confianza. \\
+    \texttt{GET} & \texttt{/api/settings} & Lectura de configuraciones operativas (Telegram, Gemini, SMTP). \\
+    \texttt{PUT} & \texttt{/api/settings} & Actualización en caliente de credenciales y parámetros de detección. \\
+    \texttt{POST} & \texttt{/api/auth/login} & Autenticación contra SQLite devolviendo rol y permisos (\texttt{admin} / \texttt{usuario}). \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\def\theHpage{AnexoD.\arabic{page}}
+\phantomsection
+\addcontentsline{toc}{chapter}{ANEXO D: SCRIPT DE CONFIGURACIÓN GRANULAR DE PRIVILEGIOS}
+\begin{center}
+\textbf{Anexo D} \\
+\textbf{Script de Configuración Granular de Privilegios}
+\end{center}
+
+Para asegurar que el agente Sentinel VPS pueda manipular el cortafuegos y expulsar sesiones no autorizadas sin ejecutar el servidor web completo como usuario \texttt{root}, se implementó el script automatizado \texttt{setup\_sudoers.sh}:
+
+\begingroup
+\singlespacing
+
+\begin{verbatim}
+#!/usr/bin/env bash
+# Grants passwordless sudo for firewall and expulsion commands only
+# Supports Debian/Ubuntu (UFW), Fedora/RHEL/Amazon Linux (Firewalld, iptables)
+set -e
+
+USER_NAME="${SUDO_USER:-$USER}"
+
+SUDOERS_FILE="/etc/sudoers.d/sentinel-firewall"
+COMMANDS="/usr/sbin/ufw, /usr/bin/firewall-cmd, /usr/sbin/iptables, /sbin/iptables, \
+/usr/bin/loginctl, /usr/bin/systemctl, /usr/bin/pkill, /usr/bin/kill, /usr/bin/ss"
+RULE="$USER_NAME ALL=(ALL) NOPASSWD: $COMMANDS"
+
+echo "$RULE" | sudo tee "$SUDOERS_FILE" >/dev/null
+sudo chmod 0440 "$SUDOERS_FILE"
+
+echo "Success! Rule added to $SUDOERS_FILE"
+\end{verbatim}
+\endgroup
+
+Este mecanismo respeta las mejores prácticas de endurecimiento (\emph{hardening}) en sistemas Linux, minimizando la superficie de ataque del agente ante potenciales vulnerabilidades en dependencias de espacio de usuario.
 
 \end{document}

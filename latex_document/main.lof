@@ -1,0 +1,45 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {I.1}{\ignorespaces Árbol de problemas. Elaboración propia.}}{2}{figure.caption.9}%
+\contentsline {figure}{\numberline {I.2}{\ignorespaces Árbol de soluciones. Elaboración propia.}}{3}{figure.caption.10}%
+\contentsline {figure}{\numberline {I.3}{\ignorespaces Cronograma del proyecto. Elaboración propia.}}{9}{figure.caption.11}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {II.1}{\ignorespaces Mapa conceptual de los conceptos fundamentales de ciberseguridad en servidores VPS. Elaboración propia.}}{12}{figure.caption.12}%
+\contentsline {figure}{\numberline {II.2}{\ignorespaces Ciclo de vida de respuesta a incidentes (NIST SP 800-61) integrado con automatización SOAR. Elaboración propia.}}{13}{figure.caption.13}%
+\contentsline {figure}{\numberline {II.3}{\ignorespaces Cuadro sinóptico de la arquitectura de red y cortafuegos en el núcleo Linux (Netfilter). Elaboración propia.}}{15}{figure.caption.14}%
+\contentsline {figure}{\numberline {II.4}{\ignorespaces Flujo de filtrado de paquetes en el subsistema Netfilter del núcleo Linux. Elaboración propia.}}{15}{figure.caption.15}%
+\contentsline {figure}{\numberline {II.5}{\ignorespaces Arquitectura de sesiones OpenSSH en Linux y mecanismo de expulsión activa. Elaboración propia.}}{16}{figure.caption.16}%
+\contentsline {figure}{\numberline {II.6}{\ignorespaces Flujo de evaluación forense explicable (XAI) con contingencia heurística local. Elaboración propia.}}{17}{figure.caption.17}%
+\contentsline {figure}{\numberline {II.7}{\ignorespaces Esquema de despacho de alertas tempranas multicanal. Elaboración propia.}}{18}{figure.caption.18}%
+\contentsline {figure}{\numberline {II.8}{\ignorespaces Modelo de defensa en profundidad y aislamiento de privilegios en Sentinel VPS. Elaboración propia.}}{21}{figure.caption.21}%
+\contentsline {figure}{\numberline {II.9}{\ignorespaces Mecanismo de detección por ventana temporal deslizante ($\Delta t$) y umbral ($\theta $). Elaboración propia.}}{22}{figure.caption.22}%
+\contentsline {figure}{\numberline {II.10}{\ignorespaces Clasificación situacional entre ruido pasivo de Internet (IBN) y amenazas activas. Elaboración propia.}}{23}{figure.caption.23}%
+\contentsline {figure}{\numberline {II.11}{\ignorespaces Funcionamiento del escaneo de puertos TCP SYN y su detección por correlación en Linux. Elaboración propia.}}{24}{figure.caption.24}%
+\contentsline {figure}{\numberline {II.12}{\ignorespaces Fases metodológicas de una prueba de penetración y puntos de interceptación de Sentinel VPS. Elaboración propia.}}{30}{figure.caption.28}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {IV.1}{\ignorespaces Arquitectura general del agente Sentinel VPS. Elaboración propia.}}{46}{figure.caption.39}%
+\contentsline {figure}{\numberline {IV.2}{\ignorespaces Modelo Entidad-Relación del esquema de persistencia SQLite en Sentinel VPS. Elaboración propia.}}{47}{figure.caption.40}%
+\contentsline {figure}{\numberline {IV.3}{\ignorespaces Flujo secuencial de detección, evaluación XAI y contención activa en Sentinel VPS. Elaboración propia.}}{48}{figure.caption.42}%
+\contentsline {figure}{\numberline {IV.4}{\ignorespaces Flujo de recolección multiplataforma entre Debian/Ubuntu y RHEL/Fedora. Elaboración propia.}}{53}{figure.caption.43}%
+\contentsline {figure}{\numberline {IV.5}{\ignorespaces Flujo de correlación por ventana deslizante para escaneo de puertos y fuerza bruta. Elaboración propia.}}{54}{figure.caption.44}%
+\contentsline {figure}{\numberline {IV.6}{\ignorespaces Flujo de evaluación híbrida de riesgo (Gemini API y contingencia heurística local). Elaboración propia.}}{56}{figure.caption.45}%
+\contentsline {figure}{\numberline {IV.7}{\ignorespaces Flujo de expulsión activa de sesiones SSH y bloqueo en el núcleo Linux. Elaboración propia.}}{59}{figure.caption.46}%
+\contentsline {figure}{\numberline {IV.8}{\ignorespaces Vista general del tablero principal de Sentinel VPS. Elaboración propia.}}{60}{figure.caption.47}%
+\contentsline {figure}{\numberline {IV.9}{\ignorespaces Listado de últimos incidentes detectados con etiquetas GeoIP y acciones rápidas. Elaboración propia.}}{61}{figure.caption.48}%
+\contentsline {figure}{\numberline {IV.10}{\ignorespaces Panel de direcciones IP bloqueadas en el cortafuegos del sistema. Elaboración propia.}}{62}{figure.caption.49}%
+\contentsline {figure}{\numberline {IV.11}{\ignorespaces Modal de administración de lista blanca de IPs confiables. Elaboración propia.}}{63}{figure.caption.50}%
+\contentsline {figure}{\numberline {IV.12}{\ignorespaces Modal de configuración de secretos, tokens de alerta y credenciales de IA. Elaboración propia.}}{64}{figure.caption.51}%
+\contentsline {figure}{\numberline {IV.13}{\ignorespaces Gráficos de línea de tiempo y distribución por tipo de ataque en el tablero. Elaboración propia.}}{66}{figure.caption.52}%
+\contentsline {figure}{\numberline {IV.14}{\ignorespaces Ranking porcentual de países de origen de los ataques detectados. Elaboración propia.}}{66}{figure.caption.53}%
+\contentsline {figure}{\numberline {IV.15}{\ignorespaces Mapa mundial interactivo de amenazas en vivo y ruido de Internet. Elaboración propia.}}{67}{figure.caption.54}%
+\contentsline {figure}{\numberline {IV.16}{\ignorespaces Widget de índice de seguridad (0--100) y huella de recursos RAM/CPU del agente. Elaboración propia.}}{67}{figure.caption.55}%
+\contentsline {figure}{\numberline {IV.17}{\ignorespaces Vista previa del reporte ejecutivo de seguridad listo para exportar a PDF. Elaboración propia.}}{68}{figure.caption.56}%
+\contentsline {figure}{\numberline {IV.18}{\ignorespaces Flujo de generación del índice de seguridad y reporte ejecutivo PDF. Elaboración propia.}}{69}{figure.caption.57}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {V.1}{\ignorespaces Pantalla de inicio de sesión de Sentinel VPS. Elaboración propia.}}{1}{figure.caption.63}%
+\contentsline {figure}{\numberline {V.2}{\ignorespaces Vista del panel web en modo solo lectura para el rol \texttt {usuario}. Elaboración propia.}}{2}{figure.caption.64}%
+\contentsline {figure}{\numberline {V.3}{\ignorespaces Modal de explicabilidad forense (ExplainModal) con dictamen de IA y registro crudo. Elaboración propia.}}{3}{figure.caption.65}%
+\contentsline {figure}{\numberline {V.4}{\ignorespaces Notificación de incidente crítico recibida en tiempo real mediante Telegram Bot API. Elaboración propia.}}{4}{figure.caption.66}%
+\contentsline {figure}{\numberline {V.5}{\ignorespaces Ejecución de \texttt {setup\_sudoers.sh} y creación de la regla de privilegios mínimos. Elaboración propia.}}{2}{figure.caption.68}%
+\contentsline {figure}{\numberline {V.6}{\ignorespaces Arranque del agente Sentinel VPS y verificación del servicio en el puerto 9000. Elaboración propia.}}{3}{figure.caption.69}%

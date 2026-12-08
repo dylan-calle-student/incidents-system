@@ -1,0 +1,26 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {I.1}{\ignorespaces Cuadro metodológico. Elaboración propia.}}{7}{table.1.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {II.1}{\ignorespaces Mapeo de vectores de amenaza en servidores VPS según el marco MITRE ATT\&CK. Elaboración propia.}}{19}{table.caption.19}%
+\contentsline {table}{\numberline {II.2}{\ignorespaces Comparativa técnica entre soluciones de seguridad existentes y Sentinel VPS. Elaboración propia.}}{20}{table.caption.20}%
+\contentsline {table}{\numberline {II.3}{\ignorespaces Herramientas tecnológicas seleccionadas para Sentinel VPS y justificación de su elección. Elaboración propia.}}{27}{table.caption.25}%
+\contentsline {table}{\numberline {II.4}{\ignorespaces Presupuesto teórico de consumo de recursos por capa arquitectónica. Elaboración propia.}}{28}{table.caption.26}%
+\contentsline {table}{\numberline {II.5}{\ignorespaces Planificación incremental por Sprints bajo el marco Scrum. Elaboración propia.}}{29}{table.caption.27}%
+\contentsline {table}{\numberline {II.6}{\ignorespaces Herramientas comunes de pentesting, fase de ataque y contramedida en Sentinel VPS. Elaboración propia.}}{31}{table.caption.29}%
+\contentsline {table}{\numberline {II.7}{\ignorespaces Comparativa técnica de sistemas operativos para el despliegue de Sentinel VPS. Elaboración propia.}}{33}{table.caption.30}%
+\contentsline {table}{\numberline {II.8}{\ignorespaces Sistemas reales existentes en la industria y su relación con Sentinel VPS. Elaboración propia.}}{35}{table.caption.31}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {III.1}{\ignorespaces Matriz de reglas de lógica de negocio implementadas en Sentinel VPS. Elaboración propia.}}{38}{table.caption.32}%
+\contentsline {table}{\numberline {III.2}{\ignorespaces Perfiles de servidores VPS objetivo y presupuesto de recursos para seguridad. Elaboración propia.}}{39}{table.caption.33}%
+\contentsline {table}{\numberline {III.3}{\ignorespaces Superficie de exposición habitual en servidores VPS y vectores de riesgo asociados. Elaboración propia.}}{40}{table.caption.34}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {IV.1}{\ignorespaces Especificación de Requerimientos Funcionales (RF) de Sentinel VPS. Elaboración propia.}}{43}{table.caption.35}%
+\contentsline {table}{\numberline {IV.2}{\ignorespaces Especificación de Requerimientos No Funcionales (RNF) de Sentinel VPS. Elaboración propia.}}{44}{table.caption.36}%
+\contentsline {table}{\numberline {IV.3}{\ignorespaces Historias de Usuario del proyecto Sentinel VPS. Elaboración propia.}}{45}{table.caption.37}%
+\contentsline {table}{\numberline {IV.4}{\ignorespaces Planificación detallada de Sprints, asignación de historias y metas de entrega. Elaboración propia.}}{46}{table.caption.38}%
+\contentsline {table}{\numberline {IV.5}{\ignorespaces Diccionario de datos de las entidades persistentes en SQLite. Elaboración propia.}}{49}{table.caption.41}%
+\contentsline {table}{\numberline {IV.6}{\ignorespaces Resultados de la suite de pruebas automatizadas en Sentinel VPS. Elaboración propia.}}{70}{table.caption.58}%
+\contentsline {table}{\numberline {IV.7}{\ignorespaces Métricas de rendimiento y consumo de recursos en entornos de prueba. Elaboración propia.}}{72}{table.caption.59}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {V.1}{\ignorespaces Endpoints principales de la API REST de Sentinel VPS. Elaboración propia.}}{1}{table.caption.71}%
