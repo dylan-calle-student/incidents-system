@@ -39,6 +39,7 @@ async def send_telegram_alert(
         "UNAUTHORIZED_SSH_LOGIN": "ACCESO SSH NO AUTORIZADO",
         "SSH_BRUTE_FORCE": "FUERZA BRUTA SSH",
         "PORT_SCAN": "ESCANEO DE PUERTOS DE RED",
+        "REVERSE_SHELL": "SHELL INVERSA DETECTADA",
         "TEST_COMMUNICATION": "PRUEBA DE CONECTIVIDAD"
     }
     event_display = event_map.get(event_type, event_type)

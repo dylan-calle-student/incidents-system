@@ -107,6 +107,7 @@ def get_incident_analytics(window: str = Query("24h", alias="range"), db: Sessio
         "UNAUTHORIZED_SSH_LOGIN": "Acceso SSH No Autorizado",
         "SSH_BRUTE_FORCE": "Fuerza Bruta SSH",
         "PORT_SCAN": "Escaneo de Puertos",
+        "REVERSE_SHELL": "Shell Inversa",
     }
     by_type = [
         {"type": k, "label": event_labels.get(k, k), "count": v}
@@ -284,6 +285,7 @@ def get_incident_report(db: Session = Depends(get_db)):
         "UNAUTHORIZED_SSH_LOGIN": "Acceso SSH No Autorizado",
         "SSH_BRUTE_FORCE": "Fuerza Bruta SSH",
         "PORT_SCAN": "Escaneo de Puertos",
+        "REVERSE_SHELL": "Shell Inversa",
     }
 
     total = len(incidents)

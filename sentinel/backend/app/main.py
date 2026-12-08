@@ -15,6 +15,7 @@ from app.collectors.auth_collector import monitor_active_sessions, tail_auth_log
 from app.collectors.network_collector import (
     get_collector_status,
     monitor_network_packets,
+    monitor_reverse_shells,
     tail_firewall_logs,
 )
 from app.playbooks.dispatcher import monitor_delayed_blocks
@@ -40,6 +41,7 @@ async def lifespan(app: FastAPI):
         asyncio.create_task(tail_journalctl()),
         asyncio.create_task(monitor_network_packets()),
         asyncio.create_task(tail_firewall_logs()),
+        asyncio.create_task(monitor_reverse_shells()),
         asyncio.create_task(monitor_delayed_blocks()),
     ]
     logger.info(f"Sentinel VPS agent running on {HOST}:{PORT}")

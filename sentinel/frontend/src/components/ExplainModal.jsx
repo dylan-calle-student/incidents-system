@@ -24,6 +24,7 @@ export default function ExplainModal({ incident, onClose, onTrustIp, onExpelIp }
     UNAUTHORIZED_SSH_LOGIN: 'Acceso SSH No Autorizado',
     SSH_BRUTE_FORCE: 'Fuerza Bruta SSH',
     PORT_SCAN: 'Escaneo de Puertos de Red',
+    REVERSE_SHELL: 'Shell Inversa Detectada',
   };
   const eventDisplay = eventMap[incident.event_type] || incident.event_type;
 

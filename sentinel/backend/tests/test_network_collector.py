@@ -136,3 +136,49 @@ def test_background_noise_vs_port_scan_promotion(monkeypatch):
         assert all(node["ip"] != "8.8.4.4" for node in noise_resp["noise_nodes"])
 
     asyncio.run(run_scenario())
+
+
+def test_parse_ss_reverse_shell_and_ignore_normal_traffic():
+    # Bash reverse shell -> detected
+    bash_line = 'ESTAB 0 0 192.168.122.140:51234 192.168.122.1:4444 users:(("bash",pid=4242,fd=1))'
+    assert network_collector.parse_ss_reverse_shell_line(bash_line, self_pid=9999) == (
+        "192.168.122.1", 4444, 4242, "bash", 1
+    )
+
+    # Python reverse shell with stdin/stdout bound to socket (fd=0/1/2) -> detected
+    py_shell = 'ESTAB 0 0 192.168.122.140:51235 203.0.113.9:9001 users:(("python3",pid=5555,fd=0))'
+    assert network_collector.parse_ss_reverse_shell_line(py_shell, self_pid=9999) == (
+        "203.0.113.9", 9001, 5555, "python3", 0
+    )
+
+    # Normal Python HTTP client (fd=12) or SSH client -> ignored
+    normal_py = 'ESTAB 0 0 192.168.122.140:51236 140.82.114.25:443 users:(("python3",pid=5556,fd=12))'
+    assert network_collector.parse_ss_reverse_shell_line(normal_py, self_pid=9999) is None
+
+    normal_ssh = 'ESTAB 0 0 192.168.122.1:60492 192.168.122.140:22 users:(("ssh",pid=29333,fd=3))'
+    assert network_collector.parse_ss_reverse_shell_line(normal_ssh, self_pid=9999) is None
+
+
+def test_record_reverse_shell_scores_100_critical(monkeypatch):
+    _reset_collector_state()
+    db = _make_test_db()
+
+    async def noop_playbooks(incident, session):
+        return None
+
+    monkeypatch.setattr(network_collector, "execute_playbooks", noop_playbooks)
+
+    inc = asyncio.run(
+        network_collector.record_reverse_shell(
+            peer_ip="192.168.122.1",
+            peer_port=4444,
+            pid=4242,
+            process_name="bash",
+            fd=1,
+            db=db,
+        )
+    )
+    assert inc is not None
+    assert inc.event_type == "REVERSE_SHELL"
+    assert inc.risk_score == 100
+    assert inc.severity == "CRITICAL"

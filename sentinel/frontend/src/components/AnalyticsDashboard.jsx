@@ -27,6 +27,7 @@ const TYPE_COLORS = {
   UNAUTHORIZED_SSH_LOGIN: '#ef4444',
   SSH_BRUTE_FORCE: '#f97316',
   PORT_SCAN: '#eab308',
+  REVERSE_SHELL: '#dc2626',
 };
 
 export default function AnalyticsDashboard({ analytics, range, onRangeChange, onOpenThreatMap }) {

@@ -420,6 +420,7 @@ export default function App() {
     UNAUTHORIZED_SSH_LOGIN: 'Acceso SSH No Autorizado',
     SSH_BRUTE_FORCE: 'Fuerza Bruta SSH',
     PORT_SCAN: 'Escaneo de Puertos de Red',
+    REVERSE_SHELL: 'Shell Inversa Detectada',
   };
 
   const filteredIncidents = incidents.filter((item) => {

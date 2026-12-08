@@ -58,7 +58,21 @@ _local_ips_cache: tuple[float, set[str]] = (0.0, {"127.0.0.1"})
 _collector_status: dict[str, str] = {
     "packet_capture": "initializing",
     "firewall_log": "initializing",
+    "reverse_shell": "initializing",
 }
+
+# Active reverse-shell tracking: (pid, peer_ip, peer_port)
+_active_reverse_shells: set[tuple[int, str, int]] = set()
+
+# Interactive shells & netcat/socat binaries that should never hold outbound ESTAB sockets
+SHELL_BINARIES = {"bash", "sh", "dash", "zsh", "ksh", "ash", "csh", "tcsh", "nc", "ncat", "netcat", "socat"}
+# Scripting/runtime interpreters flagged when stdin/stdout/stderr (fd 0/1/2) is bound to a TCP socket
+INTERPRETER_BINARIES = {"python", "python3", "perl", "ruby", "php", "node", "java"}
+
+SS_LINE_PATTERN = re.compile(
+    r"^\S+\s+\d+\s+\d+\s+(\S+):(\d+)\s+(\S+):(\d+)\s+users:\((.+)\)\s*$"
+)
+SS_PROC_PATTERN = re.compile(r'\("([^"]+)",pid=(\d+),fd=(\d+)\)')
 
 
 def get_collector_status() -> dict[str, str]:
@@ -583,3 +597,158 @@ async def tail_firewall_logs() -> None:
         raise
     except Exception as exc:
         logger.warning(f"journalctl -k stream unavailable: {exc}")
+
+
+def parse_ss_reverse_shell_line(
+    line: str,
+    self_pid: int | None = None,
+) -> tuple[str, int, int, str, int] | None:
+    """Parses an `ss -tnp state established` line for reverse-shell indicators.
+
+    Returns (peer_ip, peer_port, pid, process_name, fd) if suspicious, else None.
+    """
+    match = SS_LINE_PATTERN.match(line.strip())
+    if not match:
+        return None
+
+    _local_ip, _local_port, peer_raw, peer_port_str, users_blob = match.groups()
+    peer_ip = peer_raw.strip("[]")
+    if peer_ip.startswith("::ffff:"):
+        peer_ip = peer_ip[7:]
+
+    try:
+        peer_port = int(peer_port_str)
+    except ValueError:
+        return None
+
+    own_pid = self_pid if self_pid is not None else os.getpid()
+
+    for proc_name, pid_str, fd_str in SS_PROC_PATTERN.findall(users_blob):
+        pid = int(pid_str)
+        fd = int(fd_str)
+        if pid == own_pid:
+            continue
+
+        proc_lower = proc_name.lower()
+        # Any interactive shell / nc / socat with an established TCP socket is suspicious
+        if proc_lower in SHELL_BINARIES:
+            return peer_ip, peer_port, pid, proc_name, fd
+
+        # Scripting interpreters with stdio (fd 0, 1, or 2) bound directly to a TCP socket
+        if proc_lower in INTERPRETER_BINARIES and fd in (0, 1, 2):
+            return peer_ip, peer_port, pid, proc_name, fd
+
+    return None
+
+
+async def record_reverse_shell(
+    peer_ip: str,
+    peer_port: int,
+    pid: int,
+    process_name: str,
+    fd: int,
+    db: Session,
+) -> Incident | None:
+    """Records a critical REVERSE_SHELL incident (risk_score=100) and runs playbooks."""
+    trusted_entry = db.query(TrustedIP).filter(TrustedIP.ip_address == peer_ip).first()
+    is_trusted = trusted_entry is not None
+
+    gemini_key = db.query(Setting).filter(Setting.key == "gemini_api_key").first()
+    gemini_mod = db.query(Setting).filter(Setting.key == "gemini_model").first()
+
+    score, severity, explanation = await evaluate_incident_smart(
+        event_type="REVERSE_SHELL",
+        source_ip=peer_ip,
+        user_attempted=process_name,
+        is_trusted=is_trusted,
+        metadata={
+            "peer_port": peer_port,
+            "pid": pid,
+            "process_name": process_name,
+            "fd": fd,
+        },
+        api_key=gemini_key.value if gemini_key else "",
+        model=gemini_mod.value if gemini_mod else "gemini-1.5-flash",
+    )
+
+    # Enforce maximum criticality for reverse shells
+    score = 100
+    severity = "CRITICAL"
+
+    incident = Incident(
+        event_type="REVERSE_SHELL",
+        source_ip=peer_ip,
+        user_attempted=process_name,
+        severity=severity,
+        risk_score=score,
+        raw_log=(
+            f"Reverse shell detected: process '{process_name}' (PID={pid}, fd={fd}) "
+            f"connected to {peer_ip}:{peer_port}"
+        ),
+        explanation=explanation,
+    )
+    db.add(incident)
+    db.commit()
+    db.refresh(incident)
+    logger.critical(
+        f"Recorded REVERSE_SHELL incident ID={incident.id}: {process_name} (PID={pid}) -> {peer_ip}:{peer_port}"
+    )
+    await execute_playbooks(incident, db)
+    return incident
+
+
+async def monitor_reverse_shells() -> None:
+    """Background task: polls `ss -tnp state established` every 2s for reverse shells."""
+    ss_bin = shutil.which("ss") or ("/usr/sbin/ss" if Path("/usr/sbin/ss").exists() else None)
+    if not ss_bin:
+        _collector_status["reverse_shell"] = "disabled:ss_not_found"
+        logger.info("ss binary not found; reverse-shell monitor disabled.")
+        return
+
+    use_sudo = os.geteuid() != 0 and shutil.which("sudo") is not None
+    _collector_status["reverse_shell"] = "active:ss"
+    logger.info("Live reverse-shell detector active (ss -tnp state established).")
+
+    while True:
+        try:
+            cmd = ["sudo", "-n", ss_bin, "-tnp", "state", "established"] if use_sudo else [ss_bin, "-tnp", "state", "established"]
+            proc = await asyncio.create_subprocess_exec(
+                *cmd,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.DEVNULL,
+            )
+            stdout, _ = await proc.communicate()
+            if proc.returncode != 0 and use_sudo:
+                # Fallback to non-sudo ss if passwordless sudo is not configured
+                use_sudo = False
+                proc = await asyncio.create_subprocess_exec(
+                    ss_bin, "-tnp", "state", "established",
+                    stdout=asyncio.subprocess.PIPE,
+                    stderr=asyncio.subprocess.DEVNULL,
+                )
+                stdout, _ = await proc.communicate()
+
+            current_keys: set[tuple[int, str, int]] = set()
+            for line in stdout.decode("utf-8", errors="ignore").splitlines():
+                parsed = parse_ss_reverse_shell_line(line)
+                if not parsed:
+                    continue
+                peer_ip, peer_port, pid, proc_name, fd = parsed
+                key = (pid, peer_ip, peer_port)
+                current_keys.add(key)
+
+                if key not in _active_reverse_shells:
+                    _active_reverse_shells.add(key)
+                    db = SessionLocal()
+                    try:
+                        await record_reverse_shell(peer_ip, peer_port, pid, proc_name, fd, db)
+                    finally:
+                        db.close()
+
+            _active_reverse_shells.intersection_update(current_keys)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logger.debug(f"Reverse-shell monitor iteration error: {exc}")
+
+        await asyncio.sleep(2.0)

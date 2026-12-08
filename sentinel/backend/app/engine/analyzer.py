@@ -116,6 +116,18 @@ def evaluate_incident_heuristic(
         )
         return risk_score, severity, explanation
 
+    elif event_type == "REVERSE_SHELL":
+        proc_name = metadata.get("process_name", user_attempted or "bash")
+        pid = metadata.get("pid", "desconocido")
+        peer_port = metadata.get("peer_port", "desconocido")
+        fd = metadata.get("fd", "0")
+        explanation = (
+            f"🚨 ALERTA CRÍTICA DE SEGURIDAD: ¡Shell Inversa Detectada (Puntuación 100/100)!\n"
+            f"Detalles: El proceso '{proc_name}' (PID {pid}, fd={fd}) abrió una conexión TCP saliente hacia {source_ip}:{peer_port}.\n"
+            f"Análisis Forense: Una shell interactiva o intérprete con entrada/salida redirigida a un socket de red indica compromiso activo del servidor (Reverse Shell). Ningún flujo legítimo debe ejecutar una shell hacia una IP remota."
+        )
+        return 100, "CRITICAL", explanation
+
     return 50, "MEDIUM", f"Actividad sospechosa detectada desde {source_ip} ({event_type})."
 
 # Backward compatibility alias
