@@ -6,6 +6,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 from sqlalchemy.orm import Session
+from app.collectors.network_collector import get_observed_network_noise
 from app.engine.geoip import resolve_ip_geo
 
 # Regex patterns for common internet background noise in auth/firewall logs
@@ -124,6 +125,15 @@ def collect_internet_noise(db: Session, exclude_ips: set[str] | None = None) -> 
                     if ip not in ip_reasons:
                         ip_reasons[ip] = "Ruido de fondo en logs del sistema"
                 break
+
+    # 2b. Merge live sub-threshold network probes (< PORT_THRESHOLD ports)
+    for item in get_observed_network_noise():
+        ip = item["ip"]
+        if ip not in exclude_ips and _is_public_ip(ip):
+            ip_counts[ip] += item["count"]
+            ip_reasons[ip] = item["reason"]
+            if source == "demo_sample":
+                source = "live_network_noise"
 
     # 3. If no real public noise IPs were found (e.g. local dev machine), provide realistic sample
     is_sample = False

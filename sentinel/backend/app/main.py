@@ -12,6 +12,11 @@ from fastapi.responses import FileResponse
 from app.config import PORT, HOST, AUTH_LOG_PATH
 from app.db.database import init_db
 from app.collectors.auth_collector import monitor_active_sessions, tail_auth_log, tail_journalctl
+from app.collectors.network_collector import (
+    get_collector_status,
+    monitor_network_packets,
+    tail_firewall_logs,
+)
 from app.api import incidents, trusted_ips, blocked_ips, settings, simulation, collectors, auth
 
 # Setup logging
@@ -32,6 +37,8 @@ async def lifespan(app: FastAPI):
         asyncio.create_task(monitor_active_sessions()),
         asyncio.create_task(tail_auth_log(AUTH_LOG_PATH)),
         asyncio.create_task(tail_journalctl()),
+        asyncio.create_task(monitor_network_packets()),
+        asyncio.create_task(tail_firewall_logs()),
     ]
     logger.info(f"Sentinel VPS agent running on {HOST}:{PORT}")
     
@@ -74,7 +81,8 @@ def health_check():
         "status": "healthy",
         "service": "sentinel-vps",
         "version": "1.0.0",
-        "port": PORT
+        "port": PORT,
+        "port_scan_collector": get_collector_status(),
     }
 
 # Serve compiled static frontend if present

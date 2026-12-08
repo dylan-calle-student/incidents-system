@@ -11,7 +11,7 @@ echo "=========================================================="
 echo "Target User: $USER_NAME"
 
 SUDOERS_FILE="/etc/sudoers.d/sentinel-firewall"
-COMMANDS="/usr/sbin/ufw, /usr/bin/firewall-cmd, /usr/sbin/iptables, /sbin/iptables, /usr/bin/loginctl, /usr/bin/systemctl, /usr/bin/pkill, /usr/bin/kill, /usr/bin/ss, /usr/sbin/ss"
+COMMANDS="/usr/sbin/ufw, /usr/bin/firewall-cmd, /usr/sbin/iptables, /sbin/iptables, /usr/bin/loginctl, /usr/bin/systemctl, /usr/bin/pkill, /usr/bin/kill, /usr/bin/ss, /usr/sbin/ss, /usr/bin/tcpdump, /usr/sbin/tcpdump"
 RULE="$USER_NAME ALL=(ALL) NOPASSWD: $COMMANDS"
 
 echo "$RULE" | sudo tee "$SUDOERS_FILE" >/dev/null

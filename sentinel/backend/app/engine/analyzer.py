@@ -91,21 +91,28 @@ def evaluate_incident_heuristic(
 
     elif event_type == "PORT_SCAN":
         probed_ports = metadata.get("ports", [22, 80, 443])
+        scan_types = metadata.get("scan_types", [])
+        window_seconds = metadata.get("window_seconds", 30)
         port_count = len(probed_ports)
         base_score = 60
-        factors = [f"{port_count} puertos distintos sondeados: {', '.join(str(p) for p in probed_ports[:8])}"]
-        
+        factors = [
+            f"{port_count} puertos distintos sondeados en {window_seconds}s "
+            f"(supera el umbral de ruido de fondo <5): {', '.join(str(p) for p in probed_ports[:8])}"
+        ]
+        if scan_types:
+            factors.append(f"Técnica(s) detectada(s): {', '.join(scan_types)}")
+
         if port_count > 10:
             base_score += 15
-            factors.append("Barrido horizontal amplio de puertos.")
-            
+            factors.append("Barrido horizontal amplio de puertos (patrón tipo nmap).")
+
         risk_score = min(90, base_score)
         severity = "HIGH" if risk_score >= 75 else "MEDIUM"
-        
+
         explanation = (
             f"🔍 ALERTA {severity}: Detección de Escaneo y Reconocimiento de Puertos.\n"
             f"Detalles: {'; '.join(factors)}\n"
-            f"Análisis Forense: Perfilado hostil de la red desde la IP {source_ip}. El atacante busca identificar servicios activos antes de intentar una intrusión."
+            f"Análisis Forense: Perfilado hostil activo desde la IP {source_ip}, diferenciado del ruido de fondo de Internet por su ráfaga multi-puerto."
         )
         return risk_score, severity, explanation
 
