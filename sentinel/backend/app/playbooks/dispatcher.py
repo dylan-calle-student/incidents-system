@@ -15,7 +15,7 @@ from app.db.database import SessionLocal
 from app.db.models import Incident, Setting, BlockedIP, TrustedIP
 from app.playbooks.telegram import send_telegram_alert
 from app.playbooks.email_notifier import send_email_alert
-from app.playbooks.firewall import block_ip
+from app.playbooks.firewall import block_ip, expel_ip_sessions
 
 logger = logging.getLogger("sentinel.playbooks.dispatcher")
 
@@ -36,14 +36,26 @@ def get_response_mode(db: Session) -> str:
     return "strict" if auto_block else "manual"
 
 
-def _apply_firewall_block(ip_address: str, reason: str, db: Session) -> str:
-    """Blocks an IP at the system firewall and records it in BlockedIP."""
+def _apply_firewall_block(
+    ip_address: str,
+    reason: str,
+    db: Session,
+    expel_connections: bool = False,
+) -> str:
+    """Blocks an IP at the system firewall, optionally expels active connections, and records it."""
+    expelled_count = 0
+    if expel_connections and ip_address not in ("127.0.0.1", "::1", "localhost"):
+        expelled_count, _ = expel_ip_sessions(ip_address)
+
     blocked, _ = block_ip(ip_address, dry_run=False)
     existing = db.query(BlockedIP).filter(BlockedIP.ip_address == ip_address).first()
     if not existing:
         db.add(BlockedIP(ip_address=ip_address, reason=reason))
         db.commit()
-    return "FIREWALL_BLOCKED" if blocked else "FIREWALL_FAILED"
+    status = "FIREWALL_BLOCKED" if blocked else "FIREWALL_FAILED"
+    if expelled_count > 0:
+        return f"{status}, EXPELLED_{expelled_count}_CONNS"
+    return status
 
 
 async def execute_playbooks(incident: Incident, db: Session) -> str:
@@ -109,11 +121,17 @@ async def execute_playbooks(incident: Incident, db: Session) -> str:
     # 3. Containment based on response_mode (never auto-block trusted IPs)
     is_trusted = db.query(TrustedIP).filter(TrustedIP.ip_address == incident.source_ip).first() is not None
     if not is_trusted:
+        should_expel = incident.event_type in (
+            "UNAUTHORIZED_SSH_LOGIN",
+            "SSH_BRUTE_FORCE",
+            "REVERSE_SHELL",
+        )
         if response_mode == "strict":
             result = _apply_firewall_block(
                 incident.source_ip,
                 f"Auto-mitigation (Strict): {incident.event_type} (Risk: {incident.risk_score})",
                 db,
+                expel_connections=should_expel,
             )
             actions_taken.append(result)
         elif response_mode == "medium":
@@ -168,6 +186,11 @@ def process_pending_blocks(db: Session, now: datetime | None = None) -> int:
             inc.source_ip,
             f"Auto-mitigation (Medium 15m timeout): {inc.event_type} (Risk: {inc.risk_score})",
             db,
+            expel_connections=inc.event_type in (
+                "UNAUTHORIZED_SSH_LOGIN",
+                "SSH_BRUTE_FORCE",
+                "REVERSE_SHELL",
+            ),
         )
         inc.action_taken = inc.action_taken.replace("PENDING_BLOCK_15M", f"AUTO_BLOCKED_15M ({result})")
         db.commit()

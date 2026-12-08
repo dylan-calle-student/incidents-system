@@ -551,15 +551,15 @@ export default function App() {
               >
                 Explicar IA
               </button>
-              {isAdmin && !blockedIps.some((b) => b.ip_address === liveThreatAlert.source_ip) && (
+              {isAdmin && (
                 <button
                   onClick={async () => {
-                    await handleManualBlock(liveThreatAlert.source_ip, `Bloqueo rápido: ${liveThreatAlert.event_type}`);
+                    await handleExpelIp(liveThreatAlert.source_ip, liveThreatAlert.id);
                     setLiveThreatAlert(null);
                   }}
                   className="px-2.5 py-1 rounded text-xs font-medium bg-red-600 hover:bg-red-500 text-white transition"
                 >
-                  Bloquear IP
+                  Expulsar IP
                 </button>
               )}
               <button

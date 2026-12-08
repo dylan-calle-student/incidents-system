@@ -118,3 +118,29 @@ def test_medium_mode_blocks_after_15_min_if_active(monkeypatch):
     assert dispatcher.process_pending_blocks(db, now=future) == 1
     assert blocked_calls == ["203.0.113.52"]
     assert "AUTO_BLOCKED_15M" in inc.action_taken
+
+
+def test_strict_mode_expels_ssh_and_reverse_shell_connections(monkeypatch):
+    db = _make_db()
+    _set_mode(db, "strict")
+    expelled_ips = []
+
+    monkeypatch.setattr(dispatcher, "block_ip", lambda ip, dry_run=False: (True, "blocked"))
+    monkeypatch.setattr(dispatcher, "expel_ip_sessions", lambda ip: (expelled_ips.append(ip) or 2, ["killed"]))
+
+    for idx, ev_type in enumerate(("UNAUTHORIZED_SSH_LOGIN", "REVERSE_SHELL")):
+        inc = Incident(
+            event_type=ev_type,
+            source_ip=f"198.51.100.{70 + idx}",
+            severity="CRITICAL",
+            risk_score=100,
+            raw_log="test",
+            explanation="test",
+        )
+        db.add(inc)
+        db.commit()
+        action = asyncio.run(dispatcher.execute_playbooks(inc, db))
+        assert "FIREWALL_BLOCKED" in action
+        assert "EXPELLED_2_CONNS" in action
+
+    assert expelled_ips == ["198.51.100.70", "198.51.100.71"]
