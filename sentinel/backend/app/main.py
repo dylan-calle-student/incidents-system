@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse
 from app.config import PORT, HOST, AUTH_LOG_PATH
 from app.db.database import init_db
 from app.collectors.auth_collector import monitor_active_sessions, tail_auth_log, tail_journalctl
-from app.api import incidents, trusted_ips, blocked_ips, settings, simulation, collectors
+from app.api import incidents, trusted_ips, blocked_ips, settings, simulation, collectors, auth
 
 # Setup logging
 logging.basicConfig(
@@ -66,6 +66,7 @@ app.include_router(blocked_ips.router)
 app.include_router(settings.router)
 app.include_router(simulation.router)
 app.include_router(collectors.router)
+app.include_router(auth.router)
 
 @app.get("/api/health")
 def health_check():

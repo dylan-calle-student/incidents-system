@@ -23,3 +23,22 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #475569;
 }
+
+@keyframes threatArcFlow {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+}
+
+.threat-arc-animated {
+  stroke-dasharray: 10 8;
+  animation: threatArcFlow 2.6s linear infinite;
+}

@@ -131,3 +131,68 @@ def test_expel_and_blocked_ips_crud(client):
     # Unblock
     unblock_res = client.post(f"/api/blocked-ips/{entry['id']}/unblock")
     assert unblock_res.status_code == 200
+
+def test_incident_analytics_and_geoip(client):
+    # Create simulated incidents from different origins
+    client.post("/api/simulate/unauthorized-login", json={"ip_address": "198.51.100.42", "user": "root"})
+    client.post("/api/simulate/brute-force", json={"ip_address": "203.0.113.88", "user": "admin", "attempts": 5})
+
+    res_24h = client.get("/api/incidents/analytics?range=24h")
+    assert res_24h.status_code == 200
+    data = res_24h.json()
+    assert data["range"] == "24h"
+    assert len(data["timeline"]) == 24
+    assert sum(b["total"] for b in data["timeline"]) >= 2
+    assert len(data["by_type"]) >= 2
+    assert len(data["top_countries"]) >= 2
+    assert data["geo_map"]["198.51.100.42"]["country_code"] == "RU"
+    assert data["geo_map"]["203.0.113.88"]["country_code"] == "CN"
+
+    res_7d = client.get("/api/incidents/analytics?range=7d")
+    assert res_7d.status_code == 200
+    assert len(res_7d.json()["timeline"]) == 7
+
+def test_system_health_and_report(client):
+    client.post("/api/simulate/unauthorized-login", json={"ip_address": "192.0.2.77", "user": "root"})
+
+    health_res = client.get("/api/incidents/system-health")
+    assert health_res.status_code == 200
+    health = health_res.json()
+    assert 0 <= health["security_score"] <= 100
+    assert "agent_ram_mb" in health
+    assert isinstance(health["checks"], list)
+
+    report_res = client.get("/api/incidents/report")
+    assert report_res.status_code == 200
+    report = report_res.json()
+    assert "executive_summary" in report
+    assert report["summary"]["total_incidents"] >= 1
+    assert len(report["recent_incidents"]) >= 1
+
+def test_internet_noise_endpoint(client):
+    res = client.get("/api/incidents/internet-noise")
+    assert res.status_code == 200
+    data = res.json()
+    assert "distro" in data
+    assert "source" in data
+    assert isinstance(data["noise_nodes"], list)
+    assert len(data["noise_nodes"]) >= 1
+    first = data["noise_nodes"][0]
+    assert "ip" in first and "country" in first and "lat" in first and "lon" in first
+
+def test_auth_login_roles(client):
+    admin_res = client.post("/api/auth/login", json={"email": "admin@gmail.com", "password": "202103865"})
+    assert admin_res.status_code == 200
+    admin_user = admin_res.json()["user"]
+    assert admin_user["role"] == "admin"
+    assert admin_user["can_expel"] is True
+    assert admin_user["can_edit_settings"] is True
+
+    readonly_res = client.post("/api/auth/login", json={"email": "usuario@gmail.com", "password": "123456"})
+    assert readonly_res.status_code == 200
+    readonly_user = readonly_res.json()["user"]
+    assert readonly_user["role"] == "usuario"
+    assert readonly_user["can_expel"] is False
+
+    bad_res = client.post("/api/auth/login", json={"email": "admin@gmail.com", "password": "wrong"})
+    assert bad_res.status_code == 401

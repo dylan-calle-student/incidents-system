@@ -1,7 +1,8 @@
 """SQLAlchemy database models for Sentinel VPS."""
 
 from datetime import datetime, timezone
-from sqlalchemy import Column, Integer, String, Text, Boolean, DateTime
+from sqlalchemy import Column, Integer, String, Text, Boolean, DateTime, Float, ForeignKey
+from sqlalchemy.orm import relationship
 from app.db.database import Base
 
 def utcnow():
@@ -45,3 +46,38 @@ class Setting(Base):
     key = Column(String(50), primary_key=True)
     value = Column(Text, default="")
     description = Column(String(255), nullable=True)
+
+class GeoIPCache(Base):
+    __tablename__ = "geoip_cache"
+
+    ip_address = Column(String(45), primary_key=True)
+    country = Column(String(100), default="Desconocido")
+    country_code = Column(String(10), default="UN")
+    city = Column(String(100), default="")
+    isp = Column(String(150), default="")
+    lat = Column(Float, nullable=True)
+    lon = Column(Float, nullable=True)
+    updated_at = Column(DateTime, default=utcnow)
+
+class Role(Base):
+    __tablename__ = "roles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(50), unique=True, nullable=False)  # admin | usuario
+    description = Column(String(255), default="")
+    can_expel = Column(Boolean, default=False)
+    can_edit_settings = Column(Boolean, default=False)
+
+    users = relationship("User", back_populates="role")
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String(120), unique=True, index=True, nullable=False)
+    password_hash = Column(String(255), nullable=False)
+    role_id = Column(Integer, ForeignKey("roles.id"), nullable=False)
+    is_active = Column(Boolean, default=True)
+    created_at = Column(DateTime, default=utcnow)
+
+    role = relationship("Role", back_populates="users")

@@ -10,15 +10,43 @@ import {
   Clock,
   Terminal,
   Trash2,
-  Plus
+  Plus,
+  FileText,
+  LogOut,
+  Eye
 } from 'lucide-react';
 import ExplainModal from './components/ExplainModal';
 import AllowlistModal from './components/AllowlistModal';
 import SettingsModal from './components/SettingsModal';
 import SimulationPanel from './components/SimulationPanel';
 import BannedIPsModal from './components/BannedIPsModal';
+import AnalyticsDashboard, { getCountryFlag } from './components/AnalyticsDashboard';
+import SecurityScoreWidget from './components/SecurityScoreWidget';
+import IncidentReportModal from './components/IncidentReportModal';
+import ThreatMapModal from './components/ThreatMapModal';
+import LoginScreen from './components/LoginScreen';
 
 export default function App() {
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sentinel_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const isAdmin = currentUser?.role === 'admin';
+
+  const handleLogin = (user) => {
+    localStorage.setItem('sentinel_user', JSON.stringify(user));
+    setCurrentUser(user);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('sentinel_user');
+    setCurrentUser(null);
+  };
+
   const [incidents, setIncidents] = useState([]);
   const [stats, setStats] = useState({
     total_incidents: 0,
@@ -38,6 +66,11 @@ export default function App() {
   const [filterSeverity, setFilterSeverity] = useState('ALL');
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [bannerAlert, setBannerAlert] = useState(null);
+  const [analytics, setAnalytics] = useState(null);
+  const [analyticsRange, setAnalyticsRange] = useState('24h');
+  const [systemHealth, setSystemHealth] = useState(null);
+  const [showReport, setShowReport] = useState(false);
+  const [showThreatMap, setShowThreatMap] = useState(false);
 
   // Fetch functions
   const fetchIncidents = async () => {
@@ -113,9 +146,46 @@ export default function App() {
     return '';
   };
 
+  const fetchAnalytics = async (range = analyticsRange) => {
+    try {
+      const res = await fetch(`/api/incidents/analytics?range=${range}`);
+      if (res.ok) {
+        const data = await res.json();
+        setAnalytics(data);
+      }
+    } catch (err) {
+      console.error('Error al obtener analíticas:', err);
+    }
+  };
+
+  const handleAnalyticsRangeChange = async (newRange) => {
+    setAnalyticsRange(newRange);
+    await fetchAnalytics(newRange);
+  };
+
+  const fetchSystemHealth = async () => {
+    try {
+      const res = await fetch('/api/incidents/system-health');
+      if (res.ok) {
+        const data = await res.json();
+        setSystemHealth(data);
+      }
+    } catch (err) {
+      console.error('Error al obtener salud del sistema:', err);
+    }
+  };
+
   const reloadAll = async () => {
     setIsRefreshing(true);
-    await Promise.all([fetchIncidents(), fetchStats(), fetchTrustedIps(), fetchBlockedIps(), fetchSettings()]);
+    await Promise.all([
+      fetchIncidents(),
+      fetchStats(),
+      fetchTrustedIps(),
+      fetchBlockedIps(),
+      fetchSettings(),
+      fetchAnalytics(analyticsRange),
+      fetchSystemHealth(),
+    ]);
     setIsRefreshing(false);
   };
 
@@ -309,10 +379,14 @@ export default function App() {
     return item.severity === filterSeverity;
   });
 
+  if (!currentUser) {
+    return <LoginScreen onLogin={handleLogin} />;
+  }
+
   return (
     <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col font-sans">
       {/* Top Navigation */}
-      <header className="border-b border-slate-800/80 bg-[#0d1322]/80 backdrop-blur sticky top-0 z-40">
+      <header className="border-b border-slate-800/80 bg-[#0d1322]/80 backdrop-blur sticky top-0 z-40 print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-gradient-to-br from-red-500 to-amber-600 text-white shadow-lg shadow-red-500/20">
@@ -328,28 +402,46 @@ export default function App() {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            {isAdmin ? (
+              <>
+                <button
+                  onClick={() => setShowAllowlist(true)}
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  IPs Confiables ({stats.trusted_ips_count})
+                </button>
+                <button
+                  onClick={() => setShowBannedModal(true)}
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-500/40 transition flex items-center gap-1.5 shadow-sm"
+                >
+                  <Ban className="w-3.5 h-3.5 text-rose-400" />
+                  IPs Bloqueadas ({stats.blocked_ips_count})
+                </button>
+              </>
+            ) : (
+              <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/30 flex items-center gap-1.5">
+                <Eye className="w-3.5 h-3.5" />
+                Solo lectura ({currentUser.email})
+              </span>
+            )}
             <button
-              onClick={() => setShowAllowlist(true)}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5"
+              onClick={() => setShowReport(true)}
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 transition flex items-center gap-1.5"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              IPs Confiables ({stats.trusted_ips_count})
+              <FileText className="w-3.5 h-3.5 text-blue-400" />
+              Reporte PDF
             </button>
-            <button
-              onClick={() => setShowBannedModal(true)}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-500/40 transition flex items-center gap-1.5 shadow-sm"
-            >
-              <Ban className="w-3.5 h-3.5 text-rose-400" />
-              IPs Bloqueadas ({stats.blocked_ips_count})
-            </button>
-            <button
-              onClick={() => setShowSettings(true)}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5"
-            >
-              <Settings className="w-3.5 h-3.5 text-blue-400" />
-              Playbooks, IA y Alertas
-            </button>
+            {isAdmin && (
+              <button
+                onClick={() => setShowSettings(true)}
+                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5"
+              >
+                <Settings className="w-3.5 h-3.5 text-blue-400" />
+                Playbooks, IA y Alertas
+              </button>
+            )}
             <button
               onClick={reloadAll}
               disabled={isRefreshing}
@@ -357,6 +449,13 @@ export default function App() {
               title="Actualizar datos"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+            </button>
+            <button
+              onClick={handleLogout}
+              className="p-2 rounded-lg text-slate-400 hover:text-rose-300 hover:bg-rose-950/40 border border-slate-800 transition"
+              title={`Cerrar sesión (${currentUser.email})`}
+            >
+              <LogOut className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -371,7 +470,7 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 w-full">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 w-full print:hidden">
         {/* Status & Stats Overview Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="bg-[#111827] border border-slate-800 p-4 rounded-xl shadow-sm">
@@ -403,12 +502,25 @@ export default function App() {
           </div>
         </div>
 
-        {/* Attack Simulator Box */}
-        <SimulationPanel
-          onSimulateUnauthorized={handleSimulateUnauthorized}
-          onSimulateBruteForce={handleSimulateBruteForce}
-          onSimulatePortScan={handleSimulatePortScan}
+        {/* Security Score & Lightweight Resource Footprint */}
+        <SecurityScoreWidget health={systemHealth} />
+
+        {/* Analytics Charts & GeoIP Origins */}
+        <AnalyticsDashboard
+          analytics={analytics}
+          range={analyticsRange}
+          onRangeChange={handleAnalyticsRangeChange}
+          onOpenThreatMap={() => setShowThreatMap(true)}
         />
+
+        {/* Attack Simulator Box (Admin only) */}
+        {isAdmin && (
+          <SimulationPanel
+            onSimulateUnauthorized={handleSimulateUnauthorized}
+            onSimulateBruteForce={handleSimulateBruteForce}
+            onSimulatePortScan={handleSimulatePortScan}
+          />
+        )}
 
         {/* Incident Feed Header & Filters */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
@@ -464,6 +576,7 @@ export default function App() {
 
               const severityEs = severityMap[incident.severity] || incident.severity;
               const eventTitle = eventMap[incident.event_type] || incident.event_type;
+              const geo = analytics?.geo_map?.[incident.source_ip];
 
               return (
                 <div
@@ -485,6 +598,15 @@ export default function App() {
                         <span className="text-xs font-mono font-medium text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
                           IP: <strong className="text-red-400">{incident.source_ip}</strong>
                         </span>
+                        {geo && (
+                          <span
+                            className="text-xs text-slate-300 bg-slate-800/70 px-2 py-0.5 rounded border border-slate-700/60 flex items-center gap-1"
+                            title={geo.isp || geo.country}
+                          >
+                            <span>{getCountryFlag(geo.country_code)}</span>
+                            <span>{geo.city ? `${geo.city}, ${geo.country}` : geo.country}</span>
+                          </span>
+                        )}
                         {incident.user_attempted && (
                           <span className="text-xs text-slate-400 font-mono">
                             usuario: <strong className="text-slate-300">{incident.user_attempted}</strong>
@@ -518,28 +640,32 @@ export default function App() {
                       <Cpu className="w-3.5 h-3.5" />
                       Explicar (IA)
                     </button>
-                    <button
-                      onClick={() => handleExpelIp(incident.source_ip, incident.id)}
-                      className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-600/40 hover:border-rose-500 transition flex items-center gap-1.5 shadow-sm"
-                      title="Expulsar sesiones activas de esta IP y bloquearla en el firewall del sistema"
-                    >
-                      <Ban className="w-3.5 h-3.5 text-rose-400" />
-                      <span>Expulsar IP</span>
-                    </button>
-                    <button
-                      onClick={() => handleAddTrustedIp(incident.source_ip, `Agregada desde ${eventTitle}`)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 border border-slate-800 transition"
-                      title="Agregar IP a Lista Confiable (Allowlist)"
-                    >
-                      <Plus className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleDeleteIncident(incident.id)}
-                      className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 border border-slate-800 transition"
-                      title="Eliminar Incidente"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    {isAdmin && (
+                      <>
+                        <button
+                          onClick={() => handleExpelIp(incident.source_ip, incident.id)}
+                          className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-600/40 hover:border-rose-500 transition flex items-center gap-1.5 shadow-sm"
+                          title="Expulsar sesiones activas de esta IP y bloquearla en el firewall del sistema"
+                        >
+                          <Ban className="w-3.5 h-3.5 text-rose-400" />
+                          <span>Expulsar IP</span>
+                        </button>
+                        <button
+                          onClick={() => handleAddTrustedIp(incident.source_ip, `Agregada desde ${eventTitle}`)}
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 border border-slate-800 transition"
+                          title="Agregar IP a Lista Confiable (Allowlist)"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => handleDeleteIncident(incident.id)}
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 border border-slate-800 transition"
+                          title="Eliminar Incidente"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               );
@@ -549,7 +675,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500 print:hidden">
         Sentinel VPS — Prototipo de Trabajo de Grado • Universidad Mayor de San Simón • Puerto 9000
       </footer>
 
@@ -592,6 +718,16 @@ export default function App() {
           onTestTelegram={handleTestTelegram}
           onTestEmail={handleTestEmail}
           onTestGemini={handleTestGemini}
+        />
+      )}
+
+      {showReport && <IncidentReportModal onClose={() => setShowReport(false)} />}
+
+      {showThreatMap && (
+        <ThreatMapModal
+          analytics={analytics}
+          incidents={incidents}
+          onClose={() => setShowThreatMap(false)}
         />
       )}
     </div>
