@@ -534,7 +534,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center gap-2 font-semibold text-red-200">
                   <span>¡AMENAZA DETECTADA EN TIEMPO REAL!</span>
                   <span className="px-2 py-0.5 rounded bg-red-500/20 border border-red-400/40 font-mono text-red-100">
-                    {eventTypeLabels[liveThreatAlert.event_type] || liveThreatAlert.event_type}
+                    {eventMap[liveThreatAlert.event_type] || liveThreatAlert.event_type}
                   </span>
                   <span className="font-mono text-amber-300">IP: {liveThreatAlert.source_ip}</span>
                   <span className="text-slate-300">Riesgo: {liveThreatAlert.risk_score}/100</span>
@@ -551,9 +551,12 @@ export default function App() {
               >
                 Explicar IA
               </button>
-              {isAdmin && !isIpBlocked(liveThreatAlert.source_ip) && (
+              {isAdmin && !blockedIps.some((b) => b.ip_address === liveThreatAlert.source_ip) && (
                 <button
-                  onClick={() => handleBlockIp(liveThreatAlert.source_ip, `Bloqueo rápido: ${liveThreatAlert.event_type}`)}
+                  onClick={async () => {
+                    await handleManualBlock(liveThreatAlert.source_ip, `Bloqueo rápido: ${liveThreatAlert.event_type}`);
+                    setLiveThreatAlert(null);
+                  }}
                   className="px-2.5 py-1 rounded text-xs font-medium bg-red-600 hover:bg-red-500 text-white transition"
                 >
                   Bloquear IP

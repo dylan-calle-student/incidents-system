@@ -40,25 +40,27 @@ def run_command(cmd: list[str], privileged: bool = False) -> subprocess.Complete
 
 def detect_firewall_backend() -> tuple[str, str | None]:
     """
-    Detects the best available firewall tool on the host.
-    Prioritizes UFW (Debian/Ubuntu), then Firewalld (Fedora/RHEL), then iptables.
+    Detects the best active firewall tool on the host.
+    Prioritizes active UFW (Debian/Ubuntu), then active Firewalld (Fedora/RHEL), then iptables.
     Returns (backend_name, binary_path).
     """
     ufw_bin = get_binary_path("ufw")
     if ufw_bin:
-        return "ufw", ufw_bin
+        try:
+            ufw_state = run_command([ufw_bin, "status"], privileged=True)
+            if ufw_state.returncode == 0 and "status: active" in ufw_state.stdout.lower():
+                return "ufw", ufw_bin
+        except Exception:
+            pass
 
     firewalld_bin = get_binary_path("firewall-cmd")
     if firewalld_bin:
-        # Check if the daemon is actually active
         try:
-            state_proc = subprocess.run([firewalld_bin, "--state"], capture_output=True, text=True)
+            state_proc = run_command([firewalld_bin, "--state"], privileged=True)
             if state_proc.returncode == 0:
                 return "firewalld", firewalld_bin
         except Exception:
             pass
-        # Even if daemon is starting, firewalld is preferred on Fedora/RHEL
-        return "firewalld", firewalld_bin
 
     iptables_bin = get_binary_path("iptables")
     if iptables_bin:
