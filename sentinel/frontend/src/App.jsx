@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Shield,
   ShieldAlert,
@@ -13,7 +13,10 @@ import {
   Plus,
   FileText,
   LogOut,
-  Eye
+  Eye,
+  Volume2,
+  VolumeX,
+  X
 } from 'lucide-react';
 import ExplainModal from './components/ExplainModal';
 import AllowlistModal from './components/AllowlistModal';
@@ -71,6 +74,38 @@ export default function App() {
   const [systemHealth, setSystemHealth] = useState(null);
   const [showReport, setShowReport] = useState(false);
   const [showThreatMap, setShowThreatMap] = useState(false);
+  const [liveThreatAlert, setLiveThreatAlert] = useState(null);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const lastSeenIncidentIdRef = useRef(null);
+  const soundEnabledRef = useRef(true);
+
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
+
+  const playAlertChime = () => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [880, 1174.66].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.14 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.14);
+        osc.stop(now + idx * 0.14 + 0.24);
+      });
+    } catch {
+      // Ignore audio errors when autoplay is restricted
+    }
+  };
 
   // Fetch functions
   const fetchIncidents = async () => {
@@ -78,6 +113,19 @@ export default function App() {
       const res = await fetch('/api/incidents');
       if (res.ok) {
         const data = await res.json();
+        const maxId = data.reduce((acc, item) => Math.max(acc, item.id || 0), 0);
+        if (lastSeenIncidentIdRef.current === null) {
+          lastSeenIncidentIdRef.current = maxId;
+        } else if (maxId > lastSeenIncidentIdRef.current) {
+          const newest = data.find((item) => item.id === maxId);
+          lastSeenIncidentIdRef.current = maxId;
+          if (newest && !newest.is_resolved) {
+            setLiveThreatAlert(newest);
+            if (soundEnabledRef.current) {
+              playAlertChime();
+            }
+          }
+        }
         setIncidents(data);
       }
     } catch (err) {
@@ -443,6 +491,17 @@ export default function App() {
               </button>
             )}
             <button
+              onClick={() => setSoundEnabled((prev) => !prev)}
+              className={`p-2 rounded-lg border transition ${
+                soundEnabled
+                  ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20'
+                  : 'text-slate-500 border-slate-800 hover:text-slate-300 hover:bg-slate-800'
+              }`}
+              title={soundEnabled ? 'Silenciar alerta sonora' : 'Activar alerta sonora'}
+            >
+              {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+            </button>
+            <button
               onClick={reloadAll}
               disabled={isRefreshing}
               className="p-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-slate-800 transition"
@@ -460,6 +519,56 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {/* Live Real-Time Attack Banner (Toast) */}
+      {liveThreatAlert && (
+        <div className="bg-gradient-to-r from-red-950/95 via-rose-950/95 to-amber-950/95 border-b border-red-500/60 px-4 py-3 shadow-lg shadow-red-950/50 animate-in fade-in print:hidden">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="relative flex h-3 w-3 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+              </span>
+              <div className="text-xs">
+                <div className="flex flex-wrap items-center gap-2 font-semibold text-red-200">
+                  <span>¡AMENAZA DETECTADA EN TIEMPO REAL!</span>
+                  <span className="px-2 py-0.5 rounded bg-red-500/20 border border-red-400/40 font-mono text-red-100">
+                    {eventTypeLabels[liveThreatAlert.event_type] || liveThreatAlert.event_type}
+                  </span>
+                  <span className="font-mono text-amber-300">IP: {liveThreatAlert.source_ip}</span>
+                  <span className="text-slate-300">Riesgo: {liveThreatAlert.risk_score}/100</span>
+                </div>
+                <p className="text-[11px] text-slate-300 mt-0.5">
+                  Acción: <strong className="text-white">{liveThreatAlert.action_taken || 'Analizando...'}</strong>
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => setSelectedIncident(liveThreatAlert)}
+                className="px-2.5 py-1 rounded text-xs font-medium bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/40 transition"
+              >
+                Explicar IA
+              </button>
+              {isAdmin && !isIpBlocked(liveThreatAlert.source_ip) && (
+                <button
+                  onClick={() => handleBlockIp(liveThreatAlert.source_ip, `Bloqueo rápido: ${liveThreatAlert.event_type}`)}
+                  className="px-2.5 py-1 rounded text-xs font-medium bg-red-600 hover:bg-red-500 text-white transition"
+                >
+                  Bloquear IP
+                </button>
+              )}
+              <button
+                onClick={() => setLiveThreatAlert(null)}
+                className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
+                title="Descartar aviso"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Expulsion and containment feedback alert */}
       {bannerAlert && (

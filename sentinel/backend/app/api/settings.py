@@ -29,14 +29,25 @@ class SettingsUpdate(BaseModel):
     alert_email_to: str | None = None
     alert_email_from: str | None = None
     auto_block_enabled: bool | None = None
+    response_mode: str | None = None
     min_risk_threshold: int | None = None
 
 def get_or_default(db: Session, key: str, default: str) -> str:
     s = db.query(Setting).filter(Setting.key == key).first()
     return s.value if s and s.value != "" else default
 
+
+def resolve_response_mode(db: Session) -> str:
+    """Returns active response mode ('strict', 'medium', or 'manual')."""
+    mode = get_or_default(db, "response_mode", "").lower()
+    if mode in ("strict", "medium", "manual"):
+        return mode
+    auto_block = get_or_default(db, "auto_block_enabled", str(AUTO_BLOCK_DEFAULT)).lower() in ("true", "1")
+    return "strict" if auto_block else "manual"
+
 @router.get("")
 def get_settings(db: Session = Depends(get_db)):
+    response_mode = resolve_response_mode(db)
     return {
         "gemini_api_key": get_or_default(db, "gemini_api_key", GEMINI_API_KEY),
         "gemini_model": get_or_default(db, "gemini_model", GEMINI_MODEL),
@@ -49,13 +60,24 @@ def get_settings(db: Session = Depends(get_db)):
         "smtp_password_set": bool(get_or_default(db, "smtp_password", SMTP_PASSWORD)),
         "alert_email_to": get_or_default(db, "alert_email_to", ALERT_EMAIL_TO),
         "alert_email_from": get_or_default(db, "alert_email_from", ALERT_EMAIL_FROM),
-        "auto_block_enabled": get_or_default(db, "auto_block_enabled", str(AUTO_BLOCK_DEFAULT)).lower() in ("true", "1"),
+        "auto_block_enabled": response_mode == "strict",
+        "response_mode": response_mode,
         "min_risk_threshold": int(get_or_default(db, "min_risk_threshold", str(MIN_RISK_THRESHOLD)))
     }
 
 @router.post("")
 def update_settings(payload: SettingsUpdate, db: Session = Depends(get_db)):
-    for field, val in payload.model_dump(exclude_unset=True).items():
+    data = payload.model_dump(exclude_unset=True)
+    if "response_mode" in data and data["response_mode"] is not None:
+        mode = str(data["response_mode"]).lower()
+        if mode not in ("strict", "medium", "manual"):
+            mode = "manual"
+        data["response_mode"] = mode
+        data["auto_block_enabled"] = (mode == "strict")
+    elif "auto_block_enabled" in data and data["auto_block_enabled"] is not None:
+        data["response_mode"] = "strict" if data["auto_block_enabled"] else "manual"
+
+    for field, val in data.items():
         if val is not None:
             setting = db.query(Setting).filter(Setting.key == field).first()
             if not setting:

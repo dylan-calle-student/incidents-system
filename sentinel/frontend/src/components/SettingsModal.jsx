@@ -234,20 +234,69 @@ export default function SettingsModal({ settings, onClose, onSave, onTestTelegra
           <div className="space-y-3 bg-slate-900/40 p-4 rounded-lg border border-slate-800">
             <h4 className="font-medium text-slate-200 flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-emerald-400" />
-              Playbooks de Mitigación y Respuestas Automáticas
+              Modo de Respuesta y Mitigación Automática
             </h4>
-            <div className="flex items-center justify-between p-2 rounded bg-slate-950/60">
-              <div>
-                <span className="font-medium text-slate-300 block">Auto-Bloqueo en Firewall del Sistema (UFW / Firewalld)</span>
-                <span className="text-xs text-slate-500">Bloquear automáticamente IPs atacantes cuando el puntaje de riesgo ≥ 80</span>
-              </div>
-              <input
-                type="checkbox"
-                name="auto_block_enabled"
-                checked={formData.auto_block_enabled}
-                onChange={handleChange}
-                className="w-4 h-4 accent-emerald-500 rounded cursor-pointer"
-              />
+            <div className="grid grid-cols-1 gap-2">
+              {[
+                {
+                  id: 'strict',
+                  title: 'Estricto (Auto-Bloqueo Inmediato)',
+                  desc: 'Bloquea la IP atacante en el firewall al instante y notifica por Telegram/Correo.',
+                  badge: 'Máxima Defensa',
+                  color: 'border-rose-500/50 bg-rose-950/20 text-rose-300',
+                },
+                {
+                  id: 'medium',
+                  title: 'Medio (Auto-Bloqueo en 15 min sin acción humana)',
+                  desc: 'Notifica de inmediato. Si ningún operador resuelve o confía la IP en 15 minutos, la bloquea automáticamente.',
+                  badge: 'Equilibrado',
+                  color: 'border-amber-500/50 bg-amber-950/20 text-amber-300',
+                },
+                {
+                  id: 'manual',
+                  title: 'Manual (Solo Notificación)',
+                  desc: 'Nunca bloquea automáticamente. Solo envía alertas y deja la decisión de bloqueo al administrador.',
+                  badge: 'Solo Alertas',
+                  color: 'border-sky-500/50 bg-sky-950/20 text-sky-300',
+                },
+              ].map((mode) => {
+                const activeMode = formData.response_mode || (formData.auto_block_enabled ? 'strict' : 'manual');
+                const isSelected = activeMode === mode.id;
+                return (
+                  <label
+                    key={mode.id}
+                    className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition ${
+                      isSelected
+                        ? mode.color
+                        : 'border-slate-800 bg-slate-950/60 hover:border-slate-700 text-slate-300'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="response_mode"
+                      value={mode.id}
+                      checked={isSelected}
+                      onChange={() =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          response_mode: mode.id,
+                          auto_block_enabled: mode.id === 'strict',
+                        }))
+                      }
+                      className="mt-1 accent-emerald-500 cursor-pointer"
+                    />
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-medium text-xs text-slate-100">{mode.title}</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-900/80 border border-slate-700 text-slate-300">
+                          {mode.badge}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-0.5">{mode.desc}</p>
+                    </div>
+                  </label>
+                );
+              })}
             </div>
             <div>
               <div className="flex justify-between text-xs text-slate-400 mb-1">
